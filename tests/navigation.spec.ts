@@ -42,15 +42,17 @@ test('Esc fecha o painel e devolve o foco ao botão', async ({ page }) => {
   await expect(opener).toBeFocused();
 });
 
-test('estudo de caso abre em diálogo e fecha devolvendo o foco', async ({ page }) => {
-  const card = page.locator('[data-open="dlg-simad"]');
-  await card.click();
-  const dlg = page.getByRole('dialog', { name: 'SIMAD' });
-  await expect(dlg).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(dlg).toBeHidden();
-  await expect(card).toBeFocused();
-});
+for (const where of ['#projetos', '#pesquisa']) {
+  test(`estudo de caso do SIMAD abre de ${where} e devolve o foco`, async ({ page }) => {
+    const card = page.locator(`${where} [data-open="dlg-simad"]`);
+    await card.click();
+    const dlg = page.getByRole('dialog', { name: 'SIMAD' });
+    await expect(dlg).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(dlg).toBeHidden();
+    await expect(card).toBeFocused();
+  });
+}
 
 test('filtro de projetos mostra só a área escolhida', async ({ page }) => {
   await page.getByRole('button', { name: 'Design', exact: true }).click();

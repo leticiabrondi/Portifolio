@@ -116,6 +116,12 @@ export const ui = {
     es: 'El artículo y los resultados aparecerán aquí cuando concluya la investigación.'
   },
 
+  mainProject: { pt: 'Projeto principal', en: 'Main project', es: 'Proyecto principal' },
+  simadPitch: {
+    pt: 'Enquanto a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o front-end de um sistema real de alerta de desastres, com a Defesa Civil como cliente.',
+    en: 'While my research shows how I think about AI, SIMAD shows how I deliver: I lead the front-end of a real disaster alert system, with Civil Defense as the client.',
+    es: 'Si la investigación muestra cómo pienso la IA, SIMAD muestra cómo entrego: lidero el front-end de un sistema real de alerta de desastres, con la Defensa Civil como cliente.'
+  },
   // carreira
   careerTitle: { pt: 'Dados, produto e pessoas no meu dia a dia', en: 'Data, product and people, every day', es: 'Datos, producto y personas en mi día a día' },
   careerLead: {

@@ -23,16 +23,21 @@ export function initProjects() {
     if (status) status.textContent = tc('projCount', { n: shown, f: label(f) });
   }));
 
+  // mais de um botão pode abrir o mesmo estudo de caso (ex.: SIMAD na pesquisa e em projetos)
+  const opener = new WeakMap<HTMLDialogElement, HTMLElement>();
   document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {
     const dlg = document.getElementById(btn.dataset.open!) as HTMLDialogElement | null;
     if (!dlg) return;
     btn.addEventListener('click', () => {
+      opener.set(dlg, btn);
       dlg.showModal();
       dlg.querySelector('.sheet__inner')?.scrollTo(0, 0);
       document.body.style.overflow = 'hidden';
     });
-    dlg.addEventListener('close', () => { document.body.style.overflow = ''; btn.focus(); });
   });
+  document.querySelectorAll<HTMLDialogElement>('dialog.sheet').forEach((dlg) =>
+    dlg.addEventListener('close', () => { document.body.style.overflow = ''; opener.get(dlg)?.focus(); })
+  );
 
   document.querySelectorAll<HTMLDialogElement>('dialog.sheet').forEach((dlg) => {
     dlg.querySelector('[data-close]')?.addEventListener('click', () => dlg.close());
