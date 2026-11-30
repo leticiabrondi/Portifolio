@@ -1,0 +1,115 @@
+---
+/* Painel de acessibilidade. As escolhas ficam salvas no navegador da pessoa. */
+const toggles = [
+  { key: 'contrast', on: 'high', label: 'Alto contraste', hint: 'Cores puras e bordas fortes (contraste 7:1)' },
+  { key: 'font', on: 'legible', label: 'Fonte de alta legibilidade', hint: 'Atkinson Hyperlegible, criada para baixa visão' },
+  { key: 'spacing', on: 'wide', label: 'Espaçamento de texto ampliado', hint: 'Mais espaço entre linhas, letras e palavras' },
+  { key: 'links', on: 'underline', label: 'Sublinhar links', hint: 'Links identificáveis sem depender de cor' },
+  { key: 'motion', on: 'reduce', label: 'Pausar animações', hint: 'Remove movimentos e transições' }
+];
+---
+<dialog class="panel" id="a11yPanel" aria-labelledby="a11yTitle">
+  <div class="panel__inner">
+    <header class="panel__head">
+      <h2 id="a11yTitle">Acessibilidade</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Fechar painel de acessibilidade">
+        <svg class="i" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+    </header>
+
+    <div class="group">
+      <p class="label" id="sizeLabel">Tamanho do texto</p>
+      <div class="stepper" role="group" aria-labelledby="sizeLabel">
+        <button type="button" class="step" data-scale="-1" aria-label="Diminuir texto">
+          <svg class="i" aria-hidden="true"><use href="#i-minus" /></svg>
+        </button>
+        <output id="scaleValue" aria-live="polite">100%</output>
+        <button type="button" class="step" data-scale="1" aria-label="Aumentar texto">
+          <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <fieldset class="group">
+      <legend class="label">Tema</legend>
+      <div class="seg">
+        <label><input type="radio" name="theme" value="system" /><span>Sistema</span></label>
+        <label><input type="radio" name="theme" value="light" /><span>Claro</span></label>
+        <label><input type="radio" name="theme" value="dark" /><span>Escuro</span></label>
+      </div>
+    </fieldset>
+
+    <ul class="switches">
+      {toggles.map((t) => (
+        <li>
+          <button type="button" class="switch" role="switch" aria-checked="false" data-pref={t.key} data-on={t.on} aria-describedby={`hint-${t.key}`}>
+            <span class="switch__text">
+              <span class="switch__label">{t.label}</span>
+              <span class="switch__hint" id={`hint-${t.key}`}>{t.hint}</span>
+            </span>
+            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <button type="button" class="btn btn--ghost btn--block" data-reset>
+      <svg class="i" aria-hidden="true"><use href="#i-reset" /></svg>Restaurar padrão
+    </button>
+    <p class="note">Também funciona com o zoom do navegador (Ctrl e +) e com leitores de tela.</p>
+  </div>
+</dialog>
+
+<script>
+  import { initPrefs } from '../../scripts/prefs';
+  initPrefs();
+</script>
+
+<style>
+  .panel {
+    border: var(--border-w) solid var(--border-2); padding: 0; margin: auto 16px auto auto;
+    width: min(400px, calc(100% - 32px)); max-height: min(92dvh, 760px);
+    border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg);
+  }
+  .panel::backdrop { background: var(--scrim); }
+  .panel__inner { padding: var(--s5); display: grid; gap: var(--s5); overflow-y: auto; max-height: inherit; }
+  .panel__head { display: flex; justify-content: space-between; align-items: center; }
+  .panel__head h2 { font-size: var(--t-lg); }
+  .group { border: 0; padding: 0; display: grid; gap: var(--s2); }
+  .label { font-weight: 650; font-size: var(--t-sm); color: var(--ink-2); padding: 0; }
+  .stepper { display: flex; align-items: center; gap: var(--s3); }
+  .step {
+    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+    border: var(--border-w) solid var(--border-2); background: var(--surface-2);
+  }
+  .step:hover { border-color: var(--brand); color: var(--brand); }
+  .step:disabled { opacity: .4; cursor: not-allowed; }
+  output { min-width: 4ch; text-align: center; font-family: var(--font-mono); font-size: var(--t-lg); }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+  .seg label { position: relative; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg span { display: grid; place-items: center; min-height: 40px; border-radius: var(--r-pill); font-weight: 600; font-size: var(--t-sm); }
+  .seg input:checked + span { background: var(--brand); color: var(--on-brand); }
+  .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .switches { display: grid; gap: var(--s1); }
+  .switch {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
+    padding: var(--s3); border-radius: var(--r); text-align: left;
+  }
+  .switch:hover { background: var(--surface-2); }
+  .switch__text { display: grid; }
+  .switch__label { font-weight: 600; }
+  .switch__hint { font-size: var(--t-sm); color: var(--ink-3); }
+  .switch__track {
+    flex: none; width: 48px; height: 28px; border-radius: 14px; padding: 3px;
+    background: var(--surface-2); border: var(--border-w) solid var(--border-2); transition: background-color .2s;
+  }
+  .switch__thumb { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--ink-3); transition: transform .2s var(--ease), background-color .2s; }
+  .switch[aria-checked="true"] .switch__track { background: var(--brand); border-color: var(--brand); }
+  .switch[aria-checked="true"] .switch__thumb { transform: translateX(20px); background: var(--on-brand); }
+  .note { font-size: var(--t-sm); color: var(--ink-3); }
+  @media (max-width: 899.98px) {
+    .panel { margin: auto 0 0; width: 100%; max-width: none; border-radius: 26px 26px 0 0; }
+    .panel__inner { padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom)); }
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import IconSprite from '../components/ui/IconSprite.astro';
+
+interface Props { title: string; description: string; path?: string }
+const { title, description, path = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const canonical = new URL(base + path, Astro.site).href;
+const ogImage = new URL(base + 'og.png', Astro.site).href;
+---
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="author" content="Letícia Brondi">
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1517" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Letícia">
+  <link rel="manifest" href={base + 'manifest.webmanifest'}>
+  <link rel="icon" href={base + 'icons/icon-32.png'} sizes="32x32">
+  <link rel="apple-touch-icon" href={base + 'icons/icon-180.png'}>
+  <!-- Aplica tema e preferências de acessibilidade antes da pintura -->
+  <script is:inline>
+    (function () {
+      var d = document.documentElement, p = {};
+      try { p = JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) {}
+      if (p.theme === 'light' || p.theme === 'dark') d.dataset.theme = p.theme;
+      if (p.contrast === 'high') d.dataset.contrast = 'high';
+      if (p.font === 'legible') d.dataset.font = 'legible';
+      if (p.spacing === 'wide') d.dataset.spacing = 'wide';
+      if (p.links === 'underline') d.dataset.links = 'underline';
+      if (p.motion === 'reduce') d.dataset.motion = 'reduce';
+      if (typeof p.scale === 'number') d.style.setProperty('--scale', String(p.scale));
+    })();
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Person', name: 'Letícia Brondi Carvalheiro',
+    jobTitle: 'Analista de Negócios · Bolsista de Iniciação Científica em IA', url: canonical,
+    sameAs: ['https://www.linkedin.com/in/leticiabrondi/', 'https://github.com/leticiabrondi'],
+    alumniOf: 'Instituto Federal de São Paulo (IFSP)'
+  })} />
+</head>
+<body>
+  <IconSprite />
+  <slot />
+</body>
+</html>

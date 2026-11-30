@@ -1,0 +1,16 @@
+---
+import { profile } from '../../data/profile';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© {year} {profile.name}</p>
+    <p>Feito com Astro e TypeScript, testado com Playwright e axe · <a href={base + 'curriculo/'}>Currículo para impressão</a></p>
+  </div>
+</footer>
+<style>
+  .footer { border-top: var(--border-w) solid var(--border); padding-block: var(--s5); color: var(--ink-3); font-size: var(--t-sm); }
+  .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); }
+  a { color: var(--ink-2); }
+</style>

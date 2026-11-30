@@ -1,0 +1,117 @@
+/* ============================================================
+   TOKENS — cor, tipo, espaço. PALETA PROVISÓRIA (petróleo + âmbar),
+   a definir com a Letícia no documento de identidade da marca.
+   Modos: tema (claro/escuro/sistema) × contraste (normal/alto).
+   ============================================================ */
+:root {
+  --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* escala de espaço: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4rem;
+  /* escala de tipo: 4 tamanhos + o título principal */
+  --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.375rem; --t-xl: clamp(1.75rem, 3.6vw, 2.5rem); --t-hero: clamp(2.5rem, 6.5vw, 4.25rem);
+
+  --r-sm: 10px; --r: 16px; --r-lg: 24px; --r-pill: 999px;
+  --gutter: max(16px, 5vw);
+  --maxw: 1160px;
+  --topbar-h: 64px;
+  --tabbar-h: 64px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --border-w: 1px;
+  --focus: var(--brand);
+
+  /* claro */
+  --bg: #f7f4ee;
+  --surface: #ffffff;
+  --surface-2: #efebe2;
+  --ink: #12201f;
+  --ink-2: #3e4c4b;
+  --ink-3: #56625f;
+  --border: rgba(18, 32, 31, .12);
+  --border-2: rgba(18, 32, 31, .22);
+  --brand: #0f5c63;
+  --on-brand: #ffffff;
+  --brand-soft: rgba(15, 92, 99, .09);
+  --accent: #f2a541;
+  --on-accent: #1d1302;
+  --live: #1d7a3a;
+  --bar-bg: rgba(247, 244, 238, .86);
+  --shadow: 0 1px 2px rgba(18, 32, 31, .05), 0 10px 30px rgba(18, 32, 31, .07);
+  --shadow-lg: 0 24px 60px rgba(18, 32, 31, .18);
+  --scrim: rgba(10, 18, 18, .55);
+  --net: 15, 92, 99;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c1517; --surface: #122023; --surface-2: #182a2d;
+    --ink: #eef3f1; --ink-2: #b9c6c4; --ink-3: #94a5a2;
+    --border: rgba(255, 255, 255, .09); --border-2: rgba(255, 255, 255, .18);
+    --brand: #5cc4c9; --on-brand: #062326; --brand-soft: rgba(92, 196, 201, .12);
+    --accent: #f5b35c; --on-accent: #1d1302; --live: #5fd38a;
+    --bar-bg: rgba(12, 21, 23, .84);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, .6); --scrim: rgba(0, 0, 0, .7);
+    --net: 92, 196, 201;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c1517; --surface: #122023; --surface-2: #182a2d;
+  --ink: #eef3f1; --ink-2: #b9c6c4; --ink-3: #94a5a2;
+  --border: rgba(255, 255, 255, .09); --border-2: rgba(255, 255, 255, .18);
+  --brand: #5cc4c9; --on-brand: #062326; --brand-soft: rgba(92, 196, 201, .12);
+  --accent: #f5b35c; --on-accent: #1d1302; --live: #5fd38a;
+  --bar-bg: rgba(12, 21, 23, .84);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .6); --scrim: rgba(0, 0, 0, .7);
+  --net: 92, 196, 201;
+  color-scheme: dark;
+}
+
+/* ---------- Alto contraste (WCAG AAA, 7:1) ---------- */
+:root[data-contrast="high"] {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #ffffff;
+  --ink: #000000; --ink-2: #000000; --ink-3: #1a1a1a;
+  --border: #000000; --border-2: #000000; --border-w: 2px;
+  --brand: #00393e; --on-brand: #ffffff; --brand-soft: #e6f2f3;
+  --accent: #ffd166; --on-accent: #000000; --live: #005a1e;
+  --bar-bg: #ffffff; --shadow: none; --shadow-lg: 0 0 0 2px #000;
+  --focus: #000000;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="high"]:not([data-theme="light"]) {
+    --bg: #000000; --surface: #000000; --surface-2: #000000;
+    --ink: #ffffff; --ink-2: #ffffff; --ink-3: #f0f0f0;
+    --border: #ffffff; --border-2: #ffffff;
+    --brand: #8ff5fa; --on-brand: #000000; --brand-soft: #002a2d;
+    --accent: #ffd166; --live: #7dffa8; --bar-bg: #000000; --shadow-lg: 0 0 0 2px #fff;
+    --focus: #ffd166;
+    color-scheme: dark;
+  }
+}
+:root[data-contrast="high"][data-theme="dark"] {
+  --bg: #000000; --surface: #000000; --surface-2: #000000;
+  --ink: #ffffff; --ink-2: #ffffff; --ink-3: #f0f0f0;
+  --border: #ffffff; --border-2: #ffffff;
+  --brand: #8ff5fa; --on-brand: #000000; --brand-soft: #002a2d;
+  --accent: #ffd166; --live: #7dffa8; --bar-bg: #000000; --shadow-lg: 0 0 0 2px #fff;
+  --focus: #ffd166;
+  color-scheme: dark;
+}
+
+/* ---------- Preferências de leitura ---------- */
+:root { font-size: calc(100% * var(--scale, 1)); }
+:root[data-font="legible"] { --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+
+/* ---------- Cores das áreas (trilha e filtros) ---------- */
+:root { --area-ia: #0f5c63; --area-dados: #2b5fa8; --area-dev: #9a5a00; --area-design: #a63d66; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --area-ia: #5cc4c9; --area-dados: #8ab4f0; --area-dev: #f5b35c; --area-design: #f08cb3; }
+}
+:root[data-theme="dark"] { --area-ia: #5cc4c9; --area-dados: #8ab4f0; --area-dev: #f5b35c; --area-design: #f08cb3; }
+:root[data-contrast="high"] { --area-ia: var(--ink); --area-dados: var(--ink); --area-dev: var(--ink); --area-design: var(--ink); }

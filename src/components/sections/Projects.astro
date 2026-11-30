@@ -1,0 +1,140 @@
+---
+import { projects } from '../../data/projects';
+import { profile } from '../../data/profile';
+import type { Area } from '../../data/types';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const filters: { id: 'todos' | Area; label: string }[] = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'ia', label: 'IA e Dados' },
+  { id: 'dev', label: 'Desenvolvimento' },
+  { id: 'design', label: 'Design' }
+];
+---
+<section class="section" id="projetos" aria-labelledby="projetos-title">
+  <div class="container">
+    <p class="kicker">Projetos</p>
+    <h2 id="projetos-title" class="section__title">Do problema à entrega</h2>
+    <p class="section__lead">Cada projeto mostra o problema, o meu papel e como foi feito.</p>
+
+    <div class="filters" role="group" aria-label="Filtrar projetos">
+      {filters.map((f, i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.id}>{f.label}</button>)}
+    </div>
+    <p class="sr-only" aria-live="polite" id="projStatus"></p>
+
+    <ul class="grid" id="projList">
+      {projects.map((p) => (
+        <li class:list={['item', { featured: p.featured }]} data-areas={p.areas.join(' ')}>
+          <button type="button" class="card" aria-haspopup="dialog" data-open={`dlg-${p.id}`}>
+            <span class="media" aria-hidden="true">
+              {p.img
+                ? <img src={base + p.img} alt="" width="1200" height="700" loading="lazy" decoding="async" />
+                : <span class="placeholder"><svg class="i"><use href="#i-pin" /></svg><span>{p.name}</span></span>}
+            </span>
+            <span class="body">
+              <span class="meta">{p.year} · {p.kind}{p.featured ? ' · em destaque' : ''}</span>
+              <span class="name">{p.name}</span>
+              <span class="summary">{p.summary}</span>
+              <span class="more">Ver estudo de caso<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <p class="all">
+      <a href={profile.links.github} target="_blank" rel="noopener">Ver tudo no GitHub<svg class="i" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only"> (abre em nova aba)</span></a>
+    </p>
+  </div>
+
+  {projects.map((p) => (
+    <dialog class="sheet" id={`dlg-${p.id}`} aria-labelledby={`dlg-${p.id}-t`}>
+      <div class="sheet__inner">
+        <div class="grab" aria-hidden="true"></div>
+        <button class="icon-btn close" type="button" data-close aria-label="Fechar detalhes"><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
+        {p.img && <img class="sheet__img" src={base + p.img} alt={`Tela do projeto ${p.name}`} width="1200" height="700" loading="lazy" />}
+        <div class="sheet__body">
+          <p class="meta">{p.year} · {p.kind}</p>
+          <h2 id={`dlg-${p.id}-t`}>{p.name}</h2>
+          <dl class="case">
+            <div><dt>Problema</dt><dd>{p.problem}</dd></div>
+            <div><dt>Meu papel</dt><dd>{p.role}</dd></div>
+            <div><dt>Como</dt><dd>{p.how}</dd></div>
+            {p.result && <div><dt>Resultado</dt><dd>{p.result}</dd></div>}
+          </dl>
+          <ul class="tags" aria-label="Tecnologias">{p.tags.map((t) => <li>{t}</li>)}</ul>
+          {p.links && <p class="links">{p.links.map((l) => <a class="btn btn--ghost btn--sm" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</p>}
+        </div>
+      </div>
+    </dialog>
+  ))}
+</section>
+
+<script>
+  import { initProjects } from '../../scripts/projects';
+  initProjects();
+</script>
+
+<style>
+  .filters { display: flex; gap: var(--s2); margin: var(--s6) 0 var(--s5); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chip { min-height: 40px; padding: 0 var(--s4); border-radius: var(--r-pill); border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: var(--t-sm); white-space: nowrap; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+  .item { display: flex; }
+  .item[hidden] { display: none; }
+  .featured { grid-column: span 2; }
+  .card {
+    width: 100%; text-align: left; display: grid; grid-template-rows: auto 1fr; overflow: hidden;
+    background: var(--surface); border: var(--border-w) solid var(--border); border-radius: var(--r-lg);
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border-2); }
+  .media { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .featured .media { aspect-ratio: auto; height: 100%; min-height: 12rem; }
+  .featured .card { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .placeholder {
+    display: grid; place-items: center; align-content: center; gap: var(--s2); height: 100%; min-height: 12rem;
+    background: repeating-linear-gradient(135deg, var(--brand-soft) 0 12px, transparent 12px 24px), var(--surface-2);
+    color: var(--brand); font-weight: 800; font-size: var(--t-xl);
+  }
+  .placeholder .i { width: 40px; height: 40px; }
+  .body { padding: var(--s4) var(--s5) var(--s5); display: grid; gap: var(--s2); align-content: start; }
+  .meta { font-size: var(--t-sm); color: var(--ink-3); }
+  .name { font-size: var(--t-lg); font-weight: 750; }
+  .summary { color: var(--ink-2); font-size: .95rem; }
+  .more { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: var(--t-sm); color: var(--brand); margin-top: var(--s1); }
+  .all { margin-top: var(--s5); }
+  .all a { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); font-weight: 650; }
+
+  .sheet { border: 0; padding: 0; margin: auto; width: min(760px, calc(100% - 32px)); max-height: min(88dvh, 860px); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden; }
+  .sheet::backdrop { background: var(--scrim); }
+  .sheet__inner { position: relative; max-height: inherit; overflow-y: auto; overscroll-behavior: contain; }
+  .grab { display: none; }
+  .close { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); }
+  .sheet__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .sheet__body { padding: var(--s6) clamp(1.25rem, 4vw, 2.25rem) var(--s6); display: grid; gap: var(--s4); }
+  .sheet__body h2 { font-size: var(--t-xl); }
+  .case { display: grid; gap: var(--s3); }
+  .case dt { font-size: var(--t-sm); font-weight: 700; color: var(--brand); }
+  .case dd { color: var(--ink-2); }
+  .links { display: flex; gap: var(--s2); flex-wrap: wrap; }
+
+  @media (max-width: 1023.98px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 899.98px) {
+    .sheet { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: 26px 26px 0 0; }
+    .sheet__inner { padding-bottom: env(safe-area-inset-bottom); }
+    .grab { display: block; position: sticky; top: 0; z-index: 3; height: 22px; margin-bottom: -22px; }
+    .grab::before { content: ""; display: block; width: 40px; height: 5px; margin: 8px auto 0; border-radius: 3px; background: var(--ink-3); }
+  }
+  @media (max-width: 599.98px) {
+    .grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+    .featured { grid-column: auto; }
+    .card, .featured .card { grid-template-columns: 7rem minmax(0, 1fr); grid-template-rows: none; }
+    .media, .featured .media { aspect-ratio: auto; height: 100%; min-height: 8rem; }
+    .placeholder { min-height: 8rem; font-size: 1rem; }
+    .placeholder .i { width: 28px; height: 28px; }
+    .body { padding: var(--s3) var(--s4); gap: var(--s1); }
+    .name { font-size: 1.1rem; }
+    .summary { font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  }
+</style>

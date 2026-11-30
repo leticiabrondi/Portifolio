@@ -1,39 +1,52 @@
 # Letícia Brondi · Portfólio e currículo virtual
 
-Site pessoal com foco em recrutadores: pesquisa (iniciação científica CNPq), carreira, projetos e contato.
-Acesse: https://leticiabrondi.github.io/Portifolio/
+Site pessoal de Letícia Brondi: pesquisa (iniciação científica CNPq em IA generativa e PLN), carreira, trilha de aprendizagem, projetos e contato.
+Publicado em https://leticiabrondi.github.io/Portifolio/
 
-## Destaques
+## Tecnologias
 
-- **Página única com duas experiências**: navegação completa no topo (desktop) e barra de abas inferior estilo app (celular), instalável como app (PWA) e com abertura offline depois da primeira visita.
-- **"Em 30 segundos"**: resumo para recrutadores logo no início, com currículo em PDF a um clique.
-- **Tour guiado opcional** de 4 passos, oferecido só na primeira visita.
-- **Acessibilidade**: HTML semântico, link "pular para o conteúdo", foco visível, navegação por teclado (inclusive no tour e no diálogo), alvos de toque de 44px, contraste AA e respeito a "reduzir movimento".
-- **Tema claro e escuro**: segue o sistema e guarda a escolha.
-- **Sem dependências nem build**: HTML, CSS e JavaScript (ES Modules).
+- **Astro 7 + TypeScript**: HTML estático, quase sem JavaScript no navegador.
+- **Conteúdo em dados tipados** (`src/data/`): site e currículo PDF saem da mesma fonte.
+- **Playwright + axe-core**: testes de navegação e de acessibilidade (WCAG 2.2 AA) nos temas claro, escuro e alto contraste, no desktop e no celular.
+- **GitHub Actions**: checagem de tipos, build, testes e publicação no GitHub Pages.
+- Fontes self-hosted (Figtree, JetBrains Mono, Atkinson Hyperlegible) e ícones em SVG.
+
+## Acessibilidade
+
+Painel no topo do site com: tamanho do texto (87% a 150%), tema claro/escuro/sistema, alto contraste (7:1), fonte de alta legibilidade, espaçamento de texto ampliado (WCAG 1.4.12), sublinhar links e pausar animações. As escolhas ficam salvas no navegador. Também: link "pular para o conteúdo", foco visível, navegação completa por teclado, alvos de toque de 44px e respeito a `prefers-reduced-motion`.
 
 ## Estrutura
 
 ```
-index.html              página principal
-curriculo.html          currículo em versão para impressão (gera o PDF)
-sobre.html, projetos.html  redirecionam para as seções novas (links antigos)
-manifest.webmanifest, sw.js  app instalável e cache offline
-css/  tokens · base · layout · components · sections
-js/   main.js + modules/ (tema, navegação, projetos, tour, rede animada...) + data/ (projetos, cursos)
-assets/  img/ (foto, projetos, ícones, og.png) · docs/Curriculo-Leticia-Brondi.pdf
+src/
+├── data/          conteúdo (perfil, pesquisa, experiências, cursos, habilidades, projetos) + tipos
+├── components/
+│   ├── layout/    TopBar, TabBar (barra de app no celular), A11yPanel, Tour, Footer
+│   ├── sections/  Hero, Research, Career, Trail (trilha de aprendizagem), Projects, Contact
+│   └── ui/        IconSprite
+├── layouts/       Base.astro (head, SEO, preferências antes da pintura)
+├── pages/         index.astro, curriculo.astro (versão para impressão)
+├── scripts/       prefs, nav, tour, career, projects, network, ui (TypeScript)
+└── styles/        tokens.css (cores, tipo, espaço), base.css
+public/            imagens, ícones, manifest, og.png
+scripts/build-cv.mjs  gera dist/curriculo-leticia-brondi.pdf no build
+tests/             a11y.spec.ts, navigation.spec.ts
+```
+
+## Comandos
+
+```bash
+npm install
+npm run dev       # http://localhost:4321/Portifolio/
+npm run check     # tipos
+npm run build     # site + PDF do currículo
+npm test          # testes (depois do build)
 ```
 
 ## Atualizar conteúdo
 
-- Projetos: `js/data/projects.js` (dá para adicionar `github` e `live` depois).
-- Cursos: `js/data/certs.js`.
-- Currículo PDF: edite `curriculo.html` e gere de novo o PDF (imprimir → salvar como PDF, A4, sem margens).
-- Ao publicar mudanças, troque `VERSION` em `sw.js` para os visitantes receberem a versão nova.
+Edite os arquivos em `src/data/`. Um campo obrigatório faltando quebra o `npm run check`, então nada vai para o ar incompleto. O PDF do currículo é gerado de novo a cada build.
 
-## Rodar localmente
+## Publicação
 
-```bash
-python3 -m http.server 8000
-# abra http://localhost:8000
-```
+Em **Settings → Pages**, a origem deve ser **GitHub Actions**. Cada push na `main` roda os testes e publica.

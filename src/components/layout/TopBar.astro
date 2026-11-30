@@ -1,0 +1,81 @@
+---
+import { profile } from '../../data/profile';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const nav = [
+  { id: 'inicio', label: 'Início' },
+  { id: 'pesquisa', label: 'Pesquisa' },
+  { id: 'carreira', label: 'Carreira' },
+  { id: 'projetos', label: 'Projetos' },
+  { id: 'contato', label: 'Contato' }
+];
+---
+<header class="topbar" id="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="#inicio">
+      <span class="brand__mark" aria-hidden="true">lb</span>
+      <span class="brand__name">{profile.name}</span>
+      <span class="sr-only">, voltar ao início</span>
+    </a>
+    <nav class="topnav" aria-label="Seções">
+      <ul>
+        {nav.map((n) => <li><a href={`#${n.id}`} data-nav={n.id}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" type="button" data-tour-start aria-label="Fazer o tour guiado" title="Tour guiado">
+        <svg class="i" aria-hidden="true"><use href="#i-compass" /></svg>
+      </button>
+      <button class="icon-btn" type="button" data-a11y-open aria-label="Acessibilidade: contraste, tamanho do texto e mais" title="Acessibilidade" aria-haspopup="dialog">
+        <svg class="i" aria-hidden="true"><use href="#i-access" /></svg>
+      </button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema">
+        <svg class="i i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
+        <svg class="i i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
+      </button>
+      <a class="btn btn--primary btn--sm cv" href={base + 'curriculo-leticia-brondi.pdf'} download data-tour="cv">
+        <svg class="i" aria-hidden="true"><use href="#i-download" /></svg>Currículo
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    padding-top: env(safe-area-inset-top);
+    background: var(--bar-bg);
+    -webkit-backdrop-filter: saturate(1.5) blur(16px); backdrop-filter: saturate(1.5) blur(16px);
+    border-bottom: var(--border-w) solid transparent;
+    transition: border-color .3s;
+  }
+  :global(.topbar.is-scrolled) { border-bottom-color: var(--border); }
+  .topbar__inner { height: var(--topbar-h); display: flex; align-items: center; gap: var(--s4); }
+  .brand { display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font-weight: 700; margin-right: auto; white-space: nowrap; }
+  .brand__mark {
+    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+    background: var(--brand); color: var(--on-brand); font-weight: 800; letter-spacing: -.03em;
+  }
+  .brand__name { font-size: 1.05rem; }
+  .topnav ul { display: flex; gap: var(--s1); list-style: none; padding: 0; }
+  .topnav a {
+    display: block; padding: var(--s2) var(--s4); border-radius: var(--r-pill);
+    text-decoration: none; color: var(--ink-2); font-weight: 550; font-size: .95rem;
+  }
+  .topnav a:hover { color: var(--ink); background: var(--surface-2); }
+  .topnav a[aria-current="true"] { color: var(--brand); background: var(--brand-soft); }
+  .actions { display: flex; align-items: center; gap: var(--s1); }
+  .cv { margin-left: var(--s2); }
+
+  [data-theme-toggle] .i-moon { display: none; }
+  :global(:root[data-theme="light"]) [data-theme-toggle] .i-sun { display: none; }
+  :global(:root[data-theme="light"]) [data-theme-toggle] .i-moon { display: block; }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme="dark"])) [data-theme-toggle] .i-sun { display: none; }
+    :global(:root:not([data-theme="dark"])) [data-theme-toggle] .i-moon { display: block; }
+  }
+
+  @media (max-width: 899.98px) {
+    .topbar__inner { --topbar-h: 56px; height: 56px; }
+    .topnav, .cv { display: none; }
+  }
+</style>

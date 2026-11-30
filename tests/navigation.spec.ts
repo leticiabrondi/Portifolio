@@ -1,0 +1,81 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('tour-seen', '1'));
+  await page.goto('./');
+});
+
+test('link "pular para o conteúdo" é o primeiro foco e leva ao conteúdo', async ({ page }) => {
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Pular para o conteúdo' });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#conteudo')).toBeFocused();
+});
+
+test('aumentar o texto muda o tamanho da fonte e fica salvo', async ({ page }) => {
+  const size = () => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+  const before = await size();
+  await page.getByRole('button', { name: /Acessibilidade/ }).click();
+  await page.getByRole('button', { name: 'Aumentar texto' }).click();
+  await expect(page.locator('#scaleValue')).toHaveText('113%');
+  expect(await size()).toBeGreaterThan(before);
+  await page.reload();
+  expect(await size()).toBeGreaterThan(before);
+});
+
+test('alto contraste liga e desliga pelo painel', async ({ page }) => {
+  await page.getByRole('button', { name: /Acessibilidade/ }).click();
+  const sw = page.getByRole('switch', { name: /Alto contraste/ });
+  await sw.click();
+  await expect(sw).toHaveAttribute('aria-checked', 'true');
+  await expect(page.locator('html')).toHaveAttribute('data-contrast', 'high');
+  await page.getByRole('button', { name: 'Restaurar padrão' }).click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-contrast', 'high');
+});
+
+test('Esc fecha o painel e devolve o foco ao botão', async ({ page }) => {
+  const opener = page.getByRole('button', { name: /Acessibilidade/ });
+  await opener.click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Acessibilidade' })).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test('estudo de caso abre em diálogo e fecha devolvendo o foco', async ({ page }) => {
+  const card = page.locator('[data-open="dlg-simad"]');
+  await card.click();
+  const dlg = page.getByRole('dialog', { name: 'SIMAD' });
+  await expect(dlg).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dlg).toBeHidden();
+  await expect(card).toBeFocused();
+});
+
+test('filtro de projetos mostra só a área escolhida', async ({ page }) => {
+  await page.getByRole('button', { name: 'Design', exact: true }).click();
+  await expect(page.locator('#projList .item:not([hidden])')).toHaveCount(5);
+});
+
+test('tour percorre os 4 passos e fecha', async ({ page }) => {
+  await page.locator('[data-tour-start]').first().click();
+  for (let i = 1; i <= 4; i++) {
+    await expect(page.locator('#tourStep')).toHaveText(`Passo ${i} de 4`);
+    await page.locator('#tourNext').click();
+  }
+  await expect(page.locator('#tour')).toBeHidden();
+});
+
+test('no celular a barra de abas aparece e a Carreira tem abas', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'só no celular');
+  await expect(page.getByRole('navigation', { name: 'Navegação principal' })).toBeVisible();
+  await page.getByRole('tab', { name: 'Trilha e habilidades' }).click();
+  await expect(page.locator('[data-tour="trilha"]')).toBeVisible();
+  await expect(page.locator('#panel-exp')).toBeHidden();
+});
+
+test('PDF do currículo existe', async ({ request }) => {
+  const res = await request.get('curriculo-leticia-brondi.pdf');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('pdf');
+});

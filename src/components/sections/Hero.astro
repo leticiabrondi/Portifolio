@@ -1,0 +1,127 @@
+---
+import { profile } from '../../data/profile';
+import { research } from '../../data/research';
+import { courses } from '../../data/courses';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const facts = [
+  { icon: 'briefcase', label: 'Agora', html: 'Analista de Negócios (estágio) no <strong>Bradesco</strong>, Portal Corporativo' },
+  { icon: 'flask', label: 'Pesquisa', html: `Iniciação científica com <strong>bolsa ${research.funding}</strong>: IA generativa e PLN em saúde` },
+  { icon: 'cap', label: 'Formação', html: 'ADS no <strong>IFSP Pirituba</strong>, conclusão em 2027' },
+  { icon: 'code', label: 'Stack', html: 'Python, IA generativa, SQL, PySpark, Flask, Power BI' },
+  { icon: 'globe', label: 'Idiomas', html: profile.languages.filter((l) => l.name !== 'Português').map((l) => `${l.name} ${l.level}`).join(' · ') },
+  { icon: 'pin', label: 'Local', html: profile.location }
+];
+---
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <canvas class="hero__net" id="heroNet" aria-hidden="true"></canvas>
+  <div class="container grid">
+    <div class="intro">
+      <p class="status"><span class="dot" aria-hidden="true"></span>{profile.availability}</p>
+      <div class="id">
+        <img class="photo" src={base + 'img/leticia.webp'} alt="Foto de Letícia Brondi, sorrindo, com cabelo cacheado" width="640" height="640" fetchpriority="high" />
+        <div>
+          <h1 id="hero-title">{profile.name}</h1>
+          <p class="role">{profile.role}</p>
+        </div>
+      </div>
+      <p class="tagline">{profile.tagline}</p>
+      <p class="lead">{profile.intro}</p>
+      <div class="ctas">
+        <a class="btn btn--primary" href="#pesquisa">Conhecer a pesquisa<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+        <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
+      </div>
+    </div>
+
+    <aside class="snapshot" aria-labelledby="snap-title" data-tour="snapshot">
+      <div class="snap-head">
+        <h2 id="snap-title">Em 30 segundos</h2>
+        <span>para recrutadores</span>
+      </div>
+      <dl>
+        {facts.map((f) => (
+          <div>
+            <dt><svg class="i" aria-hidden="true"><use href={`#i-${f.icon}`} /></svg>{f.label}</dt>
+            <dd set:html={f.html} />
+          </div>
+        ))}
+      </dl>
+      <p class="mini"><strong>{courses.length} cursos</strong> em IA, dados e desenvolvimento (USP, SENAI, Fundação Bradesco)</p>
+      <div class="snap-actions">
+        <a class="btn btn--accent btn--block" href={base + 'curriculo-leticia-brondi.pdf'} download>
+          <svg class="i" aria-hidden="true"><use href="#i-download" /></svg>Baixar currículo (PDF)
+        </a>
+        <a class="btn btn--ghost" href={profile.links.linkedin} target="_blank" rel="noopener">
+          <svg class="i" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn<span class="sr-only"> (abre em nova aba)</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  import { initNetwork } from '../../scripts/network';
+  const c = document.getElementById('heroNet');
+  if (c instanceof HTMLCanvasElement) initNetwork(c);
+</script>
+
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem); }
+  .hero__net {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+    -webkit-mask-image: radial-gradient(110% 90% at 75% 30%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(110% 90% at 75% 30%, #000 30%, transparent 75%);
+  }
+  :global(:root[data-contrast="high"]) .hero__net { display: none; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .intro { display: grid; gap: var(--s5); justify-items: start; }
+  .status {
+    display: inline-flex; align-items: center; gap: var(--s2); padding: 6px 14px 6px 12px; border-radius: var(--r-pill);
+    background: var(--surface); border: var(--border-w) solid var(--border-2); font-size: var(--t-sm); font-weight: 550; color: var(--ink-2);
+  }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--live); flex: none; }
+  .id { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 1.5rem); }
+  .photo {
+    width: clamp(88px, 11vw, 136px); aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none;
+    border: 4px solid var(--surface); box-shadow: 0 0 0 3px var(--brand);
+  }
+  h1 { font-size: var(--t-hero); font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+  .role { margin-top: var(--s2); font-size: var(--t-lg); color: var(--ink-2); font-weight: 550; line-height: 1.3; }
+  .tagline {
+    font-size: var(--t-lg); font-weight: 700; color: var(--brand);
+    padding-left: var(--s3); border-left: 4px solid var(--accent);
+  }
+  .lead { font-size: 1.0625rem; color: var(--ink-2); max-width: 56ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+  .snapshot {
+    padding: clamp(1.25rem, 2.5vw, 1.75rem); display: grid; gap: var(--s4);
+    background: var(--surface); border: var(--border-w) solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow);
+  }
+  .snap-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
+  .snap-head h2 { font-size: var(--t-lg); }
+  .snap-head span { font-size: var(--t-sm); color: var(--ink-3); }
+  dl { display: grid; gap: var(--s3); }
+  dl > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s3); }
+  dt { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); color: var(--ink-3); font-weight: 550; }
+  dt .i { color: var(--brand); }
+  dd { font-size: .95rem; color: var(--ink-2); line-height: 1.45; }
+  .mini { font-size: var(--t-sm); color: var(--ink-2); padding: var(--s3); border-radius: var(--r-sm); background: var(--brand-soft); }
+  .snap-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); }
+
+  @media (max-width: 899.98px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .ctas .btn { flex: 1 1 auto; }
+  }
+  @media (max-width: 599.98px) {
+    .intro { gap: var(--s4); }
+    .photo { width: 80px; border-width: 3px; }
+    h1 { font-size: clamp(2.1rem, 10vw, 2.6rem); }
+    .role { font-size: 1.05rem; }
+    .tagline { font-size: 1.15rem; }
+    .lead { font-size: 1rem; }
+  }
+  @media (max-width: 420px) {
+    dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .snap-actions { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

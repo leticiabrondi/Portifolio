@@ -1,0 +1,60 @@
+---
+/* Tour guiado opcional de 4 passos. Convite aparece só na primeira visita. */
+---
+<div class="invite" id="tourInvite" role="region" aria-label="Convite para o tour" hidden>
+  <p><strong>Primeira vez por aqui?</strong> Um tour de 30 segundos mostra o essencial.</p>
+  <div class="invite__actions">
+    <button class="btn btn--primary btn--sm" type="button" data-tour-start>Fazer o tour</button>
+    <button class="btn btn--ghost btn--sm" type="button" id="tourDismiss">Agora não</button>
+  </div>
+</div>
+
+<div class="tour" id="tour" hidden>
+  <div class="tour__spot" id="tourSpot" aria-hidden="true"></div>
+  <div class="tour__pop" id="tourPop" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <p class="tour__step" id="tourStep"></p>
+    <h2 class="tour__title" id="tourTitle"></h2>
+    <p class="tour__text" id="tourText"></p>
+    <div class="tour__actions">
+      <button class="btn btn--ghost btn--sm" type="button" id="tourSkip">Pular</button>
+      <span class="spacer"></span>
+      <button class="btn btn--ghost btn--sm" type="button" id="tourPrev">Voltar</button>
+      <button class="btn btn--primary btn--sm" type="button" id="tourNext">Próximo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initTour } from '../../scripts/tour';
+  initTour();
+</script>
+
+<style>
+  .tour { position: fixed; inset: 0; z-index: 90; }
+  .tour__spot {
+    position: fixed; border-radius: 20px; pointer-events: none;
+    box-shadow: 0 0 0 4px var(--accent), 0 0 0 200vmax var(--scrim);
+    transition: all .45s var(--ease);
+  }
+  .tour__pop {
+    position: fixed; z-index: 91; width: min(360px, calc(100% - 32px)); padding: var(--s5);
+    border-radius: var(--r-lg); background: var(--surface); color: var(--ink);
+    border: var(--border-w) solid var(--border-2); box-shadow: var(--shadow-lg);
+    transition: top .45s var(--ease), left .45s var(--ease);
+  }
+  .tour__step { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--brand); }
+  .tour__title { font-size: var(--t-lg); margin: var(--s1) 0 var(--s2); }
+  .tour__text { color: var(--ink-2); }
+  .tour__actions { display: flex; gap: var(--s2); margin-top: var(--s4); align-items: center; }
+  .spacer { flex: 1; }
+  .invite {
+    position: fixed; z-index: 50; right: 20px; bottom: 20px; width: min(360px, calc(100% - 20px));
+    padding: var(--s4) var(--s5); border-radius: var(--r-lg); background: var(--surface);
+    border: var(--border-w) solid var(--border-2); box-shadow: var(--shadow-lg); color: var(--ink-2);
+  }
+  .invite__actions { display: flex; gap: var(--s2); margin-top: var(--s3); }
+  @media (max-width: 899.98px) {
+    .invite { left: 10px; right: 10px; width: auto; bottom: calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom)); }
+    .tour__pop { left: 0 !important; right: 0; bottom: 0; top: auto !important; width: 100%; border-radius: 26px 26px 0 0; padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom)); }
+  }
+</style>

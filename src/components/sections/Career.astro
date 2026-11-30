@@ -1,0 +1,111 @@
+---
+import { experience, education } from '../../data/experience';
+import { profile } from '../../data/profile';
+import { nextSteps } from '../../data/skills';
+import Trail from './Trail.astro';
+
+const months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const fmt = (ym: string) => { const [y, m] = ym.split('-'); return `${months[Number(m) - 1]}/${y}`; };
+const tabs = [
+  { id: 'exp', label: 'Experiência' },
+  { id: 'trilha', label: 'Trilha e habilidades' },
+  { id: 'formacao', label: 'Formação' }
+];
+---
+<section class="section" id="carreira" aria-labelledby="carreira-title" data-tour="carreira">
+  <div class="container">
+    <p class="kicker">Carreira</p>
+    <h2 id="carreira-title" class="section__title">Dados, produto e pessoas no dia a dia</h2>
+    <p class="section__lead">Do suporte técnico à análise de negócios em um dos maiores bancos do país, com IA e dados como direção.</p>
+
+    <div class="tabs" role="tablist" aria-label="Partes da carreira">
+      {tabs.map((t, i) => (
+        <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{t.label}</button>
+      ))}
+    </div>
+
+    <div class="panels">
+      <div class="panel" id="panel-exp" role="tabpanel" aria-labelledby="tab-exp" data-panel>
+        <h3 class="subhead">Experiência</h3>
+        <ol class="timeline">
+          {experience.map((e) => (
+            <li class:list={['job', { now: !e.end }]}>
+              <div class="job-head">
+                <h4>{e.role}</h4>
+                <span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : 'atual'}</span>
+              </div>
+              <p class="org">{e.org}{e.team ? ` · ${e.team}` : ''} · {e.place}</p>
+              <p class="summary">{e.summary}</p>
+              <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
+              <ul class="tags" aria-label="Ferramentas e competências">{e.tags.map((t) => <li>{t}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="panel" id="panel-trilha" role="tabpanel" aria-labelledby="tab-trilha" data-panel>
+        <Trail />
+      </div>
+
+      <div class="panel" id="panel-formacao" role="tabpanel" aria-labelledby="tab-formacao" data-panel>
+        <h3 class="subhead">Formação</h3>
+        <div class="edu">
+          {education.map((e) => (
+            <article>
+              <span class="edu-icon" aria-hidden="true"><svg class="i"><use href={`#i-${e.icon}`} /></svg></span>
+              <div><h4>{e.title}</h4><p>{e.org} · {e.period}</p></div>
+            </article>
+          ))}
+          <article>
+            <span class="edu-icon" aria-hidden="true"><svg class="i"><use href="#i-globe" /></svg></span>
+            <div><h4>Idiomas</h4><p>{profile.languages.map((l) => `${l.name} ${l.level}`).join(' · ')}</p></div>
+          </article>
+          <article>
+            <span class="edu-icon" aria-hidden="true"><svg class="i"><use href="#i-arrow" /></svg></span>
+            <div><h4>Próximos estudos</h4><p>{nextSteps.join(' · ')}</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCareerTabs } from '../../scripts/career';
+  initCareerTabs();
+</script>
+
+<style>
+  .tabs { display: none; }
+  .panels { display: grid; gap: clamp(2rem, 5vw, 3.5rem); margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+  .subhead { font-size: var(--t-lg); margin-bottom: var(--s4); }
+  .timeline { display: grid; gap: var(--s4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .job { position: relative; display: grid; gap: var(--s2); align-content: start; padding: var(--s5); padding-left: calc(var(--s5) + 6px); border-radius: var(--r-lg); background: var(--surface); border: var(--border-w) solid var(--border); }
+  .job::before { content: ""; position: absolute; left: 0; top: var(--s5); bottom: var(--s5); width: 4px; border-radius: 0 4px 4px 0; background: var(--border-2); }
+  .job.now::before { background: var(--brand); }
+  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); align-items: baseline; }
+  .job-head h4 { font-size: 1.12rem; }
+  .when { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-3); white-space: nowrap; }
+  .org { color: var(--brand); font-weight: 650; font-size: .95rem; }
+  .summary { color: var(--ink); }
+  .points { display: grid; gap: var(--s1); padding-left: 1.2em; list-style: disc; color: var(--ink-2); font-size: .95rem; margin-bottom: var(--s2); }
+  .edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+  .edu article { display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface); border: var(--border-w) solid var(--border); }
+  .edu-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); flex: none; }
+  .edu h4 { font-size: 1rem; margin-bottom: var(--s1); }
+  .edu p { font-size: .95rem; color: var(--ink-2); }
+
+  @media (max-width: 899.98px) {
+    .tabs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; margin-top: var(--s5);
+      border-radius: var(--r-pill); background: var(--surface-2); border: var(--border-w) solid var(--border);
+      position: sticky; top: calc(56px + env(safe-area-inset-top) + 8px); z-index: 5;
+    }
+    .tabs button { min-height: 44px; border-radius: var(--r-pill); font-weight: 650; font-size: .85rem; color: var(--ink-2); line-height: 1.15; padding: 0 6px; }
+    .tabs button[aria-selected="true"] { background: var(--surface); color: var(--brand); box-shadow: var(--shadow); }
+    :global(.is-tabbed) .panel:not(.is-active) { display: none; }
+    .panels { margin-top: var(--s4); }
+    .panel .subhead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .timeline, .edu { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
