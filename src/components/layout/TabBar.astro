@@ -1,13 +1,17 @@
 ---
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
 const tabs = [
-  { id: 'inicio', label: 'Início', icon: 'home' },
-  { id: 'pesquisa', label: 'Pesquisa', icon: 'flask' },
-  { id: 'carreira', label: 'Carreira', icon: 'briefcase' },
-  { id: 'projetos', label: 'Projetos', icon: 'grid' },
-  { id: 'contato', label: 'Contato', icon: 'mail' }
+  { id: 'inicio', label: t.navHome, icon: 'home' },
+  { id: 'pesquisa', label: t.navResearch, icon: 'flask' },
+  { id: 'carreira', label: t.navCareer, icon: 'briefcase' },
+  { id: 'projetos', label: t.navProjects, icon: 'grid' },
+  { id: 'contato', label: t.navContact, icon: 'mail' }
 ];
 ---
-<nav class="tabbar" aria-label="Navegação principal">
+<nav class="tabbar" aria-label={t.navMain}>
   {tabs.map((t) => (
     <a href={`#${t.id}`} data-nav={t.id}>
       <svg class="i" aria-hidden="true"><use href={`#i-${t.icon}`} /></svg>

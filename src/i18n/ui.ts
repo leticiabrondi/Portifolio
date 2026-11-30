@@ -1,0 +1,244 @@
+/* Textos de interface nos três idiomas. Conteúdo (experiência, projetos…) fica em src/data. */
+import type { T3 } from './index';
+
+export const ui = {
+  // página
+  metaTitle: { pt: 'Letícia Brondi · IA, Dados e Desenvolvimento', en: 'Letícia Brondi · AI, Data and Development', es: 'Letícia Brondi · IA, Datos y Desarrollo' },
+  metaDesc: {
+    pt: 'Letícia Brondi: pesquisadora de iniciação científica em IA generativa e PLN (bolsa CNPq), Analista de Negócios no Bradesco e estudante de ADS no IFSP.',
+    en: 'Letícia Brondi: undergraduate researcher in generative AI and NLP (CNPq scholarship), Business Analyst intern at Bradesco and Systems Development student at IFSP.',
+    es: 'Letícia Brondi: investigadora de iniciación científica en IA generativa y PLN (beca CNPq), Analista de Negocios en Bradesco y estudiante de Desarrollo de Sistemas en el IFSP.'
+  },
+  skip: { pt: 'Pular para o conteúdo', en: 'Skip to content', es: 'Saltar al contenido' },
+
+  // navegação
+  navHome: { pt: 'Início', en: 'Home', es: 'Inicio' },
+  navResearch: { pt: 'Pesquisa', en: 'Research', es: 'Investigación' },
+  navCareer: { pt: 'Carreira', en: 'Career', es: 'Carrera' },
+  navProjects: { pt: 'Projetos', en: 'Projects', es: 'Proyectos' },
+  navContact: { pt: 'Contato', en: 'Contact', es: 'Contacto' },
+  navSections: { pt: 'Seções', en: 'Sections', es: 'Secciones' },
+  navMain: { pt: 'Navegação principal', en: 'Main navigation', es: 'Navegación principal' },
+  backHome: { pt: ', voltar ao início', en: ', back to top', es: ', volver al inicio' },
+  tourBtn: { pt: 'Fazer o tour guiado', en: 'Take the guided tour', es: 'Hacer el recorrido guiado' },
+  tourTitle: { pt: 'Tour guiado', en: 'Guided tour', es: 'Recorrido guiado' },
+  a11yBtn: { pt: 'Acessibilidade: contraste, tamanho do texto e mais', en: 'Accessibility: contrast, text size and more', es: 'Accesibilidad: contraste, tamaño del texto y más' },
+  themeBtn: { pt: 'Alternar tema', en: 'Toggle theme', es: 'Cambiar tema' },
+  cv: { pt: 'Currículo', en: 'Résumé', es: 'Currículum' },
+  langLabel: { pt: 'Idioma', en: 'Language', es: 'Idioma' },
+
+  // acessibilidade
+  a11y: { pt: 'Acessibilidade', en: 'Accessibility', es: 'Accesibilidad' },
+  a11yClose: { pt: 'Fechar painel de acessibilidade', en: 'Close accessibility panel', es: 'Cerrar panel de accesibilidad' },
+  textSize: { pt: 'Tamanho do texto', en: 'Text size', es: 'Tamaño del texto' },
+  textSmaller: { pt: 'Diminuir texto', en: 'Decrease text', es: 'Reducir texto' },
+  textBigger: { pt: 'Aumentar texto', en: 'Increase text', es: 'Aumentar texto' },
+  theme: { pt: 'Tema', en: 'Theme', es: 'Tema' },
+  themeSystem: { pt: 'Sistema', en: 'System', es: 'Sistema' },
+  themeLight: { pt: 'Claro', en: 'Light', es: 'Claro' },
+  themeDark: { pt: 'Escuro', en: 'Dark', es: 'Oscuro' },
+  contrast: { pt: 'Alto contraste', en: 'High contrast', es: 'Alto contraste' },
+  contrastHint: { pt: 'Cores puras e bordas fortes (contraste 7:1)', en: 'Pure colours and strong borders (7:1 contrast)', es: 'Colores puros y bordes fuertes (contraste 7:1)' },
+  legible: { pt: 'Fonte de alta legibilidade', en: 'High-legibility font', es: 'Fuente de alta legibilidad' },
+  legibleHint: { pt: 'Atkinson Hyperlegible, criada para baixa visão', en: 'Atkinson Hyperlegible, designed for low vision', es: 'Atkinson Hyperlegible, creada para baja visión' },
+  spacing: { pt: 'Espaçamento de texto ampliado', en: 'Wider text spacing', es: 'Espaciado de texto ampliado' },
+  spacingHint: { pt: 'Mais espaço entre linhas, letras e palavras', en: 'More space between lines, letters and words', es: 'Más espacio entre líneas, letras y palabras' },
+  links: { pt: 'Sublinhar links', en: 'Underline links', es: 'Subrayar enlaces' },
+  linksHint: { pt: 'Links identificáveis sem depender de cor', en: 'Links you can spot without relying on colour', es: 'Enlaces identificables sin depender del color' },
+  motion: { pt: 'Pausar animações', en: 'Pause animations', es: 'Pausar animaciones' },
+  motionHint: { pt: 'Remove movimentos e transições', en: 'Removes motion and transitions', es: 'Quita movimientos y transiciones' },
+  reset: { pt: 'Restaurar padrão', en: 'Restore defaults', es: 'Restablecer' },
+  a11yNote: { pt: 'Também funciona com o zoom do navegador (Ctrl e +) e com leitores de tela.', en: 'Also works with browser zoom (Ctrl and +) and screen readers.', es: 'También funciona con el zoom del navegador (Ctrl y +) y con lectores de pantalla.' },
+
+  // tour
+  tourInvite: { pt: 'Convite para o tour', en: 'Tour invitation', es: 'Invitación al recorrido' },
+  tourFirst: { pt: 'Primeira vez por aqui?', en: 'First time here?', es: '¿Primera vez por aquí?' },
+  tourPitch: { pt: 'Um tour de 30 segundos mostra o essencial.', en: 'A 30-second tour shows the essentials.', es: 'Un recorrido de 30 segundos muestra lo esencial.' },
+  tourStart: { pt: 'Fazer o tour', en: 'Take the tour', es: 'Hacer el recorrido' },
+  tourLater: { pt: 'Agora não', en: 'Not now', es: 'Ahora no' },
+  tourSkip: { pt: 'Pular', en: 'Skip', es: 'Saltar' },
+  tourPrev: { pt: 'Voltar', en: 'Back', es: 'Atrás' },
+  tourNext: { pt: 'Próximo', en: 'Next', es: 'Siguiente' },
+
+  // início
+  photoAlt: { pt: 'Foto de Letícia Brondi, sorrindo, com cabelo cacheado', en: 'Photo of Letícia Brondi smiling, with curly hair', es: 'Foto de Letícia Brondi sonriendo, con el pelo rizado' },
+  ctaResearch: { pt: 'Conhecer a pesquisa', en: 'See my research', es: 'Ver mi investigación' },
+  ctaProjects: { pt: 'Ver projetos', en: 'See projects', es: 'Ver proyectos' },
+  snapTitle: { pt: 'Em 30 segundos', en: 'In 30 seconds', es: 'En 30 segundos' },
+  snapFor: { pt: 'para recrutadores', en: 'for recruiters', es: 'para reclutadores' },
+  factNow: { pt: 'Agora', en: 'Now', es: 'Ahora' },
+  factResearch: { pt: 'Pesquisa', en: 'Research', es: 'Investigación' },
+  factEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
+  factStack: { pt: 'Stack', en: 'Stack', es: 'Stack' },
+  factLangs: { pt: 'Idiomas', en: 'Languages', es: 'Idiomas' },
+  factPlace: { pt: 'Local', en: 'Location', es: 'Ubicación' },
+  factNowHtml: {
+    pt: 'Analista de Negócios (estágio) no <strong>Bradesco</strong>, Portal Corporativo',
+    en: 'Business Analyst (intern) at <strong>Bradesco</strong>, Corporate Portal',
+    es: 'Analista de Negocios (prácticas) en <strong>Bradesco</strong>, Portal Corporativo'
+  },
+  factResearchHtml: {
+    pt: 'Iniciação científica em <strong>IA generativa e PLN</strong>, bolsa CNPq',
+    en: 'Undergraduate research in <strong>generative AI and NLP</strong>, CNPq scholarship',
+    es: 'Iniciación científica en <strong>IA generativa y PLN</strong>, beca CNPq'
+  },
+  factEduHtml: {
+    pt: 'ADS no <strong>IFSP Pirituba</strong>, conclusão em 2027',
+    en: 'Systems Analysis and Development at <strong>IFSP</strong>, graduating 2027',
+    es: 'Análisis y Desarrollo de Sistemas en el <strong>IFSP</strong>, termino en 2027'
+  },
+  coursesMini: {
+    pt: 'em IA, dados e desenvolvimento (USP, SENAI, Fundação Bradesco)',
+    en: 'in AI, data and development (USP, SENAI, Fundação Bradesco)',
+    es: 'en IA, datos y desarrollo (USP, SENAI, Fundação Bradesco)'
+  },
+  downloadCv: { pt: 'Baixar currículo (PDF)', en: 'Download résumé (PDF)', es: 'Descargar currículum (PDF)' },
+  newTab: { pt: ' (abre em nova aba)', en: ' (opens in a new tab)', es: ' (se abre en una pestaña nueva)' },
+
+  // pesquisa
+  ic: { pt: 'Iniciação científica', en: 'Undergraduate research', es: 'Iniciación científica' },
+  scholarship: { pt: 'Bolsa', en: 'Scholarship', es: 'Beca' },
+  researchSteps: { pt: 'Etapas da pesquisa', en: 'Research stages', es: 'Etapas de la investigación' },
+  advisor: { pt: 'Orientador', en: 'Advisor', es: 'Director' },
+  institution: { pt: 'Instituição', en: 'Institution', es: 'Institución' },
+  funding: { pt: 'Fomento', en: 'Funding', es: 'Financiación' },
+  areas: { pt: 'Áreas', en: 'Fields', es: 'Áreas' },
+  officialTitle: { pt: 'Título do projeto', en: 'Project title', es: 'Título del proyecto' },
+  whatIsPv: { pt: 'O que é farmacovigilância?', en: 'What is pharmacovigilance?', es: '¿Qué es la farmacovigilancia?' },
+  whatIsPvText: {
+    pt: 'É a área que monitora a segurança dos medicamentos depois que chegam ao mercado. Boa parte dos efeitos adversos nunca é notificada oficialmente, e é aí que a IA entra: ler grandes volumes de texto informal e encontrar o que fica de fora.',
+    en: 'It is the field that monitors the safety of medicines once they reach the market. Many adverse effects are never officially reported, and that is where AI comes in: reading large volumes of informal text and finding what gets left out.',
+    es: 'Es el área que vigila la seguridad de los medicamentos una vez que llegan al mercado. Muchos efectos adversos nunca se notifican oficialmente, y ahí entra la IA: leer grandes volúmenes de texto informal y encontrar lo que queda fuera.'
+  },
+  researchNote: {
+    pt: 'Artigo e resultados vão aparecer aqui quando a pesquisa for concluída.',
+    en: 'The paper and results will appear here once the research is complete.',
+    es: 'El artículo y los resultados aparecerán aquí cuando concluya la investigación.'
+  },
+
+  // carreira
+  careerTitle: { pt: 'Dados, produto e pessoas no meu dia a dia', en: 'Data, product and people, every day', es: 'Datos, producto y personas en mi día a día' },
+  careerLead: {
+    pt: 'Do suporte técnico à análise de negócios em um dos maiores bancos do país, com IA e dados como direção.',
+    en: 'From tech support to business analysis at one of Brazil’s largest banks, with AI and data as my direction.',
+    es: 'Del soporte técnico al análisis de negocios en uno de los mayores bancos de Brasil, con la IA y los datos como rumbo.'
+  },
+  careerParts: { pt: 'Partes da carreira', en: 'Career sections', es: 'Partes de la carrera' },
+  tabExp: { pt: 'Experiência', en: 'Experience', es: 'Experiencia' },
+  tabTrail: { pt: 'Trilha e habilidades', en: 'Path and skills', es: 'Ruta y habilidades' },
+  tabEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
+  present: { pt: 'atual', en: 'present', es: 'actual' },
+  toolsSkills: { pt: 'Ferramentas e competências', en: 'Tools and skills', es: 'Herramientas y competencias' },
+  languages: { pt: 'Idiomas', en: 'Languages', es: 'Idiomas' },
+  nextStudies: { pt: 'Próximos estudos', en: 'Next up', es: 'Próximos estudios' },
+
+  // trilha
+  trailTitle: { pt: 'Trilha de aprendizagem', en: 'Learning path', es: 'Ruta de aprendizaje' },
+  trailSub: {
+    pt: 'De Python e desenvolvimento em 2024 para IA e Dados em 2026. Toque em um curso para ver os detalhes.',
+    en: 'From Python and development in 2024 to AI and Data in 2026. Tap a course to see the details.',
+    es: 'De Python y desarrollo en 2024 a IA y Datos en 2026. Toca un curso para ver los detalles.'
+  },
+  trailSummary: { pt: 'Resumo dos cursos', en: 'Course summary', es: 'Resumen de los cursos' },
+  courses: { pt: 'cursos', en: 'courses', es: 'cursos' },
+  hoursLogged: { pt: 'registradas', en: 'logged', es: 'registradas' },
+  institutions: { pt: 'instituições', en: 'institutions', es: 'instituciones' },
+  filterTrail: { pt: 'Filtrar trilha por área', en: 'Filter path by field', es: 'Filtrar ruta por área' },
+  all: { pt: 'Todas', en: 'All', es: 'Todas' },
+  area: { pt: 'Área', en: 'Field', es: 'Área' },
+  skillsOf: { pt: 'Habilidades de', en: 'Skills in', es: 'Habilidades de' },
+  trailLegend: {
+    pt: 'O tamanho de cada ponto acompanha a carga horária. Cursos sem carga informada aparecem no tamanho padrão.',
+    en: 'Each dot grows with course hours. Courses without listed hours use the default size.',
+    es: 'El tamaño de cada punto sigue la carga horaria. Los cursos sin carga informada usan el tamaño estándar.'
+  },
+  ms2024: { pt: 'Técnico em Multimeios', en: 'Multimedia technical diploma', es: 'Técnico en Multimedios' },
+  ms2025: { pt: 'Entro no IFSP e na TDS', en: 'Start at IFSP and TDS', es: 'Entro al IFSP y a TDS' },
+  ms2026: { pt: 'Bradesco e bolsa CNPq', en: 'Bradesco and CNPq scholarship', es: 'Bradesco y beca CNPq' },
+
+  // projetos
+  projTitle: { pt: 'Do problema à entrega', en: 'From problem to delivery', es: 'Del problema a la entrega' },
+  projLead: { pt: 'Cada projeto mostra o problema, o meu papel e como fiz.', en: 'Each project shows the problem, my role and how I built it.', es: 'Cada proyecto muestra el problema, mi papel y cómo lo hice.' },
+  filterProjects: { pt: 'Filtrar projetos', en: 'Filter projects', es: 'Filtrar proyectos' },
+  fAll: { pt: 'Todos', en: 'All', es: 'Todos' },
+  fAiData: { pt: 'IA e Dados', en: 'AI and Data', es: 'IA y Datos' },
+  fDev: { pt: 'Desenvolvimento', en: 'Development', es: 'Desarrollo' },
+  fDesign: { pt: 'Design', en: 'Design', es: 'Diseño' },
+  featured: { pt: 'em destaque', en: 'featured', es: 'destacado' },
+  caseStudy: { pt: 'Ver estudo de caso', en: 'See case study', es: 'Ver caso de estudio' },
+  allOnGithub: { pt: 'Ver tudo no GitHub', en: 'See everything on GitHub', es: 'Ver todo en GitHub' },
+  closeDetails: { pt: 'Fechar detalhes', en: 'Close details', es: 'Cerrar detalles' },
+  screenOf: { pt: 'Tela do projeto', en: 'Screenshot of', es: 'Pantalla del proyecto' },
+  problem: { pt: 'Problema', en: 'Problem', es: 'Problema' },
+  myRole: { pt: 'Meu papel', en: 'My role', es: 'Mi papel' },
+  how: { pt: 'Como', en: 'How', es: 'Cómo' },
+  result: { pt: 'Resultado', en: 'Result', es: 'Resultado' },
+  tech: { pt: 'Tecnologias', en: 'Technologies', es: 'Tecnologías' },
+
+  // contato
+  contactTitle: { pt: 'Vamos conversar?', en: 'Let’s talk?', es: '¿Hablamos?' },
+  contactLead: {
+    pt: 'Estou aberta a vagas júnior e de estágio em IA, Dados e Desenvolvimento, e a colaborações em pesquisa. Respondo rápido.',
+    en: 'I’m open to junior and internship roles in AI, Data and Development, and to research collaborations. I reply quickly.',
+    es: 'Estoy abierta a puestos junior y de prácticas en IA, Datos y Desarrollo, y a colaboraciones de investigación. Respondo rápido.'
+  },
+  copyEmail: { pt: 'Copiar e-mail', en: 'Copy e-mail', es: 'Copiar e-mail' },
+  cvPdf: { pt: 'Currículo PDF', en: 'Résumé PDF', es: 'Currículum PDF' },
+
+  // rodapé
+  footerMade: { pt: 'Feito com Astro e TypeScript, testado com Playwright e axe', en: 'Built with Astro and TypeScript, tested with Playwright and axe', es: 'Hecho con Astro y TypeScript, probado con Playwright y axe' },
+  printCv: { pt: 'Currículo para impressão', en: 'Printable résumé', es: 'Currículum para imprimir' },
+
+  // currículo
+  cvBack: { pt: '← Voltar ao portfólio', en: '← Back to portfolio', es: '← Volver al portafolio' },
+  cvDownload: { pt: 'Baixar PDF', en: 'Download PDF', es: 'Descargar PDF' },
+  cvActions: { pt: 'Ações', en: 'Actions', es: 'Acciones' },
+  cvOf: { pt: 'Currículo de', en: 'Résumé of', es: 'Currículum de' },
+  cvResearch: { pt: 'Pesquisa', en: 'Research', es: 'Investigación' },
+  cvOngoing: { pt: 'em andamento', en: 'ongoing', es: 'en curso' },
+  cvExp: { pt: 'Experiência', en: 'Experience', es: 'Experiencia' },
+  cvFeatured: { pt: 'Projeto em destaque', en: 'Featured project', es: 'Proyecto destacado' },
+  cvEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
+  cvSkills: { pt: 'Habilidades', en: 'Skills', es: 'Habilidades' },
+  cvCourses: { pt: 'Cursos', en: 'Courses', es: 'Cursos' }
+} satisfies Record<string, T3>;
+
+/* Textos usados pelos scripts no navegador (vão para a página como JSON). */
+export const clientUi = {
+  themeToLight: { pt: 'Mudar para tema claro', en: 'Switch to light theme', es: 'Cambiar a tema claro' },
+  themeToDark: { pt: 'Mudar para tema escuro', en: 'Switch to dark theme', es: 'Cambiar a tema oscuro' },
+  copied: { pt: 'E-mail copiado', en: 'E-mail copied', es: 'E-mail copiado' },
+  copyFail: { pt: 'Não deu para copiar. O e-mail está no botão ao lado.', en: 'Couldn’t copy. The e-mail is on the button next to it.', es: 'No se pudo copiar. El e-mail está en el botón de al lado.' },
+  stepOf: { pt: 'Passo {i} de {n}', en: 'Step {i} of {n}', es: 'Paso {i} de {n}' },
+  finish: { pt: 'Concluir', en: 'Done', es: 'Terminar' },
+  next: { pt: 'Próximo', en: 'Next', es: 'Siguiente' },
+  projCount: { pt: '{n} projeto(s) em {f}', en: '{n} project(s) in {f}', es: '{n} proyecto(s) en {f}' },
+  fall: { pt: 'todos', en: 'all', es: 'todos' },
+  fia: { pt: 'IA e Dados', en: 'AI and Data', es: 'IA y Datos' },
+  fdev: { pt: 'Desenvolvimento', en: 'Development', es: 'Desarrollo' },
+  fdesign: { pt: 'Design', en: 'Design', es: 'Diseño' },
+  t1Title: { pt: 'O essencial em 30 segundos', en: 'The essentials in 30 seconds', es: 'Lo esencial en 30 segundos' },
+  t1Text: {
+    pt: 'Cargo atual, pesquisa, formação e stack num só lugar, com o currículo em PDF a um toque.',
+    en: 'Current role, research, education and stack in one place, with the PDF résumé one tap away.',
+    es: 'Puesto actual, investigación, formación y stack en un solo lugar, con el currículum en PDF a un toque.'
+  },
+  t2Title: { pt: 'Minha pesquisa em IA', en: 'My AI research', es: 'Mi investigación en IA' },
+  t2Text: {
+    pt: 'Bolsista CNPq no IFSP: uso IA generativa e PLN para ler textos reais de redes sociais e encontrar reações adversas a medicamentos.',
+    en: 'CNPq scholar at IFSP: I use generative AI and NLP to read real social media text and find adverse drug reactions.',
+    es: 'Becaria CNPq en el IFSP: uso IA generativa y PLN para leer textos reales de redes sociales y encontrar reacciones adversas a medicamentos.'
+  },
+  t3Title: { pt: 'Trilha de aprendizagem', en: 'Learning path', es: 'Ruta de aprendizaje' },
+  t3Text: {
+    pt: 'Cada ponto é um curso, do tamanho das horas estudadas. Dá para ver minha evolução até IA e Dados.',
+    en: 'Each dot is a course, sized by study hours. You can see how I moved toward AI and Data.',
+    es: 'Cada punto es un curso, del tamaño de las horas estudiadas. Se ve mi evolución hacia IA y Datos.'
+  },
+  t4Title: { pt: 'Vamos conversar?', en: 'Let’s talk?', es: '¿Hablamos?' },
+  t4Text: {
+    pt: 'Baixe meu currículo ou fale comigo por e-mail e LinkedIn. O botão de acessibilidade, no topo, ajusta contraste e tamanho do texto.',
+    en: 'Download my résumé or reach me by e-mail and LinkedIn. The accessibility button at the top adjusts contrast and text size.',
+    es: 'Descarga mi currículum o escríbeme por e-mail y LinkedIn. El botón de accesibilidad, arriba, ajusta el contraste y el tamaño del texto.'
+  }
+} satisfies Record<string, T3>;

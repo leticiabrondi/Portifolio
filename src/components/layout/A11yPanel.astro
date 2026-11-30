@@ -1,41 +1,45 @@
 ---
 /* Painel de acessibilidade. As escolhas ficam salvas no navegador da pessoa. */
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
 const toggles = [
-  { key: 'contrast', on: 'high', label: 'Alto contraste', hint: 'Cores puras e bordas fortes (contraste 7:1)' },
-  { key: 'font', on: 'legible', label: 'Fonte de alta legibilidade', hint: 'Atkinson Hyperlegible, criada para baixa visão' },
-  { key: 'spacing', on: 'wide', label: 'Espaçamento de texto ampliado', hint: 'Mais espaço entre linhas, letras e palavras' },
-  { key: 'links', on: 'underline', label: 'Sublinhar links', hint: 'Links identificáveis sem depender de cor' },
-  { key: 'motion', on: 'reduce', label: 'Pausar animações', hint: 'Remove movimentos e transições' }
+  { key: 'contrast', on: 'high', label: t.contrast, hint: t.contrastHint },
+  { key: 'font', on: 'legible', label: t.legible, hint: t.legibleHint },
+  { key: 'spacing', on: 'wide', label: t.spacing, hint: t.spacingHint },
+  { key: 'links', on: 'underline', label: t.links, hint: t.linksHint },
+  { key: 'motion', on: 'reduce', label: t.motion, hint: t.motionHint }
 ];
 ---
 <dialog class="panel" id="a11yPanel" aria-labelledby="a11yTitle">
   <div class="panel__inner">
     <header class="panel__head">
-      <h2 id="a11yTitle">Acessibilidade</h2>
-      <button class="icon-btn" type="button" data-close aria-label="Fechar painel de acessibilidade">
+      <h2 id="a11yTitle">{t.a11y}</h2>
+      <button class="icon-btn" type="button" data-close aria-label={t.a11yClose}>
         <svg class="i" aria-hidden="true"><use href="#i-close" /></svg>
       </button>
     </header>
 
     <div class="group">
-      <p class="label" id="sizeLabel">Tamanho do texto</p>
+      <p class="label" id="sizeLabel">{t.textSize}</p>
       <div class="stepper" role="group" aria-labelledby="sizeLabel">
-        <button type="button" class="step" data-scale="-1" aria-label="Diminuir texto">
+        <button type="button" class="step" data-scale="-1" aria-label={t.textSmaller}>
           <svg class="i" aria-hidden="true"><use href="#i-minus" /></svg>
         </button>
         <output id="scaleValue" aria-live="polite">100%</output>
-        <button type="button" class="step" data-scale="1" aria-label="Aumentar texto">
+        <button type="button" class="step" data-scale="1" aria-label={t.textBigger}>
           <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
         </button>
       </div>
     </div>
 
     <fieldset class="group">
-      <legend class="label">Tema</legend>
+      <legend class="label">{t.theme}</legend>
       <div class="seg">
-        <label><input type="radio" name="theme" value="system" /><span>Sistema</span></label>
-        <label><input type="radio" name="theme" value="light" /><span>Claro</span></label>
-        <label><input type="radio" name="theme" value="dark" /><span>Escuro</span></label>
+        <label><input type="radio" name="theme" value="system" /><span>{t.themeSystem}</span></label>
+        <label><input type="radio" name="theme" value="light" /><span>{t.themeLight}</span></label>
+        <label><input type="radio" name="theme" value="dark" /><span>{t.themeDark}</span></label>
       </div>
     </fieldset>
 
@@ -54,9 +58,9 @@ const toggles = [
     </ul>
 
     <button type="button" class="btn btn--ghost btn--block" data-reset>
-      <svg class="i" aria-hidden="true"><use href="#i-reset" /></svg>Restaurar padrão
+      <svg class="i" aria-hidden="true"><use href="#i-reset" /></svg>{t.reset}
     </button>
-    <p class="note">Também funciona com o zoom do navegador (Ctrl e +) e com leitores de tela.</p>
+    <p class="note">{t.a11yNote}</p>
   </div>
 </dialog>
 

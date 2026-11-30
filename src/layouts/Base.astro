@@ -1,5 +1,6 @@
 ---
 import '@fontsource-variable/figtree';
+import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/atkinson-hyperlegible/400.css';
 import '@fontsource/atkinson-hyperlegible/700.css';
@@ -7,14 +8,17 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import IconSprite from '../components/ui/IconSprite.astro';
 
-interface Props { title: string; description: string; path?: string }
-const { title, description, path = '' } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const canonical = new URL(base + path, Astro.site).href;
+import { LANGS, LANG_META, pagePath, clientStrings, BASE, type Lang } from '../i18n';
+
+interface Props { title: string; description: string; lang: Lang; path?: string }
+const { title, description, lang, path = '' } = Astro.props;
+const base = BASE;
+const canonical = new URL(pagePath(lang, path), Astro.site).href;
 const ogImage = new URL(base + 'og.png', Astro.site).href;
+const alternates = LANGS.map((l) => ({ l, href: new URL(pagePath(l, path), Astro.site).href }));
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={LANG_META[lang].html}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -23,14 +27,16 @@ const ogImage = new URL(base + 'og.png', Astro.site).href;
   <meta name="author" content="Letícia Brondi">
   <link rel="canonical" href={canonical}>
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale" content={LANG_META[lang].og}>
+  {alternates.map((a) => <link rel="alternate" hreflang={LANG_META[a.l].html} href={a.href} />)}
+  <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:image" content={ogImage}>
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0c1517" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf8fd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#110d18" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Letícia">
@@ -53,12 +59,13 @@ const ogImage = new URL(base + 'og.png', Astro.site).href;
   </script>
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Person', name: 'Letícia Brondi Carvalheiro',
-    jobTitle: 'Analista de Negócios · Bolsista de Iniciação Científica em IA', url: canonical,
+    jobTitle: 'Analista de Negócios · Pesquisadora de Iniciação Científica em IA Generativa', url: canonical,
     sameAs: ['https://www.linkedin.com/in/leticiabrondi/', 'https://github.com/leticiabrondi'],
     alumniOf: 'Instituto Federal de São Paulo (IFSP)'
   })} />
 </head>
 <body>
+  <script type="application/json" id="i18n" set:html={JSON.stringify(clientStrings(lang))} />
   <IconSprite />
   <slot />
 </body>

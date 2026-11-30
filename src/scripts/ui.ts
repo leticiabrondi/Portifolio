@@ -1,4 +1,5 @@
 /* Copiar e-mail com aviso, e o aviso (toast) em si. */
+import { tc } from './i18n';
 export function toast(msg: string) {
   const t = document.getElementById('toast');
   if (!t) return;
@@ -11,7 +12,7 @@ export function toast(msg: string) {
 export function initCopy() {
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
     b.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy!); toast('E-mail copiado'); }
+      try { await navigator.clipboard.writeText(b.dataset.copy!); toast(tc('copied')); }
       catch { toast(b.dataset.copy!); }
     })
   );

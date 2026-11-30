@@ -59,9 +59,14 @@ main:focus, section:focus { outline: none; }
   background: var(--surface-2); color: var(--ink-2); border: var(--border-w) solid var(--border);
 }
 
-.kicker { font-size: var(--t-sm); font-weight: 650; color: var(--brand); margin-bottom: var(--s3); }
+.kicker {
+  display: inline-flex; align-items: center; gap: var(--s2); margin-bottom: var(--s3);
+  font-family: var(--font-mono); font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--brand);
+}
+/* marcador da marca: um ponto de rede em lima com contorno violeta */
+.kicker::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--brand); flex: none; }
 .section { padding-block: clamp(3rem, 7vw, 5rem); }
-.section__title { font-size: var(--t-xl); font-weight: 750; max-width: 22ch; }
+.section__title { font-size: var(--t-xl); font-weight: 700; letter-spacing: -.03em; max-width: 22ch; }
 .section__lead { margin-top: var(--s3); color: var(--ink-2); max-width: 62ch; font-size: 1.0625rem; }
 
 /* ---------- Preferências do painel de acessibilidade ---------- */

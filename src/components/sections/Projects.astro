@@ -1,22 +1,26 @@
 ---
-import { projects } from '../../data/projects';
-import { profile } from '../../data/profile';
+import { content } from '../../data';
+import { useT, BASE, type Lang } from '../../i18n';
 import type { Area } from '../../data/types';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { projects, profile } = content(lang);
+const base = BASE;
 const filters: { id: 'todos' | Area; label: string }[] = [
-  { id: 'todos', label: 'Todos' },
-  { id: 'ia', label: 'IA e Dados' },
-  { id: 'dev', label: 'Desenvolvimento' },
-  { id: 'design', label: 'Design' }
+  { id: 'todos', label: t.fAll },
+  { id: 'ia', label: t.fAiData },
+  { id: 'dev', label: t.fDev },
+  { id: 'design', label: t.fDesign }
 ];
 ---
 <section class="section" id="projetos" aria-labelledby="projetos-title">
   <div class="container">
-    <p class="kicker">Projetos</p>
-    <h2 id="projetos-title" class="section__title">Do problema à entrega</h2>
-    <p class="section__lead">Cada projeto mostra o problema, o meu papel e como foi feito.</p>
+    <p class="kicker">{t.navProjects}</p>
+    <h2 id="projetos-title" class="section__title">{t.projTitle}</h2>
+    <p class="section__lead">{t.projLead}</p>
 
-    <div class="filters" role="group" aria-label="Filtrar projetos">
+    <div class="filters" role="group" aria-label={t.filterProjects}>
       {filters.map((f, i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.id}>{f.label}</button>)}
     </div>
     <p class="sr-only" aria-live="polite" id="projStatus"></p>
@@ -31,10 +35,10 @@ const filters: { id: 'todos' | Area; label: string }[] = [
                 : <span class="placeholder"><svg class="i"><use href="#i-pin" /></svg><span>{p.name}</span></span>}
             </span>
             <span class="body">
-              <span class="meta">{p.year} · {p.kind}{p.featured ? ' · em destaque' : ''}</span>
+              <span class="meta">{p.year} · {p.kind}{p.featured ? ` · ${t.featured}` : ''}</span>
               <span class="name">{p.name}</span>
               <span class="summary">{p.summary}</span>
-              <span class="more">Ver estudo de caso<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+              <span class="more">{t.caseStudy}<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></span>
             </span>
           </button>
         </li>
@@ -42,7 +46,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
     </ul>
 
     <p class="all">
-      <a href={profile.links.github} target="_blank" rel="noopener">Ver tudo no GitHub<svg class="i" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only"> (abre em nova aba)</span></a>
+      <a href={profile.links.github} target="_blank" rel="noopener">{t.allOnGithub}<svg class="i" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a>
     </p>
   </div>
 
@@ -50,18 +54,18 @@ const filters: { id: 'todos' | Area; label: string }[] = [
     <dialog class="sheet" id={`dlg-${p.id}`} aria-labelledby={`dlg-${p.id}-t`}>
       <div class="sheet__inner">
         <div class="grab" aria-hidden="true"></div>
-        <button class="icon-btn close" type="button" data-close aria-label="Fechar detalhes"><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
-        {p.img && <img class="sheet__img" src={base + p.img} alt={`Tela do projeto ${p.name}`} width="1200" height="700" loading="lazy" />}
+        <button class="icon-btn close" type="button" data-close aria-label={t.closeDetails}><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
+        {p.img && <img class="sheet__img" src={base + p.img} alt={`${t.screenOf} ${p.name}`} width="1200" height="700" loading="lazy" />}
         <div class="sheet__body">
           <p class="meta">{p.year} · {p.kind}</p>
           <h2 id={`dlg-${p.id}-t`}>{p.name}</h2>
           <dl class="case">
-            <div><dt>Problema</dt><dd>{p.problem}</dd></div>
-            <div><dt>Meu papel</dt><dd>{p.role}</dd></div>
-            <div><dt>Como</dt><dd>{p.how}</dd></div>
-            {p.result && <div><dt>Resultado</dt><dd>{p.result}</dd></div>}
+            <div><dt>{t.problem}</dt><dd>{p.problem}</dd></div>
+            <div><dt>{t.myRole}</dt><dd>{p.role}</dd></div>
+            <div><dt>{t.how}</dt><dd>{p.how}</dd></div>
+            {p.result && <div><dt>{t.result}</dt><dd>{p.result}</dd></div>}
           </dl>
-          <ul class="tags" aria-label="Tecnologias">{p.tags.map((t) => <li>{t}</li>)}</ul>
+          <ul class="tags" aria-label={t.tech}>{p.tags.map((t) => <li>{t}</li>)}</ul>
           {p.links && <p class="links">{p.links.map((l) => <a class="btn btn--ghost btn--sm" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</p>}
         </div>
       </div>

@@ -1,6 +1,11 @@
 ---
-import { profile } from '../../data/profile';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import { content } from '../../data';
+import { useT, cvFile, BASE, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { profile } = content(lang);
+const base = BASE;
 const socials = [
   { href: profile.links.linkedin, label: 'LinkedIn', icon: 'linkedin' },
   { href: profile.links.github, label: 'GitHub', icon: 'github' },
@@ -10,18 +15,18 @@ const socials = [
 <section class="section" id="contato" aria-labelledby="contato-title">
   <div class="container">
     <div class="box" data-tour="contato">
-      <p class="kicker">Contato</p>
-      <h2 id="contato-title">Vamos conversar?</h2>
-      <p class="lead">Aberta a vagas júnior e de estágio em IA, Dados e Desenvolvimento, e a colaborações em pesquisa. Respondo rápido.</p>
+      <p class="kicker">{t.navContact}</p>
+      <h2 id="contato-title">{t.contactTitle}</h2>
+      <p class="lead">{t.contactLead}</p>
       <div class="email">
         <a class="btn btn--primary" href={`mailto:${profile.email}`}><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>{profile.email}</a>
-        <button class="btn btn--ghost" type="button" data-copy={profile.email}><svg class="i" aria-hidden="true"><use href="#i-copy" /></svg>Copiar e-mail</button>
+        <button class="btn btn--ghost" type="button" data-copy={profile.email}><svg class="i" aria-hidden="true"><use href="#i-copy" /></svg>{t.copyEmail}</button>
       </div>
       <ul class="socials">
         {socials.map((s) => (
-          <li><a href={s.href} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href={`#i-${s.icon}`} /></svg>{s.label}<span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href={s.href} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href={`#i-${s.icon}`} /></svg>{s.label}<span class="sr-only">{t.newTab}</span></a></li>
         ))}
-        <li><a href={base + 'curriculo-leticia-brondi.pdf'} download><svg class="i" aria-hidden="true"><use href="#i-download" /></svg>Currículo PDF</a></li>
+        <li><a href={base + cvFile(lang)} download><svg class="i" aria-hidden="true"><use href="#i-download" /></svg>{t.cvPdf}</a></li>
       </ul>
     </div>
   </div>

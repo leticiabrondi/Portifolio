@@ -74,8 +74,31 @@ test('no celular a barra de abas aparece e a Carreira tem abas', async ({ page, 
   await expect(page.locator('#panel-exp')).toBeHidden();
 });
 
-test('PDF do currículo existe', async ({ request }) => {
-  const res = await request.get('curriculo-leticia-brondi.pdf');
-  expect(res.status()).toBe(200);
-  expect(res.headers()['content-type']).toContain('pdf');
+for (const file of ['curriculo-leticia-brondi.pdf', 'cv-leticia-brondi-en.pdf', 'cv-leticia-brondi-es.pdf']) {
+  test(`PDF do currículo existe (${file})`, async ({ request }) => {
+    const res = await request.get(file);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('pdf');
+  });
+}
+
+test('versões em inglês e espanhol têm idioma e textos próprios', async ({ page }) => {
+  await page.goto('./en/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Letícia Brondi');
+  await expect(page.getByText('AI that understands people.')).toBeVisible();
+  await page.goto('./es/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+  await expect(page.getByText('IA que entiende a las personas.')).toBeVisible();
+});
+
+test('seletor de idioma leva para a versão em inglês', async ({ page, isMobile }) => {
+  if (isMobile) {
+    await page.getByRole('button', { name: /Idioma/ }).click();
+    await page.locator('#langMenu').getByRole('link', { name: 'English' }).click();
+  } else {
+    await page.getByRole('navigation', { name: 'Idioma' }).getByRole('link', { name: 'English' }).click();
+  }
+  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });

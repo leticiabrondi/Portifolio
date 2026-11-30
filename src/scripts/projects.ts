@@ -1,5 +1,6 @@
 /* Filtros e diálogos (bottom sheet no celular) dos projetos. */
-const LABEL: Record<string, string> = { todos: 'todos', ia: 'IA e Dados', dev: 'Desenvolvimento', design: 'Design' };
+import { tc } from './i18n';
+const label = (f: string) => tc(f === 'todos' ? 'fall' : `f${f}`);
 
 export function initProjects() {
   const list = document.getElementById('projList');
@@ -19,7 +20,7 @@ export function initProjects() {
       it.hidden = !show;
       if (show) shown++;
     });
-    if (status) status.textContent = `${shown} projeto${shown === 1 ? '' : 's'} em ${LABEL[f]}`;
+    if (status) status.textContent = tc('projCount', { n: shown, f: label(f) });
   }));
 
   document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((btn) => {

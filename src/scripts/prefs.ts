@@ -1,4 +1,5 @@
 /* Preferências de tema e acessibilidade: aplicadas no <html> e salvas no navegador. */
+import { tc } from './i18n';
 export type Prefs = {
   theme?: 'light' | 'dark';
   contrast?: 'high';
@@ -47,7 +48,7 @@ export function initPrefs() {
   const sync = () => {
     // botão de tema do topo
     document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) =>
-      b.setAttribute('aria-label', currentTheme() === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro')
+      b.setAttribute('aria-label', currentTheme() === 'dark' ? tc('themeToLight') : tc('themeToDark'))
     );
     if (!panel) return;
     const scale = prefs.scale ?? 1;

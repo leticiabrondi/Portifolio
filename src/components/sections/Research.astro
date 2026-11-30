@@ -1,19 +1,24 @@
 ---
-import { research } from '../../data/research';
+import { content } from '../../data';
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { research } = content(lang);
 ---
 <section class="section" id="pesquisa" aria-labelledby="pesquisa-title">
   <div class="container">
-    <p class="kicker">Pesquisa</p>
+    <p class="kicker">{t.navResearch}</p>
     <article class="card" data-tour="pesquisa">
       <div class="badges">
         <span class="badge badge--live"><span class="dot" aria-hidden="true"></span>{research.status}</span>
-        <span class="badge">Iniciação científica</span>
-        <span class="badge badge--accent">Bolsa {research.funding}</span>
+        <span class="badge">{t.ic}</span>
+        <span class="badge badge--accent">{t.scholarship} {research.funding}</span>
       </div>
       <h2 id="pesquisa-title">{research.title}</h2>
       <p class="question">{research.question}</p>
 
-      <ol class="steps" aria-label="Etapas da pesquisa">
+      <ol class="steps" aria-label={t.researchSteps}>
         {research.steps.map((s, i) => (
           <li>
             <span class="icon" aria-hidden="true"><svg class="i"><use href={`#i-${s.icon}`} /></svg></span>
@@ -24,17 +29,18 @@ import { research } from '../../data/research';
       </ol>
 
       <dl class="meta">
-        <div><dt>Orientador</dt><dd>{research.advisor}</dd></div>
-        <div><dt>Instituição</dt><dd>{research.institution}</dd></div>
-        <div><dt>Fomento</dt><dd>{research.funding}</dd></div>
-        <div><dt>Áreas</dt><dd>{research.areas.join(' · ')}</dd></div>
+        <div><dt>{t.advisor}</dt><dd>{research.advisor}</dd></div>
+        <div><dt>{t.institution}</dt><dd>{research.institution}</dd></div>
+        <div><dt>{t.funding}</dt><dd>{research.funding}</dd></div>
+        <div><dt>{t.areas}</dt><dd>{research.areas.join(' · ')}</dd></div>
+        <div class="full"><dt>{t.officialTitle}</dt><dd>{research.subtitle}</dd></div>
       </dl>
 
       <details>
-        <summary>O que é farmacovigilância?</summary>
-        <p>É a área que monitora a segurança dos medicamentos depois que chegam ao mercado: detectar, avaliar e prevenir efeitos adversos. Como boa parte desses efeitos não é notificada oficialmente, fontes como as redes sociais ajudam a enxergar o que fica de fora.</p>
+        <summary>{t.whatIsPv}</summary>
+        <p>{t.whatIsPvText}</p>
       </details>
-      <p class="note">Artigo e resultados serão publicados aqui quando a pesquisa for concluída.</p>
+      <p class="note">{t.researchNote}</p>
     </article>
   </div>
 </section>
@@ -66,6 +72,8 @@ import { research } from '../../data/research';
   .meta { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); }
   .meta dt { font-size: var(--t-sm); color: var(--ink-3); }
   .meta dd { font-weight: 650; }
+  .meta .full { flex-basis: 100%; }
+  .meta .full dd { font-weight: 500; font-style: italic; color: var(--ink-2); }
   details { border-radius: var(--r); border: var(--border-w) solid var(--border-2); max-width: 68ch; }
   summary { cursor: pointer; padding: var(--s3) var(--s4); font-weight: 650; min-height: 48px; display: flex; align-items: center; }
   details p { padding: 0 var(--s4) var(--s4); color: var(--ink-2); }

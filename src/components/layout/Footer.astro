@@ -1,12 +1,15 @@
 ---
-import { profile } from '../../data/profile';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import { useT, pagePath, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const name = 'Letícia Brondi';
 const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container footer__inner">
-    <p>© {year} {profile.name}</p>
-    <p>Feito com Astro e TypeScript, testado com Playwright e axe · <a href={base + 'curriculo/'}>Currículo para impressão</a></p>
+    <p>© {year} {name}</p>
+    <p>{t.footerMade} · <a href={pagePath(lang, 'curriculo/')}>{t.printCv}</a></p>
   </div>
 </footer>
 <style>

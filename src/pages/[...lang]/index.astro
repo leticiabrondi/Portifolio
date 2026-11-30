@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopBar from '../../components/layout/TopBar.astro';
+import TabBar from '../../components/layout/TabBar.astro';
+import Footer from '../../components/layout/Footer.astro';
+import A11yPanel from '../../components/layout/A11yPanel.astro';
+import Tour from '../../components/layout/Tour.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Research from '../../components/sections/Research.astro';
+import Career from '../../components/sections/Career.astro';
+import Projects from '../../components/sections/Projects.astro';
+import Contact from '../../components/sections/Contact.astro';
+import { useT, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: undefined }, props: { lang: 'pt' } },
+    { params: { lang: 'en' }, props: { lang: 'en' } },
+    { params: { lang: 'es' }, props: { lang: 'es' } }
+  ];
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+---
+<Base lang={lang} title={t.metaTitle} description={t.metaDesc}>
+  <a class="skip" href="#conteudo">{t.skip}</a>
+  <TopBar lang={lang} />
+  <main id="conteudo" tabindex="-1">
+    <Hero lang={lang} />
+    <Research lang={lang} />
+    <Career lang={lang} />
+    <Projects lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Footer lang={lang} />
+  <TabBar lang={lang} />
+  <A11yPanel lang={lang} />
+  <Tour lang={lang} />
+</Base>
+
+<script>
+  import { initNav } from '../../scripts/nav';
+  initNav();
+</script>
+
+<style>
+  .skip { position: fixed; left: 12px; top: -100px; z-index: 100; padding: 10px 16px; border-radius: var(--r-sm); background: var(--brand); color: var(--on-brand); font-weight: 650; text-decoration: none; }
+  .skip:focus { top: 12px; }
+</style>

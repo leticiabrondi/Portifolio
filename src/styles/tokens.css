@@ -1,11 +1,12 @@
 /* ============================================================
-   TOKENS — cor, tipo, espaço. PALETA PROVISÓRIA (petróleo + âmbar),
-   a definir com a Letícia no documento de identidade da marca.
-   Modos: tema (claro/escuro/sistema) × contraste (normal/alto).
+   TOKENS — cor, tipo, espaço. Marca: VIOLETA + LIMA.
+   Violeta (criatividade, imaginação, tech com personalidade) é a cor da marca;
+   lima é a faísca de energia e destaque. Sem o azul padrão de currículo.
+   Modos: tema (claro/escuro/sistema) × contraste (normal/alto). Todos os pares de texto ≥ 4,5:1.
    ============================================================ */
 :root {
   --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: var(--font-sans);
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* escala de espaço: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 */
@@ -23,52 +24,56 @@
   --focus: var(--brand);
 
   /* claro */
-  --bg: #f7f4ee;
+  --bg: #faf8fd;
   --surface: #ffffff;
-  --surface-2: #efebe2;
-  --ink: #12201f;
-  --ink-2: #3e4c4b;
-  --ink-3: #56625f;
-  --border: rgba(18, 32, 31, .12);
-  --border-2: rgba(18, 32, 31, .22);
-  --brand: #0f5c63;
+  --surface-2: #f1edf8;
+  --ink: #1d1529;
+  --ink-2: #463d55;
+  --ink-3: #625a72;
+  --border: rgba(29, 21, 41, .11);
+  --border-2: rgba(29, 21, 41, .22);
+  --brand: #5b2bc4;
   --on-brand: #ffffff;
-  --brand-soft: rgba(15, 92, 99, .09);
-  --accent: #f2a541;
-  --on-accent: #1d1302;
-  --live: #1d7a3a;
-  --bar-bg: rgba(247, 244, 238, .86);
-  --shadow: 0 1px 2px rgba(18, 32, 31, .05), 0 10px 30px rgba(18, 32, 31, .07);
-  --shadow-lg: 0 24px 60px rgba(18, 32, 31, .18);
-  --scrim: rgba(10, 18, 18, .55);
-  --net: 15, 92, 99;
+  --brand-soft: rgba(91, 43, 196, .09);
+  --accent: #c8f04a;
+  --on-accent: #1d1529;
+  --highlight: #c8f04a;
+  --live: #2c6e0e;
+  --bar-bg: rgba(250, 248, 253, .86);
+  --shadow: 0 1px 2px rgba(29, 21, 41, .05), 0 10px 30px rgba(60, 30, 120, .08);
+  --shadow-lg: 0 24px 60px rgba(40, 20, 80, .2);
+  --scrim: rgba(17, 10, 28, .55);
+  --net: 91, 43, 196;
+  --net-node: 120, 160, 20;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0c1517; --surface: #122023; --surface-2: #182a2d;
-    --ink: #eef3f1; --ink-2: #b9c6c4; --ink-3: #94a5a2;
+    --bg: #110d18; --surface: #1a1424; --surface-2: #241c31;
+    --ink: #f3effa; --ink-2: #c9c0d8; --ink-3: #a499b5;
     --border: rgba(255, 255, 255, .09); --border-2: rgba(255, 255, 255, .18);
-    --brand: #5cc4c9; --on-brand: #062326; --brand-soft: rgba(92, 196, 201, .12);
-    --accent: #f5b35c; --on-accent: #1d1302; --live: #5fd38a;
-    --bar-bg: rgba(12, 21, 23, .84);
+    --brand: #b89cff; --on-brand: #1a0b3d; --brand-soft: rgba(184, 156, 255, .13);
+    --accent: #d4f75c; --on-accent: #1a1a08; --highlight: rgba(212, 247, 92, .26); --live: #a8e85a;
+    --bar-bg: rgba(17, 13, 24, .84);
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
     --shadow-lg: 0 24px 60px rgba(0, 0, 0, .6); --scrim: rgba(0, 0, 0, .7);
-    --net: 92, 196, 201;
+    --net: 184, 156, 255;
+    --net-node: 212, 247, 92;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0c1517; --surface: #122023; --surface-2: #182a2d;
-  --ink: #eef3f1; --ink-2: #b9c6c4; --ink-3: #94a5a2;
+  --bg: #110d18; --surface: #1a1424; --surface-2: #241c31;
+  --ink: #f3effa; --ink-2: #c9c0d8; --ink-3: #a499b5;
   --border: rgba(255, 255, 255, .09); --border-2: rgba(255, 255, 255, .18);
-  --brand: #5cc4c9; --on-brand: #062326; --brand-soft: rgba(92, 196, 201, .12);
-  --accent: #f5b35c; --on-accent: #1d1302; --live: #5fd38a;
-  --bar-bg: rgba(12, 21, 23, .84);
+  --brand: #b89cff; --on-brand: #1a0b3d; --brand-soft: rgba(184, 156, 255, .13);
+  --accent: #d4f75c; --on-accent: #1a1a08; --highlight: rgba(212, 247, 92, .26); --live: #a8e85a;
+  --bar-bg: rgba(17, 13, 24, .84);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, .6); --scrim: rgba(0, 0, 0, .7);
-  --net: 92, 196, 201;
+  --net: 184, 156, 255;
+  --net-node: 212, 247, 92;
   color-scheme: dark;
 }
 
@@ -77,8 +82,8 @@
   --bg: #ffffff; --surface: #ffffff; --surface-2: #ffffff;
   --ink: #000000; --ink-2: #000000; --ink-3: #1a1a1a;
   --border: #000000; --border-2: #000000; --border-w: 2px;
-  --brand: #00393e; --on-brand: #ffffff; --brand-soft: #e6f2f3;
-  --accent: #ffd166; --on-accent: #000000; --live: #005a1e;
+  --brand: #3d0f9e; --on-brand: #ffffff; --brand-soft: #efe8ff;
+  --accent: #d8ff5a; --on-accent: #000000; --highlight: #d8ff5a; --live: #1f5200;
   --bar-bg: #ffffff; --shadow: none; --shadow-lg: 0 0 0 2px #000;
   --focus: #000000;
   color-scheme: light;
@@ -88,9 +93,9 @@
     --bg: #000000; --surface: #000000; --surface-2: #000000;
     --ink: #ffffff; --ink-2: #ffffff; --ink-3: #f0f0f0;
     --border: #ffffff; --border-2: #ffffff;
-    --brand: #8ff5fa; --on-brand: #000000; --brand-soft: #002a2d;
-    --accent: #ffd166; --live: #7dffa8; --bar-bg: #000000; --shadow-lg: 0 0 0 2px #fff;
-    --focus: #ffd166;
+    --brand: #d6c6ff; --on-brand: #000000; --brand-soft: #1f0f45;
+    --accent: #e4ff7a; --highlight: #3a4410; --live: #c4ff7a; --bar-bg: #000000; --shadow-lg: 0 0 0 2px #fff;
+    --focus: #e4ff7a;
     color-scheme: dark;
   }
 }
@@ -98,9 +103,9 @@
   --bg: #000000; --surface: #000000; --surface-2: #000000;
   --ink: #ffffff; --ink-2: #ffffff; --ink-3: #f0f0f0;
   --border: #ffffff; --border-2: #ffffff;
-  --brand: #8ff5fa; --on-brand: #000000; --brand-soft: #002a2d;
-  --accent: #ffd166; --live: #7dffa8; --bar-bg: #000000; --shadow-lg: 0 0 0 2px #fff;
-  --focus: #ffd166;
+  --brand: #d6c6ff; --on-brand: #000000; --brand-soft: #1f0f45;
+  --accent: #e4ff7a; --highlight: #3a4410; --live: #c4ff7a; --bar-bg: #000000; --shadow-lg: 0 0 0 2px #fff;
+  --focus: #e4ff7a;
   color-scheme: dark;
 }
 
@@ -108,10 +113,10 @@
 :root { font-size: calc(100% * var(--scale, 1)); }
 :root[data-font="legible"] { --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif; }
 
-/* ---------- Cores das áreas (trilha e filtros) ---------- */
-:root { --area-ia: #0f5c63; --area-dados: #2b5fa8; --area-dev: #9a5a00; --area-design: #a63d66; }
+/* ---------- Cores das áreas (trilha e filtros): violeta, verde-água, lima e magenta ---------- */
+:root { --area-ia: #6a35d6; --area-dados: #0b7466; --area-dev: #4a7300; --area-design: #b3266f; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --area-ia: #5cc4c9; --area-dados: #8ab4f0; --area-dev: #f5b35c; --area-design: #f08cb3; }
+  :root:not([data-theme="light"]) { --area-ia: #b89cff; --area-dados: #5ed8c4; --area-dev: #c8f04a; --area-design: #ff8fc8; }
 }
-:root[data-theme="dark"] { --area-ia: #5cc4c9; --area-dados: #8ab4f0; --area-dev: #f5b35c; --area-design: #f08cb3; }
+:root[data-theme="dark"] { --area-ia: #b89cff; --area-dados: #5ed8c4; --area-dev: #c8f04a; --area-design: #ff8fc8; }
 :root[data-contrast="high"] { --area-ia: var(--ink); --area-dados: var(--ink); --area-dev: var(--ink); --area-design: var(--ink); }

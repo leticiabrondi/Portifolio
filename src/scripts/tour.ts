@@ -1,14 +1,15 @@
 /* Tour guiado: destaca 4 pontos da jornada do recrutador. */
 import { motionReduced } from './prefs';
+import { tc } from './i18n';
 
 const SEEN = 'tour-seen';
 const isMobile = () => window.matchMedia('(max-width: 899.98px)').matches;
 
-const STEPS: { panel?: string; target: string[]; title: string; text: string }[] = [
-  { target: ['[data-tour="snapshot"]'], title: 'O essencial em 30 segundos', text: 'Cargo atual, pesquisa, formação e stack num só lugar, com o currículo em PDF a um toque.' },
-  { target: ['[data-tour="pesquisa"]'], title: 'Iniciação científica', text: 'Bolsista CNPq no IFSP: IA generativa e PLN para encontrar reações adversas a medicamentos relatadas em redes sociais.' },
-  { panel: 'panel-trilha', target: ['[data-tour="trilha"]', '[data-tour="carreira"]'], title: 'Trilha de aprendizagem', text: 'Cada ponto é um curso, do tamanho das horas estudadas. Dá para ver a evolução até IA e Dados.' },
-  { target: ['[data-tour="cv"]', '[data-tour="contato"]'], title: 'Vamos conversar?', text: 'Baixe o currículo ou fale comigo por e-mail e LinkedIn. E o botão de acessibilidade, no topo, ajusta contraste e tamanho do texto.' }
+const STEPS: { panel?: string; target: string[]; key: string }[] = [
+  { target: ['[data-tour="snapshot"]'], key: 't1' },
+  { target: ['[data-tour="pesquisa"]'], key: 't2' },
+  { panel: 'panel-trilha', target: ['[data-tour="trilha"]', '[data-tour="carreira"]'], key: 't3' },
+  { target: ['[data-tour="cv"]', '[data-tour="contato"]'], key: 't4' }
 ];
 
 const visible = (n: Element | null): n is HTMLElement => !!n && (n as HTMLElement).getClientRects().length > 0;
@@ -58,11 +59,11 @@ export function initTour() {
     const s = STEPS[i];
     if (s.panel) document.dispatchEvent(new CustomEvent('showpanel', { detail: s.panel }));
     const target = s.target.map((q) => document.querySelector(q)).find(visible);
-    $('tourStep').textContent = `Passo ${i + 1} de ${STEPS.length}`;
-    $('tourTitle').textContent = s.title;
-    $('tourText').textContent = s.text;
+    $('tourStep').textContent = tc('stepOf', { i: i + 1, n: STEPS.length });
+    $('tourTitle').textContent = tc(`${s.key}Title`);
+    $('tourText').textContent = tc(`${s.key}Text`);
     prev.hidden = i === 0;
-    next.textContent = i === STEPS.length - 1 ? 'Concluir' : 'Próximo';
+    next.textContent = i === STEPS.length - 1 ? tc('finish') : tc('next');
     if (!target) return;
     const fits = target.getBoundingClientRect().height < window.innerHeight * 0.5;
     target.scrollIntoView({ behavior: motionReduced() ? 'auto' : 'smooth', block: isMobile() ? 'start' : fits ? 'center' : 'start' });

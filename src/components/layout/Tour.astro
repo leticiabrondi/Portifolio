@@ -1,11 +1,15 @@
 ---
 /* Tour guiado opcional de 4 passos. Convite aparece só na primeira visita. */
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
 ---
-<div class="invite" id="tourInvite" role="region" aria-label="Convite para o tour" hidden>
-  <p><strong>Primeira vez por aqui?</strong> Um tour de 30 segundos mostra o essencial.</p>
+<div class="invite" id="tourInvite" role="region" aria-label={t.tourInvite} hidden>
+  <p><strong>{t.tourFirst}</strong> {t.tourPitch}</p>
   <div class="invite__actions">
-    <button class="btn btn--primary btn--sm" type="button" data-tour-start>Fazer o tour</button>
-    <button class="btn btn--ghost btn--sm" type="button" id="tourDismiss">Agora não</button>
+    <button class="btn btn--primary btn--sm" type="button" data-tour-start>{t.tourStart}</button>
+    <button class="btn btn--ghost btn--sm" type="button" id="tourDismiss">{t.tourLater}</button>
   </div>
 </div>
 
@@ -16,10 +20,10 @@
     <h2 class="tour__title" id="tourTitle"></h2>
     <p class="tour__text" id="tourText"></p>
     <div class="tour__actions">
-      <button class="btn btn--ghost btn--sm" type="button" id="tourSkip">Pular</button>
+      <button class="btn btn--ghost btn--sm" type="button" id="tourSkip">{t.tourSkip}</button>
       <span class="spacer"></span>
-      <button class="btn btn--ghost btn--sm" type="button" id="tourPrev">Voltar</button>
-      <button class="btn btn--primary btn--sm" type="button" id="tourNext">Próximo</button>
+      <button class="btn btn--ghost btn--sm" type="button" id="tourPrev">{t.tourPrev}</button>
+      <button class="btn btn--primary btn--sm" type="button" id="tourNext">{t.tourNext}</button>
     </div>
   </div>
 </div>

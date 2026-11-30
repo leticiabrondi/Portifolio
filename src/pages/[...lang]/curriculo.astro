@@ -2,29 +2,36 @@
 /* Currículo para impressão. O PDF é gerado a partir desta página no build
    (scripts/build-cv.mjs), então site e PDF nunca ficam diferentes. */
 import '@fontsource-variable/figtree';
-import { profile } from '../data/profile';
-import { research } from '../data/research';
-import { experience, education } from '../data/experience';
-import { courses } from '../data/courses';
-import { skillGroups } from '../data/skills';
-import { projects } from '../data/projects';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-const fmt = (ym: string) => { const [y, m] = ym.split('-'); return `${months[Number(m) - 1]}/${y}`; };
+import '@fontsource-variable/bricolage-grotesque';
+import { content } from '../../data';
+import { useT, fmtMonth, pagePath, cvFile, LANG_META, BASE, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: undefined }, props: { lang: 'pt' } },
+    { params: { lang: 'en' }, props: { lang: 'en' } },
+    { params: { lang: 'es' }, props: { lang: 'es' } }
+  ];
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const { profile, research, experience, education, courses, skillGroups, projects } = content(lang);
+const base = BASE;
+const fmt = (ym: string) => fmtMonth(ym, lang);
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang={LANG_META[lang].html}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Currículo · {profile.name}</title>
-  <meta name="description" content={`Currículo de ${profile.fullName}.`}>
+  <title>{t.cv} · {profile.name}</title>
+  <meta name="description" content={`${t.cvOf} ${profile.fullName}.`}>
   <link rel="icon" href={base + 'icons/icon-32.png'} sizes="32x32">
 </head>
 <body>
-  <nav class="bar" aria-label="Ações">
-    <a href={base}>← Voltar ao portfólio</a>
-    <a class="primary" href={base + 'curriculo-leticia-brondi.pdf'} download>Baixar PDF</a>
+  <nav class="bar" aria-label={t.cvActions}>
+    <a href={pagePath(lang)}>{t.cvBack}</a>
+    <a class="primary" href={base + cvFile(lang)} download>{t.cvDownload}</a>
   </nav>
   <main class="page">
     <header>
@@ -41,23 +48,23 @@ const fmt = (ym: string) => { const [y, m] = ym.split('-'); return `${months[Num
     </header>
     <p class="summary">{profile.intro} {profile.availability}.</p>
 
-    <h2>Pesquisa</h2>
+    <h2>{t.cvResearch}</h2>
     <div class="item highlight">
-      <div class="head"><h3>Iniciação científica · Bolsa {research.funding}</h3><span class="when">em andamento</span></div>
-      <p class="org">{research.institution} · Orientador: {research.advisor}</p>
-      <p class="txt"><b>{research.subtitle}.</b> IA generativa e PLN para identificar, em publicações de redes sociais, relatos de reações adversas a medicamentos que não chegam aos canais oficiais.</p>
+      <div class="head"><h3>{t.ic} · {t.scholarship} {research.funding}</h3><span class="when">{t.cvOngoing}</span></div>
+      <p class="org">{research.institution} · {t.advisor}: {research.advisor}</p>
+      <p class="txt"><b>{research.subtitle}.</b> {research.cvText}</p>
     </div>
 
-    <h2>Experiência</h2>
+    <h2>{t.cvExp}</h2>
     {experience.map((e) => (
       <div class="item">
-        <div class="head"><h3>{e.role}</h3><span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : 'atual'}</span></div>
+        <div class="head"><h3>{e.role}</h3><span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : t.present}</span></div>
         <p class="org">{e.org}{e.team ? ` · ${e.team}` : ''} · {e.place}</p>
         <ul class="pts">{e.points.map((p) => <li>{p}</li>)}</ul>
       </div>
     ))}
 
-    <h2>Projeto em destaque</h2>
+    <h2>{t.cvFeatured}</h2>
     {projects.filter((p) => p.featured).map((p) => (
       <div class="item">
         <div class="head"><h3>{p.name}</h3><span class="when">{p.year}</span></div>
@@ -67,25 +74,25 @@ const fmt = (ym: string) => { const [y, m] = ym.split('-'); return `${months[Num
 
     <div class="cols">
       <section>
-        <h2>Formação</h2>
+        <h2>{t.cvEdu}</h2>
         {education.map((e) => (
           <div class="item">
             <div class="head"><h3>{e.title}</h3><span class="when">{e.period}</span></div>
             <p class="org">{e.org}</p>
           </div>
         ))}
-        <h2>Idiomas</h2>
+        <h2>{t.languages}</h2>
         <p class="org">{profile.languages.map((l) => `${l.name} ${l.level}`).join(' · ')}</p>
       </section>
       <section>
-        <h2>Habilidades</h2>
+        <h2>{t.cvSkills}</h2>
         <dl class="skills">
           {skillGroups.map((g) => (<><dt>{g.title}</dt><dd>{g.skills.join(', ')}</dd></>))}
         </dl>
       </section>
     </div>
 
-    <h2>Cursos</h2>
+    <h2>{t.cvCourses}</h2>
     <ul class="courses">
       {courses.map((c) => <li><b>{c.name}</b>{c.hours ? ` (${c.hours}h)` : ''} · {c.issuer}, {c.year}</li>)}
     </ul>
@@ -94,16 +101,16 @@ const fmt = (ym: string) => { const [y, m] = ym.split('-'); return `${months[Num
 </html>
 
 <style is:global>
-  :root { --ink: #12201f; --ink-2: #3e4c4b; --ink-3: #56625f; --brand: #0f5c63; --line: #dfe5e3; color-scheme: light; }
+  :root { --ink: #1d1529; --ink-2: #463d55; --ink-3: #5f5670; --brand: #5b2bc4; --line: #e4def0; color-scheme: light; }
   * { box-sizing: border-box; margin: 0; }
-  body { background: #eceee9; color: var(--ink); font: 400 9.8pt/1.42 'Figtree Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: #efecf5; color: var(--ink); font: 400 9.8pt/1.42 'Figtree Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   .bar { max-width: 210mm; margin: 16px auto 0; padding: 0 16px; display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
   .bar a { font: 600 15px 'Figtree Variable', sans-serif; padding: 10px 16px; border-radius: 999px; border: 1px solid #c9cfcd; background: #fff; color: var(--ink); text-decoration: none; }
   .bar .primary { background: var(--brand); border-color: var(--brand); color: #fff; }
   .page { width: 210mm; min-height: 297mm; margin: 16px auto 32px; background: #fff; padding: 12mm 14mm; box-shadow: 0 10px 40px rgba(0,0,0,.1); }
   @media screen and (max-width: 820px) { .page { width: auto; min-height: 0; margin: 16px; padding: 24px; } header { flex-direction: column; align-items: flex-start !important; } .contact { text-align: left !important; } .cols { grid-template-columns: 1fr !important; } .courses { grid-template-columns: 1fr !important; } }
   header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
-  h1 { font-size: 22pt; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+  h1 { font-family: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif; font-size: 23pt; font-weight: 750; letter-spacing: -.03em; line-height: 1.05; }
   .role { margin-top: 4px; font-weight: 650; color: var(--brand); font-size: 11pt; }
   .contact { list-style: none; padding: 0; text-align: right; font-size: 9pt; color: var(--ink-2); line-height: 1.6; }
   .contact a { color: inherit; text-decoration: none; }
@@ -116,7 +123,7 @@ const fmt = (ym: string) => { const [y, m] = ym.split('-'); return `${months[Num
   .org { font-weight: 500; color: var(--ink-2); }
   .txt { color: var(--ink-2); }
   .pts { padding-left: 1.1em; color: var(--ink-2); margin-top: 2px; }
-  .highlight { border-left: 3px solid var(--brand); padding: 5px 0 5px 10px; background: #f1f7f7; }
+  .highlight { border-left: 3px solid var(--brand); padding: 5px 0 5px 10px; background: #f4f0fc; }
   .cols { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0 22px; }
   .skills { display: grid; grid-template-columns: 7.2em 1fr; gap: 3px 10px; font-size: 9.2pt; }
   .skills dt { font-weight: 700; }

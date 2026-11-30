@@ -1,41 +1,63 @@
 ---
-import { profile } from '../../data/profile';
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+import { content } from '../../data';
+import { useT, LANGS, LANG_META, pagePath, cvFile, BASE, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { profile } = content(lang);
 const nav = [
-  { id: 'inicio', label: 'Início' },
-  { id: 'pesquisa', label: 'Pesquisa' },
-  { id: 'carreira', label: 'Carreira' },
-  { id: 'projetos', label: 'Projetos' },
-  { id: 'contato', label: 'Contato' }
+  { id: 'inicio', label: t.navHome },
+  { id: 'pesquisa', label: t.navResearch },
+  { id: 'carreira', label: t.navCareer },
+  { id: 'projetos', label: t.navProjects },
+  { id: 'contato', label: t.navContact }
 ];
+const langLinks = LANGS.map((l) => ({ l, href: pagePath(l), ...LANG_META[l] }));
 ---
 <header class="topbar" id="topbar">
   <div class="container topbar__inner">
     <a class="brand" href="#inicio">
-      <span class="brand__mark" aria-hidden="true">lb</span>
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#logo" /></svg></span>
       <span class="brand__name">{profile.name}</span>
-      <span class="sr-only">, voltar ao início</span>
+      <span class="sr-only">{t.backHome}</span>
     </a>
-    <nav class="topnav" aria-label="Seções">
+    <nav class="topnav" aria-label={t.navSections}>
       <ul>
         {nav.map((n) => <li><a href={`#${n.id}`} data-nav={n.id}>{n.label}</a></li>)}
       </ul>
     </nav>
     <div class="actions">
-      <button class="icon-btn" type="button" data-tour-start aria-label="Fazer o tour guiado" title="Tour guiado">
+      <nav class="langs" aria-label={t.langLabel}>
+        {langLinks.map((x) => (
+          <a href={x.href} hreflang={x.html} lang={x.html} aria-current={x.l === lang ? 'true' : undefined} title={x.name}>
+            <span aria-hidden="true">{x.short}</span><span class="sr-only">{x.name}</span>
+          </a>
+        ))}
+      </nav>
+      <button class="icon-btn lang-btn" type="button" popovertarget="langMenu">
+        <svg class="i" aria-hidden="true"><use href="#i-globe" /></svg><span>{LANG_META[lang].short}</span><span class="sr-only"> · {t.langLabel}: {LANG_META[lang].name}</span>
+      </button>
+      <button class="icon-btn" type="button" data-tour-start aria-label={t.tourBtn} title={t.tourTitle}>
         <svg class="i" aria-hidden="true"><use href="#i-compass" /></svg>
       </button>
-      <button class="icon-btn" type="button" data-a11y-open aria-label="Acessibilidade: contraste, tamanho do texto e mais" title="Acessibilidade" aria-haspopup="dialog">
+      <button class="icon-btn" type="button" data-a11y-open aria-label={t.a11yBtn} title={t.a11y} aria-haspopup="dialog">
         <svg class="i" aria-hidden="true"><use href="#i-access" /></svg>
       </button>
-      <button class="icon-btn" type="button" data-theme-toggle aria-label="Alternar tema" title="Alternar tema">
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label={t.themeBtn} title={t.themeBtn}>
         <svg class="i i-sun" aria-hidden="true"><use href="#i-sun" /></svg>
         <svg class="i i-moon" aria-hidden="true"><use href="#i-moon" /></svg>
       </button>
-      <a class="btn btn--primary btn--sm cv" href={base + 'curriculo-leticia-brondi.pdf'} download data-tour="cv">
-        <svg class="i" aria-hidden="true"><use href="#i-download" /></svg>Currículo
+      <a class="btn btn--primary btn--sm cv" href={BASE + cvFile(lang)} download data-tour="cv">
+        <svg class="i" aria-hidden="true"><use href="#i-download" /></svg><span class="cv__text">{t.cv}</span>
       </a>
     </div>
+  </div>
+  <div class="lang-menu" id="langMenu" popover>
+    <ul>
+      {langLinks.map((x) => (
+        <li><a href={x.href} hreflang={x.html} lang={x.html} aria-current={x.l === lang ? 'true' : undefined}><span class="code" aria-hidden="true">{x.short}</span>{x.name}</a></li>
+      ))}
+    </ul>
   </div>
 </header>
 
@@ -52,10 +74,13 @@ const nav = [
   .topbar__inner { height: var(--topbar-h); display: flex; align-items: center; gap: var(--s4); }
   .brand { display: inline-flex; align-items: center; gap: var(--s3); text-decoration: none; font-weight: 700; margin-right: auto; white-space: nowrap; }
   .brand__mark {
-    display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
-    background: var(--brand); color: var(--on-brand); font-weight: 800; letter-spacing: -.03em;
+    display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; flex: none;
+    background: var(--brand); color: var(--on-brand); --node: var(--accent);
+    transition: transform .4s var(--ease);
   }
-  .brand__name { font-size: 1.05rem; }
+  .brand:hover .brand__mark { transform: rotate(-8deg); }
+  .brand__mark svg { width: 30px; height: 30px; }
+  .brand__name { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; }
   .topnav ul { display: flex; gap: var(--s1); list-style: none; padding: 0; }
   .topnav a {
     display: block; padding: var(--s2) var(--s4); border-radius: var(--r-pill);
@@ -66,6 +91,27 @@ const nav = [
   .actions { display: flex; align-items: center; gap: var(--s1); }
   .cv { margin-left: var(--s2); }
 
+  .langs { display: flex; padding: 3px; margin-right: var(--s2); border-radius: var(--r-pill); border: var(--border-w) solid var(--border-2); }
+  .langs a {
+    display: grid; place-items: center; min-width: 36px; height: 32px; padding: 0 6px; border-radius: var(--r-pill);
+    font-family: var(--font-mono); font-size: .78rem; font-weight: 600; text-decoration: none; color: var(--ink-2);
+  }
+  .langs a:hover { color: var(--ink); background: var(--surface-2); }
+  .langs a[aria-current="true"] { background: var(--ink); color: var(--bg); }
+  .lang-btn { display: none; }
+  .lang-btn span { font-family: var(--font-mono); font-size: .62rem; font-weight: 700; margin-top: -2px; }
+
+  .lang-menu {
+    position: fixed; inset: auto; top: calc(56px + env(safe-area-inset-top) + 6px); right: 10px; margin: 0;
+    min-width: 200px; padding: 6px; border-radius: var(--r); border: var(--border-w) solid var(--border-2);
+    background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg);
+  }
+  .lang-menu ul { list-style: none; padding: 0; display: grid; gap: 2px; }
+  .lang-menu a { display: flex; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s3); border-radius: var(--r-sm); text-decoration: none; font-weight: 600; }
+  .lang-menu a:hover { background: var(--surface-2); }
+  .lang-menu a[aria-current="true"] { background: var(--brand-soft); color: var(--brand); }
+  .code { font-family: var(--font-mono); font-size: .8rem; width: 2.2em; }
+
   [data-theme-toggle] .i-moon { display: none; }
   :global(:root[data-theme="light"]) [data-theme-toggle] .i-sun { display: none; }
   :global(:root[data-theme="light"]) [data-theme-toggle] .i-moon { display: block; }
@@ -74,8 +120,28 @@ const nav = [
     :global(:root:not([data-theme="dark"])) [data-theme-toggle] .i-moon { display: block; }
   }
 
+  @media (max-width: 1240px) { .topnav a { padding: var(--s2) var(--s3); } }
+  /* entre tablet e notebook pequeno: só o símbolo, para caber idioma e currículo */
+  @media (min-width: 900px) and (max-width: 1180px) {
+    .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .topbar__inner { gap: var(--s2); }
+    .topnav a { padding: var(--s2) 10px; }
+    .langs { margin-right: 0; }
+  }
+  @media (min-width: 900px) and (max-width: 1023.98px) {
+    .cv { width: 44px; padding: 0; margin-left: 0; }
+    .cv__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
   @media (max-width: 899.98px) {
-    .topbar__inner { --topbar-h: 56px; height: 56px; }
-    .topnav, .cv { display: none; }
+    .topbar__inner { --topbar-h: 56px; height: 56px; gap: var(--s2); }
+    .topnav, .cv, .langs { display: none; }
+    .lang-btn { display: inline-flex; flex-direction: column; gap: 0; }
+    .lang-btn .i { width: 18px; height: 18px; }
+    .actions { gap: 0; }
+  }
+  @media (max-width: 400px) {
+    .theme-btn { display: none; }
+    .brand { gap: var(--s2); }
+    .brand__name { font-size: 1rem; }
   }
 </style>

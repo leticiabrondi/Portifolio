@@ -2,17 +2,17 @@
 /* Trilha de aprendizagem: cursos por área (linhas) e ano (colunas),
    com o tamanho do ponto proporcional à carga horária.
    As habilidades de cada área aparecem ao lado da sua linha. */
-import { courses, AREAS } from '../../data/courses';
-import { skillGroups } from '../../data/skills';
+import { content } from '../../data';
+import { useT, type Lang } from '../../i18n';
 import type { Area } from '../../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { courses, areas: AREAS, skillGroups } = content(lang);
 
 const years = [2024, 2025, 2026];
 const areas = Object.keys(AREAS) as Area[];
-const milestones: Record<number, string> = {
-  2024: 'Técnico em Multimeios',
-  2025: 'Entra no IFSP e na TDS',
-  2026: 'Bradesco e bolsa CNPq'
-};
+const milestones: Record<number, string> = { 2024: t.ms2024, 2025: t.ms2025, 2026: t.ms2026 };
 const knownHours = courses.reduce((s, c) => s + (c.hours ?? 0), 0);
 const issuers = new Set(courses.map((c) => c.issuer)).size;
 const dot = (h?: number) => (h ? Math.round(12 + Math.sqrt(h) * 1.4) : 14);
@@ -23,24 +23,24 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
 <div class="trail" data-tour="trilha">
   <div class="head">
     <div>
-      <h3 class="title" id="trail-title">Trilha de aprendizagem</h3>
-      <p class="sub">De Python e desenvolvimento em 2024 para IA e Dados em 2026. Toque em um curso para ver os detalhes.</p>
+      <h3 class="title" id="trail-title">{t.trailTitle}</h3>
+      <p class="sub">{t.trailSub}</p>
     </div>
-    <ul class="stats" aria-label="Resumo dos cursos">
-      <li><strong>{courses.length}</strong><span>cursos</span></li>
-      <li><strong>{knownHours}h+</strong><span>registradas</span></li>
-      <li><strong>{issuers}</strong><span>instituições</span></li>
+    <ul class="stats" aria-label={t.trailSummary}>
+      <li><strong>{courses.length}</strong><span>{t.courses}</span></li>
+      <li><strong>{knownHours}h+</strong><span>{t.hoursLogged}</span></li>
+      <li><strong>{issuers}</strong><span>{t.institutions}</span></li>
     </ul>
   </div>
 
-  <div class="filters" role="group" aria-label="Filtrar trilha por área">
-    <button type="button" class="chip" aria-pressed="true" data-area="todas">Todas</button>
+  <div class="filters" role="group" aria-label={t.filterTrail}>
+    <button type="button" class="chip" aria-pressed="true" data-area="todas">{t.all}</button>
     {areas.map((a) => <button type="button" class="chip" aria-pressed="false" data-area={a}><span class="sw" style={`background:var(--area-${a})`} aria-hidden="true"></span>{AREAS[a].label}</button>)}
   </div>
 
   <div class="board" role="table" aria-labelledby="trail-title">
     <div class="row row--years" role="row">
-      <span class="lane-label" role="columnheader"><span class="sr-only">Área</span></span>
+      <span class="lane-label" role="columnheader"><span class="sr-only">{t.area}</span></span>
       {years.map((y) => (
         <span class="year" role="columnheader">
           <span class="y">{y}</span>
@@ -52,7 +52,7 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
       <div class="row lane" role="row" data-lane={a} style={`--c:var(--area-${a})`}>
         <div class="lane-label" role="rowheader">
           <span class="lane-name">{AREAS[a].label}</span>
-          <ul class="lane-skills" aria-label={`Habilidades de ${AREAS[a].label}`}>
+          <ul class="lane-skills" aria-label={`${t.skillsOf} ${AREAS[a].label}`}>
             {skillsFor(a).slice(0, 5).map((s) => <li>{s}</li>)}
           </ul>
         </div>
@@ -79,7 +79,7 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
       </article>
     ))}
   </div>
-  <p class="legend">O tamanho de cada ponto acompanha a carga horária. Cursos sem carga informada aparecem no tamanho padrão.</p>
+  <p class="legend">{t.trailLegend}</p>
 </div>
 
 <script>

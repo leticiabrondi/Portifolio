@@ -13,7 +13,7 @@ export interface Profile {
   availability: string;
   email: string;
   links: { linkedin: string; github: string; behance: string; site: string };
-  languages: { name: string; level: string }[];
+  languages: { name: string; level: string; native?: boolean }[];
 }
 
 export interface Experience {
@@ -54,6 +54,26 @@ export interface Project {
   result?: string;
   tags: string[];
   links?: { label: string; href: string }[];
+}
+
+export interface Education {
+  title: string;
+  org: string;
+  period: string;
+  icon: string;
+}
+
+export interface Research {
+  title: string;
+  subtitle: string;
+  question: string;
+  advisor: string;
+  institution: string;
+  funding: string;
+  areas: string[];
+  status: string;
+  cvText: string;
+  steps: { icon: string; title: string; text: string }[];
 }
 
 export interface SkillGroup {

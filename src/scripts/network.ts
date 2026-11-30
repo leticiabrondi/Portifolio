@@ -5,11 +5,15 @@ import { motionReduced } from './prefs';
 export function initNetwork(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
-  let w = 0, h = 0, raf = 0, running = false, color = '15,92,99';
-  type N = { x: number; y: number; vx: number; vy: number; r: number };
+  let w = 0, h = 0, raf = 0, running = false, color = '91,43,196', spark = '120,160,20';
+  type N = { x: number; y: number; vx: number; vy: number; r: number; s: boolean };
   let nodes: N[] = [];
 
-  const readColor = () => { color = getComputedStyle(document.documentElement).getPropertyValue('--net').trim() || color; };
+  const readColor = () => {
+    const cs = getComputedStyle(document.documentElement);
+    color = cs.getPropertyValue('--net').trim() || color;
+    spark = cs.getPropertyValue('--net-node').trim() || spark;
+  };
 
   function resize() {
     const r = canvas.getBoundingClientRect();
@@ -20,7 +24,8 @@ export function initNetwork(canvas: HTMLCanvasElement) {
     const count = Math.round(Math.min(60, (w * h) / 18000));
     nodes = Array.from({ length: count }, () => ({
       x: Math.random() * w, y: Math.random() * h,
-      vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: Math.random() * 1.6 + 0.8
+      vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: Math.random() * 1.6 + 0.8,
+      s: Math.random() < 0.14 // alguns pontos em lima: a faísca da marca
     }));
     draw();
   }
@@ -37,8 +42,8 @@ export function initNetwork(canvas: HTMLCanvasElement) {
           ctx!.beginPath(); ctx!.moveTo(p.x, p.y); ctx!.lineTo(q.x, q.y); ctx!.stroke();
         }
       }
-      ctx!.fillStyle = `rgba(${color},.5)`;
-      ctx!.beginPath(); ctx!.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx!.fill();
+      ctx!.fillStyle = p.s ? `rgba(${spark},.85)` : `rgba(${color},.5)`;
+      ctx!.beginPath(); ctx!.arc(p.x, p.y, p.s ? p.r + 1.2 : p.r, 0, Math.PI * 2); ctx!.fill();
     }
   }
 

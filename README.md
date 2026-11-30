@@ -6,6 +6,8 @@ Publicado em https://leticiabrondi.github.io/Portifolio/
 ## Tecnologias
 
 - **Astro 7 + TypeScript**: HTML estático, quase sem JavaScript no navegador.
+- **Três idiomas**: português na raiz, inglês em `/en/` e espanhol em `/es/`. Textos de interface em `src/i18n/ui.ts`; conteúdo em `src/data` com `{ pt, en, es }`. O build gera um PDF do currículo por idioma.
+- **Marca**: violeta + lima, Bricolage Grotesque nos títulos, Figtree no texto e JetBrains Mono nos detalhes. Tokens em `src/styles/tokens.css`; símbolo (cacho que vira rede) em `src/components/ui/IconSprite.astro`.
 - **Conteúdo em dados tipados** (`src/data/`): site e currículo PDF saem da mesma fonte.
 - **Playwright + axe-core**: testes de navegação e de acessibilidade (WCAG 2.2 AA) nos temas claro, escuro e alto contraste, no desktop e no celular.
 - **GitHub Actions**: checagem de tipos, build, testes e publicação no GitHub Pages.

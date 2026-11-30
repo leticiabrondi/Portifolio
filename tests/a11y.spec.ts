@@ -36,7 +36,17 @@ test('painel de acessibilidade aberto sem violações', async ({ page }) => {
   await audit(page);
 });
 
-test('currículo para impressão sem violações', async ({ page }) => {
-  await page.goto('./curriculo/');
-  await audit(page);
-});
+for (const path of ['./en/', './es/']) {
+  test(`versão ${path} sem violações de acessibilidade`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('tour-seen', '1'));
+    await page.goto(path);
+    await audit(page);
+  });
+}
+
+for (const path of ['./curriculo/', './en/curriculo/']) {
+  test(`currículo para impressão sem violações (${path})`, async ({ page }) => {
+    await page.goto(path);
+    await audit(page);
+  });
+}

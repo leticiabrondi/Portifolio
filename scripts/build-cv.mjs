@@ -1,4 +1,4 @@
-// Gera dist/curriculo-leticia-brondi.pdf a partir da página /curriculo/ já construída.
+// Gera os PDFs do currículo (pt, en, es) a partir das páginas /curriculo/ já construídas.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
@@ -24,10 +24,18 @@ await new Promise((r) => server.listen(0, r));
 const { port } = server.address();
 const browser = await chromium.launch();
 const page = await browser.newPage();
-await page.goto(`http://localhost:${port}${BASE}/curriculo/`, { waitUntil: 'networkidle' });
+// um PDF por idioma (mesmos nomes de cvFile em src/i18n/index.ts)
+const VERSIONS = [
+  { path: '/curriculo/', file: 'curriculo-leticia-brondi.pdf' },
+  { path: '/en/curriculo/', file: 'cv-leticia-brondi-en.pdf' },
+  { path: '/es/curriculo/', file: 'cv-leticia-brondi-es.pdf' }
+];
 await page.emulateMedia({ media: 'print' });
-await page.evaluate(() => document.fonts.ready);
-await page.pdf({ path: join(DIST, 'curriculo-leticia-brondi.pdf'), format: 'A4', printBackground: true, preferCSSPageSize: true });
+for (const v of VERSIONS) {
+  await page.goto(`http://localhost:${port}${BASE}${v.path}`, { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.pdf({ path: join(DIST, v.file), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  console.log(`PDF do currículo gerado em dist/${v.file}`);
+}
 await browser.close();
 server.close();
-console.log('PDF do currículo gerado em dist/curriculo-leticia-brondi.pdf');
