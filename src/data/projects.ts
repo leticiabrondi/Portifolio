@@ -7,7 +7,7 @@ export const projects: Localize<Project>[] = [
     id: 'simad',
     name: 'SIMAD',
     year: '2026',
-    kind: 'front-end · QA',
+    kind: { pt: 'front-end · liderança', en: 'front-end · leadership', es: 'front-end · liderazgo' },
     areas: ['dev', 'design'],
     featured: true,
     summary: {
@@ -21,16 +21,16 @@ export const projects: Localize<Project>[] = [
       es: 'La Defensa Civil necesita seguir los riesgos y alertar a la población de forma rápida y clara.'
     },
     role: {
-      pt: 'Lidero o front-end: desenho as telas, desenvolvo as interfaces com apoio de IA e cuido da qualidade.',
-      en: 'I lead the front-end: I design the screens, build the interfaces with AI assistance and own quality.',
-      es: 'Lidero el front-end: diseño las pantallas, desarrollo las interfaces con apoyo de IA y cuido la calidad.'
+      pt: 'Lidero o time e o front-end: organizo as entregas, desenho as telas e desenvolvo as interfaces com apoio de IA.',
+      en: 'I lead the team and the front-end: I organise deliveries, design the screens and build the interfaces with AI assistance.',
+      es: 'Lidero el equipo y el front-end: organizo las entregas, diseño las pantallas y desarrollo las interfaces con apoyo de IA.'
     },
     how: {
-      pt: 'Interfaces pensadas para uso sob pressão, com casos de teste e testes manuais a cada entrega.',
-      en: 'Interfaces designed for use under pressure, with test cases and manual testing on every delivery.',
-      es: 'Interfaces pensadas para usarse bajo presión, con casos de prueba y pruebas manuales en cada entrega.'
+      pt: 'Interfaces pensadas para uso sob pressão: alertas claros, leitura rápida e foco no que a Defesa Civil precisa decidir.',
+      en: 'Interfaces designed for use under pressure: clear alerts, fast reading and focus on what Civil Defense needs to decide.',
+      es: 'Interfaces pensadas para usarse bajo presión: alertas claras, lectura rápida y foco en lo que la Defensa Civil necesita decidir.'
     },
-    tags: ['Front-end', 'UX/UI', 'QA', { pt: 'Casos de teste', en: 'Test cases', es: 'Casos de prueba' }, { pt: 'Desenvolvimento com IA', en: 'AI-assisted development', es: 'Desarrollo con IA' }]
+    tags: [{ pt: 'Liderança de equipe', en: 'Team leadership', es: 'Liderazgo de equipo' }, 'Front-end', 'UX/UI', { pt: 'Desenvolvimento com IA', en: 'AI-assisted development', es: 'Desarrollo con IA' }]
   },
   {
     id: 'read4you',

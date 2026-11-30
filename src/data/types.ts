@@ -74,6 +74,7 @@ export interface Research {
   status: string;
   cvText: string;
   steps: { icon: string; title: string; text: string }[];
+  deliverable: string;
 }
 
 export interface SkillGroup {

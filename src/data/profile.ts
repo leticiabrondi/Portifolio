@@ -5,14 +5,14 @@ export const profile: Localize<Profile> = {
   name: 'Letícia Brondi',
   fullName: 'Letícia Brondi Carvalheiro',
   role: { pt: 'IA Generativa, Dados e Desenvolvimento', en: 'Generative AI, Data and Development', es: 'IA Generativa, Datos y Desarrollo' },
-  tagline: { pt: 'IA que entende pessoas.', en: 'AI that understands people.', es: 'IA que entiende a las personas.' },
+  tagline: { pt: 'Da linguagem humana ao dado útil.', en: 'From human language to useful data.', es: 'Del lenguaje humano al dato útil.' },
   intro: {
     pt: 'Estudo Análise e Desenvolvimento de Sistemas no IFSP e uso IA generativa, agentes, machine learning e Python para transformar problemas reais em soluções, sem perder de vista quem vai usá-las.',
     en: 'I study Systems Analysis and Development at IFSP and use generative AI, agents, machine learning and Python to turn real problems into solutions, never losing sight of the people who will use them.',
     es: 'Estudio Análisis y Desarrollo de Sistemas en el IFSP y uso IA generativa, agentes, machine learning y Python para convertir problemas reales en soluciones, sin perder de vista a quienes las van a usar.'
   },
   location: { pt: 'Zona Oeste de SP · híbrido ou remoto', en: 'São Paulo (West), Brazil · hybrid or remote', es: 'Zona Oeste de São Paulo · híbrido o remoto' },
-  availability: { pt: 'Aberta a vagas júnior em IA, Dados e Desenvolvimento', en: 'Open to junior roles in AI, Data and Development', es: 'Abierta a puestos junior en IA, Datos y Desarrollo' },
+  availability: { pt: 'Disponível para vagas júnior', en: 'Available for junior roles', es: 'Disponible para puestos junior' },
   email: 'leticiabrondi06@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/leticiabrondi/',

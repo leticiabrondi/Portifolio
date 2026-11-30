@@ -35,7 +35,7 @@ const langLinks = LANGS.map((l) => ({ l, href: pagePath(l), ...LANG_META[l] }));
         ))}
       </nav>
       <button class="icon-btn lang-btn" type="button" popovertarget="langMenu">
-        <svg class="i" aria-hidden="true"><use href="#i-globe" /></svg><span>{LANG_META[lang].short}</span><span class="sr-only"> · {t.langLabel}: {LANG_META[lang].name}</span>
+        <span>{LANG_META[lang].short}</span><span class="sr-only"> · {t.langLabel}: {LANG_META[lang].name}</span>
       </button>
       <button class="icon-btn" type="button" data-tour-start aria-label={t.tourBtn} title={t.tourTitle}>
         <svg class="i" aria-hidden="true"><use href="#i-compass" /></svg>
@@ -99,7 +99,8 @@ const langLinks = LANGS.map((l) => ({ l, href: pagePath(l), ...LANG_META[l] }));
   .langs a:hover { color: var(--ink); background: var(--surface-2); }
   .langs a[aria-current="true"] { background: var(--ink); color: var(--bg); }
   .lang-btn { display: none; }
-  .lang-btn span { font-family: var(--font-mono); font-size: .62rem; font-weight: 700; margin-top: -2px; }
+  .lang-btn span { font-family: var(--font-mono); font-size: .8rem; font-weight: 700; }
+  .lang-btn { border: var(--border-w) solid var(--border-2); width: 44px; height: 36px; border-radius: var(--r-pill); }
 
   .lang-menu {
     position: fixed; inset: auto; top: calc(56px + env(safe-area-inset-top) + 6px); right: 10px; margin: 0;
@@ -135,8 +136,7 @@ const langLinks = LANGS.map((l) => ({ l, href: pagePath(l), ...LANG_META[l] }));
   @media (max-width: 899.98px) {
     .topbar__inner { --topbar-h: 56px; height: 56px; gap: var(--s2); }
     .topnav, .cv, .langs { display: none; }
-    .lang-btn { display: inline-flex; flex-direction: column; gap: 0; }
-    .lang-btn .i { width: 18px; height: 18px; }
+    .lang-btn { display: inline-grid; margin-right: 4px; }
     .actions { gap: 0; }
   }
   @media (max-width: 400px) {

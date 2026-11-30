@@ -88,10 +88,10 @@ test('versões em inglês e espanhol têm idioma e textos próprios', async ({ p
   await page.goto('./en/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Letícia Brondi');
-  await expect(page.getByText('AI that understands people.')).toBeVisible();
+  await expect(page.getByText('Available for junior roles')).toBeVisible();
   await page.goto('./es/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByText('IA que entiende a las personas.')).toBeVisible();
+  await expect(page.getByText('Disponible para puestos junior')).toBeVisible();
 });
 
 test('seletor de idioma leva para a versão em inglês', async ({ page, isMobile }) => {

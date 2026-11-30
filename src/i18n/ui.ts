@@ -64,8 +64,7 @@ export const ui = {
   photoAlt: { pt: 'Foto de Letícia Brondi, sorrindo, com cabelo cacheado', en: 'Photo of Letícia Brondi smiling, with curly hair', es: 'Foto de Letícia Brondi sonriendo, con el pelo rizado' },
   ctaResearch: { pt: 'Conhecer a pesquisa', en: 'See my research', es: 'Ver mi investigación' },
   ctaProjects: { pt: 'Ver projetos', en: 'See projects', es: 'Ver proyectos' },
-  snapTitle: { pt: 'Em 30 segundos', en: 'In 30 seconds', es: 'En 30 segundos' },
-  snapFor: { pt: 'para recrutadores', en: 'for recruiters', es: 'para reclutadores' },
+  snapTitle: { pt: 'Resumo', en: 'At a glance', es: 'Resumen' },
   factNow: { pt: 'Agora', en: 'Now', es: 'Ahora' },
   factResearch: { pt: 'Pesquisa', en: 'Research', es: 'Investigación' },
   factEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
@@ -103,7 +102,6 @@ export const ui = {
   institution: { pt: 'Instituição', en: 'Institution', es: 'Institución' },
   funding: { pt: 'Fomento', en: 'Funding', es: 'Financiación' },
   areas: { pt: 'Áreas', en: 'Fields', es: 'Áreas' },
-  officialTitle: { pt: 'Título do projeto', en: 'Project title', es: 'Título del proyecto' },
   whatIsPv: { pt: 'O que é farmacovigilância?', en: 'What is pharmacovigilance?', es: '¿Qué es la farmacovigilancia?' },
   whatIsPvText: {
     pt: 'É a área que monitora a segurança dos medicamentos depois que chegam ao mercado. Boa parte dos efeitos adversos nunca é notificada oficialmente, e é aí que a IA entra: ler grandes volumes de texto informal e encontrar o que fica de fora.',
@@ -116,11 +114,12 @@ export const ui = {
     es: 'El artículo y los resultados aparecerán aquí cuando concluya la investigación.'
   },
 
-  mainProject: { pt: 'Projeto principal', en: 'Main project', es: 'Proyecto principal' },
+  mainProject: { pt: 'Projeto de extensão', en: 'Extension project', es: 'Proyecto de extensión' },
+  deliverable: { pt: 'Entrega:', en: 'Deliverable:', es: 'Entrega:' },
   simadPitch: {
-    pt: 'Enquanto a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o front-end de um sistema real de alerta de desastres, com a Defesa Civil como cliente.',
-    en: 'While my research shows how I think about AI, SIMAD shows how I deliver: I lead the front-end of a real disaster alert system, with Civil Defense as the client.',
-    es: 'Si la investigación muestra cómo pienso la IA, SIMAD muestra cómo entrego: lidero el front-end de un sistema real de alerta de desastres, con la Defensa Civil como cliente.'
+    pt: 'Enquanto a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o time e o front-end de um sistema real de alerta de desastres, com a Defesa Civil como parceira.',
+    en: 'While my research shows how I think about AI, SIMAD shows how I deliver: I lead the team and the front-end of a real disaster alert system, with Civil Defense as a partner.',
+    es: 'Si la investigación muestra cómo pienso la IA, SIMAD muestra cómo entrego: lidero el equipo y el front-end de un sistema real de alerta de desastres, con la Defensa Civil como aliada.'
   },
   // carreira
   careerTitle: { pt: 'Dados, produto e pessoas no meu dia a dia', en: 'Data, product and people, every day', es: 'Datos, producto y personas en mi día a día' },
@@ -134,6 +133,7 @@ export const ui = {
   tabTrail: { pt: 'Trilha e habilidades', en: 'Path and skills', es: 'Ruta y habilidades' },
   tabEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
   present: { pt: 'atual', en: 'present', es: 'actual' },
+  currentJob: { pt: 'Atual', en: 'Current', es: 'Actual' },
   toolsSkills: { pt: 'Ferramentas e competências', en: 'Tools and skills', es: 'Herramientas y competencias' },
   languages: { pt: 'Idiomas', en: 'Languages', es: 'Idiomas' },
   nextStudies: { pt: 'Próximos estudos', en: 'Next up', es: 'Próximos estudios' },
@@ -147,17 +147,12 @@ export const ui = {
   },
   trailSummary: { pt: 'Resumo dos cursos', en: 'Course summary', es: 'Resumen de los cursos' },
   courses: { pt: 'cursos', en: 'courses', es: 'cursos' },
-  hoursLogged: { pt: 'registradas', en: 'logged', es: 'registradas' },
+  areasCount: { pt: 'áreas', en: 'fields', es: 'áreas' },
   institutions: { pt: 'instituições', en: 'institutions', es: 'instituciones' },
   filterTrail: { pt: 'Filtrar trilha por área', en: 'Filter path by field', es: 'Filtrar ruta por área' },
   all: { pt: 'Todas', en: 'All', es: 'Todas' },
   area: { pt: 'Área', en: 'Field', es: 'Área' },
   skillsOf: { pt: 'Habilidades de', en: 'Skills in', es: 'Habilidades de' },
-  trailLegend: {
-    pt: 'O tamanho de cada ponto acompanha a carga horária. Cursos sem carga informada aparecem no tamanho padrão.',
-    en: 'Each dot grows with course hours. Courses without listed hours use the default size.',
-    es: 'El tamaño de cada punto sigue la carga horaria. Los cursos sin carga informada usan el tamaño estándar.'
-  },
   ms2024: { pt: 'Técnico em Multimeios', en: 'Multimedia technical diploma', es: 'Técnico en Multimedios' },
   ms2025: { pt: 'Entro no IFSP e na TDS', en: 'Start at IFSP and TDS', es: 'Entro al IFSP y a TDS' },
   ms2026: { pt: 'Bradesco e bolsa CNPq', en: 'Bradesco and CNPq scholarship', es: 'Bradesco y beca CNPq' },
@@ -223,7 +218,7 @@ export const clientUi = {
   fia: { pt: 'IA e Dados', en: 'AI and Data', es: 'IA y Datos' },
   fdev: { pt: 'Desenvolvimento', en: 'Development', es: 'Desarrollo' },
   fdesign: { pt: 'Design', en: 'Design', es: 'Diseño' },
-  t1Title: { pt: 'O essencial em 30 segundos', en: 'The essentials in 30 seconds', es: 'Lo esencial en 30 segundos' },
+  t1Title: { pt: 'O essencial num só lugar', en: 'The essentials in one place', es: 'Lo esencial en un solo lugar' },
   t1Text: {
     pt: 'Cargo atual, pesquisa, formação e stack num só lugar, com o currículo em PDF a um toque.',
     en: 'Current role, research, education and stack in one place, with the PDF résumé one tap away.',
@@ -231,15 +226,15 @@ export const clientUi = {
   },
   t2Title: { pt: 'Minha pesquisa em IA', en: 'My AI research', es: 'Mi investigación en IA' },
   t2Text: {
-    pt: 'Bolsista CNPq no IFSP: uso IA generativa e PLN para ler textos reais de redes sociais e encontrar reações adversas a medicamentos.',
-    en: 'CNPq scholar at IFSP: I use generative AI and NLP to read real social media text and find adverse drug reactions.',
-    es: 'Becaria CNPq en el IFSP: uso IA generativa y PLN para leer textos reales de redes sociales y encontrar reacciones adversas a medicamentos.'
+    pt: 'Bolsista CNPq no IFSP: treino modelos de linguagem para encontrar reações adversas a medicamentos em posts de redes sociais. Logo abaixo, o SIMAD, meu projeto de extensão.',
+    en: 'CNPq scholar at IFSP: I train language models to find adverse drug reactions in social media posts. Right below is SIMAD, my extension project.',
+    es: 'Becaria CNPq en el IFSP: entreno modelos de lenguaje para encontrar reacciones adversas a medicamentos en publicaciones de redes sociales. Justo debajo, SIMAD, mi proyecto de extensión.'
   },
   t3Title: { pt: 'Trilha de aprendizagem', en: 'Learning path', es: 'Ruta de aprendizaje' },
   t3Text: {
-    pt: 'Cada ponto é um curso, do tamanho das horas estudadas. Dá para ver minha evolução até IA e Dados.',
-    en: 'Each dot is a course, sized by study hours. You can see how I moved toward AI and Data.',
-    es: 'Cada punto es un curso, del tamaño de las horas estudiadas. Se ve mi evolución hacia IA y Datos.'
+    pt: 'Cada ponto é um curso, com a cor da área. Dá para ver minha evolução até IA e Dados.',
+    en: 'Each dot is a course, coloured by field. You can see how I moved toward AI and Data.',
+    es: 'Cada punto es un curso, con el color de su área. Se ve mi evolución hacia IA y Datos.'
   },
   t4Title: { pt: 'Vamos conversar?', en: 'Let’s talk?', es: '¿Hablamos?' },
   t4Text: {

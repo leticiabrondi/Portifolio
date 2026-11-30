@@ -15,16 +15,16 @@ export const experience: Localize<Experience>[] = [
       es: 'Hago de puente entre las áreas de negocio y el equipo técnico del portal corporativo, la intranet que usan los empleados del banco.'
     },
     points: [
-      { pt: 'Levanto requisitos e acompanho as entregas da squad.', en: 'I gather requirements and follow the squad’s deliveries.', es: 'Levanto requisitos y acompaño las entregas de la squad.' },
+      { pt: 'Levanto requisitos e acompanho as entregas da squad, com Scrum no modelo de tribos, clusters e squads.', en: 'I gather requirements and follow the squad’s deliveries, using Scrum in a tribes, clusters and squads model.', es: 'Levanto requisitos y acompaño las entregas de la squad, con Scrum en el modelo de tribus, clusters y squads.' },
       { pt: 'Modelo e analiso dados para embasar decisões de produto e medir a performance do canal.', en: 'I model and analyse data to inform product decisions and measure channel performance.', es: 'Modelo y analizo datos para respaldar decisiones de producto y medir el rendimiento del canal.' },
-      { pt: 'Treino e faço onboarding de usuários, com foco na adoção do canal digital interno.', en: 'I train and onboard users, focused on adoption of the internal digital channel.', es: 'Capacito y hago el onboarding de usuarios, con foco en la adopción del canal digital interno.' },
-      { pt: 'Trabalho com Scrum, no modelo de tribos, clusters e squads, junto aos times de CX, UX, Research e Analytics.', en: 'I work with Scrum in a tribes, clusters and squads model, alongside CX, UX, Research and Analytics teams.', es: 'Trabajo con Scrum, en el modelo de tribus, clusters y squads, junto a los equipos de CX, UX, Research y Analytics.' }
+      { pt: 'Trabalho no ecossistema Microsoft: SharePoint Online e On-Premises, Power Automate e ambiente Azure.', en: 'I work across the Microsoft stack: SharePoint Online and On-Premises, Power Automate and Azure.', es: 'Trabajo en el ecosistema Microsoft: SharePoint Online y On-Premises, Power Automate y entorno Azure.' },
+      { pt: 'Treino usuários e apoio a validação das entregas, junto aos times de CX, UX, Research e Analytics.', en: 'I train users and help validate deliveries, alongside the CX, UX, Research and Analytics teams.', es: 'Capacito a usuarios y apoyo la validación de las entregas, junto a los equipos de CX, UX, Research y Analytics.' }
     ],
     tags: [
       { pt: 'Análise de negócios', en: 'Business analysis', es: 'Análisis de negocios' },
       { pt: 'Requisitos', en: 'Requirements', es: 'Requisitos' },
       { pt: 'Análise de dados', en: 'Data analysis', es: 'Análisis de datos' },
-      'Power BI', 'SharePoint', 'Scrum'
+      'Power BI', 'SharePoint Online', 'SharePoint On-Premises', 'Power Automate', 'Azure', 'Scrum'
     ]
   },
   {
@@ -35,16 +35,19 @@ export const experience: Localize<Experience>[] = [
     start: '2025-08',
     end: '2025-12',
     summary: {
-      pt: 'Suporte técnico de primeiro nível em hardware, software e redes.',
-      en: 'First-level technical support for hardware, software and networks.',
-      es: 'Soporte técnico de primer nivel en hardware, software y redes.'
+      pt: 'Suporte técnico de primeiro nível: a base que me ensinou a ouvir o usuário antes de resolver.',
+      en: 'First-level technical support: the groundwork that taught me to listen to users before solving.',
+      es: 'Soporte técnico de primer nivel: la base que me enseñó a escuchar al usuario antes de resolver.'
     },
     points: [
-      { pt: 'Diagnóstico e resolução de incidentes, com registro e acompanhamento de chamados.', en: 'Diagnosed and solved incidents, logging and tracking tickets.', es: 'Diagnóstico y resolución de incidentes, con registro y seguimiento de tickets.' },
-      { pt: 'Manutenção preventiva e corretiva e configurações básicas de rede.', en: 'Preventive and corrective maintenance and basic network setup.', es: 'Mantenimiento preventivo y correctivo y configuraciones básicas de red.' }
+      { pt: 'Atendi usuários em problemas de hardware, software e redes, com comunicação direta e clara.', en: 'Helped users with hardware, software and network issues, with clear, direct communication.', es: 'Atendí a usuarios en problemas de hardware, software y redes, con comunicación directa y clara.' },
+      { pt: 'Diagnostiquei e resolvi incidentes, documentando os chamados para garantir agilidade e rastreabilidade.', en: 'Diagnosed and solved incidents, documenting tickets for speed and traceability.', es: 'Diagnostiqué y resolví incidentes, documentando los tickets para garantizar agilidad y trazabilidad.' },
+      { pt: 'Fiz manutenção preventiva e corretiva e configurações básicas de rede.', en: 'Did preventive and corrective maintenance and basic network setup.', es: 'Hice mantenimiento preventivo y correctivo y configuraciones básicas de red.' },
+      { pt: 'Usei lógica e análise técnica para resolver problemas em equipe, em ambiente corporativo.', en: 'Applied logic and technical analysis to solve problems as a team in a corporate setting.', es: 'Apliqué lógica y análisis técnico para resolver problemas en equipo, en un entorno corporativo.' }
     ],
     tags: [
       { pt: 'Suporte N1', en: 'L1 support', es: 'Soporte N1' },
+      { pt: 'Análise técnica', en: 'Technical analysis', es: 'Análisis técnico' },
       { pt: 'Redes', en: 'Networking', es: 'Redes' },
       { pt: 'Documentação', en: 'Documentation', es: 'Documentación' },
       { pt: 'Atendimento', en: 'Customer service', es: 'Atención al cliente' }

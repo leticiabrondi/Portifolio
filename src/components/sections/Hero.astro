@@ -39,10 +39,7 @@ const facts = [
     </div>
 
     <aside class="snapshot" aria-labelledby="snap-title" data-tour="snapshot">
-      <div class="snap-head">
-        <h2 id="snap-title">{t.snapTitle}</h2>
-        <span>{t.snapFor}</span>
-      </div>
+      <h2 id="snap-title">{t.snapTitle}</h2>
       <dl>
         {facts.map((f) => (
           <div>
@@ -110,9 +107,7 @@ const facts = [
     padding: clamp(1.25rem, 2.5vw, 1.75rem); display: grid; gap: var(--s4);
     background: var(--surface); border: var(--border-w) solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow);
   }
-  .snap-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); flex-wrap: wrap; }
-  .snap-head h2 { font-size: var(--t-lg); }
-  .snap-head span { font-size: var(--t-sm); color: var(--ink-3); }
+  .snapshot h2 { font-size: var(--t-lg); }
   dl { display: grid; gap: var(--s3); }
   dl > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s3); }
   dt { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); color: var(--ink-3); font-weight: 550; }

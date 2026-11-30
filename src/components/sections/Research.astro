@@ -28,13 +28,16 @@ const simad = projects.find((p) => p.id === 'simad')!;
           </li>
         ))}
       </ol>
+      <p class="deliverable">
+        <span class="icon" aria-hidden="true"><svg class="i"><use href="#i-network" /></svg></span>
+        <span><strong>{t.deliverable}</strong> {research.deliverable}</span>
+      </p>
 
       <dl class="meta">
         <div><dt>{t.advisor}</dt><dd>{research.advisor}</dd></div>
         <div><dt>{t.institution}</dt><dd>{research.institution}</dd></div>
         <div><dt>{t.funding}</dt><dd>{research.funding}</dd></div>
         <div><dt>{t.areas}</dt><dd>{research.areas.join(' · ')}</dd></div>
-        <div class="full"><dt>{t.officialTitle}</dt><dd>{research.subtitle}</dd></div>
       </dl>
 
       <details>
@@ -76,9 +79,11 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .badge--live { color: var(--live); }
   .badge--accent { background: var(--accent); color: var(--on-accent); border-color: transparent; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-  h2 { font-size: var(--t-xl); font-weight: 800; max-width: 24ch; overflow-wrap: break-word; hyphens: auto; }
+  h2 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; max-width: 30ch; overflow-wrap: break-word; hyphens: manual; }
   .question { font-size: 1.0625rem; color: var(--ink-2); max-width: 68ch; }
-  .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); }
+  .deliverable { display: flex; gap: var(--s3); align-items: center; padding: var(--s4); border-radius: var(--r); background: var(--brand-soft); color: var(--ink-2); max-width: 80ch; }
+  .deliverable .icon { margin: 0; flex: none; background: var(--brand); color: var(--on-brand); }
   .steps li { padding: var(--s4); border-radius: var(--r); background: var(--surface-2); border: var(--border-w) solid var(--border); }
   .icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); margin-bottom: var(--s3); }
   .steps h3 { font-size: 1rem; margin-bottom: var(--s1); }
@@ -87,8 +92,6 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .meta { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); }
   .meta dt { font-size: var(--t-sm); color: var(--ink-3); }
   .meta dd { font-weight: 650; }
-  .meta .full { flex-basis: 100%; }
-  .meta .full dd { font-weight: 500; font-style: italic; color: var(--ink-2); }
   details { border-radius: var(--r); border: var(--border-w) solid var(--border-2); max-width: 68ch; }
   summary { cursor: pointer; padding: var(--s3) var(--s4); font-weight: 650; min-height: 48px; display: flex; align-items: center; }
   details p { padding: 0 var(--s4) var(--s4); color: var(--ink-2); }
@@ -107,6 +110,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .main-project h3 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; }
   .mp-summary { font-size: 1.0625rem; max-width: 68ch; }
   .mp-pitch { color: var(--ink-2); max-width: 68ch; }
+  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 899.98px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } .card { padding: var(--s5) var(--s4) var(--s5) var(--s5); } }
 </style>
