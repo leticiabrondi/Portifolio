@@ -1,35 +1,500 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dev. Letícia Brondi</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/global.css">
-    <link rel="stylesheet" href="assets/css/index.css">
-    <link rel="icon" type="image/png" href="assets/img/icons/favicon.png" sizes="32x32">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Letícia Brondi · IA, Dados & Desenvolvimento</title>
+  <meta name="description" content="Letícia Brondi: estudante de ADS no IFSP, bolsista CNPq de iniciação científica em IA Generativa aplicada à farmacovigilância e Analista de Negócios no Portal Corporativo do Bradesco.">
+  <meta name="author" content="Letícia Brondi">
+  <link rel="canonical" href="https://leticiabrondi.github.io/Portifolio/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Letícia Brondi · IA, Dados & Desenvolvimento">
+  <meta property="og:description" content="Pesquisa em IA Generativa (CNPq · IFSP), experiência corporativa no Bradesco e projetos que unem código, dados e design.">
+  <meta property="og:url" content="https://leticiabrondi.github.io/Portifolio/">
+  <meta property="og:image" content="https://leticiabrondi.github.io/Portifolio/assets/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- App-like no celular -->
+  <meta name="theme-color" content="#f7f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0a12" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Letícia">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/img/icons/icon-32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/icons/icon-180.png">
+
+  <!-- Tema aplicado antes da pintura, para não piscar -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="preload" as="image" href="assets/img/leticia.webp">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-    <div data-include="assets/components/header.html"></div>  
 
-    <div class="container-principal">
-        <div class="content-principal">
-            <h1>Letícia Brondi Carvalheiro</h1>
-            <div class="social-icons">
-                <a href="https://github.com/leticiabrondi" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/leticiabrondi" target="_blank"><i class="fab fa-linkedin"></i></a>
-                <a href="https://www.behance.com/leticiabrondi" target="_blank"><i class="fab fa-behance"></i></a>
-                <a href="mailto:leticiabrondi06@gmail.com"><i class="fas fa-envelope"></i></a>
-            </div>
-            <div class="typing-animation">
-                <span class="typed-text"></span>
-            </div>
-        </div>
+<!-- Ícones (sprite SVG). Uso: <svg class="i"><use href="#i-nome"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2.2h12.4a1.5 1.5 0 0 0 1.3-2.2L14 9V3"/><path d="M7.2 15h9.6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-behance" viewBox="0 0 24 24"><path d="M3 6h4.5a3 3 0 0 1 0 6H3zM3 12h5.5a3 3 0 0 1 0 6H3zM15 7h5M14.5 14.5h7a3.5 3.5 0 1 0-1 2.6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7-4.7-1.8 4.7-1.8z"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- ============================================================
+     TOPO — no desktop é a navegação completa; no celular vira
+     uma barra de app compacta (a navegação vai para baixo)
+     ============================================================ -->
+<header class="topbar" id="topbar">
+  <div class="topbar__inner container">
+    <a class="brand" href="#inicio" aria-label="Letícia Brondi, voltar ao início">
+      <span class="brand__mark" aria-hidden="true">lb</span>
+      <span class="brand__name">Letícia Brondi</span>
+    </a>
+
+    <nav class="topnav" aria-label="Seções">
+      <ul>
+        <li><a href="#inicio" data-nav="inicio">Início</a></li>
+        <li><a href="#pesquisa" data-nav="pesquisa">Pesquisa</a></li>
+        <li><a href="#carreira" data-nav="carreira">Carreira</a></li>
+        <li><a href="#projetos" data-nav="projetos">Projetos</a></li>
+        <li><a href="#contato" data-nav="contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="topbar__actions">
+      <button class="icon-btn" type="button" data-tour-start aria-label="Fazer o tour guiado" title="Tour guiado">
+        <svg class="i" aria-hidden="true"><use href="#i-compass"/></svg>
+      </button>
+      <button class="icon-btn" type="button" id="themeToggle" aria-label="Alternar para tema claro" title="Alternar tema">
+        <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <a class="btn btn--primary btn--sm topbar__cv" href="assets/docs/Curriculo-Leticia-Brondi.pdf" download data-tour="cv">
+        <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+        Currículo
+      </a>
     </div>
-    
-    <script src="assets/js/include.js"></script>
-    <script src="assets/js/maquina.js"></script>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- ============================================================
+       INÍCIO — quem é, o que faz e o resumo para recrutadores
+       ============================================================ -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <canvas class="hero__canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="container hero__grid">
+      <div class="hero__intro">
+        <p class="status-pill">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          Aberta a oportunidades em IA, Dados e Desenvolvimento
+        </p>
+
+        <div class="hero__id">
+          <img class="hero__photo" src="assets/img/leticia.webp" alt="Foto de Letícia Brondi" width="480" height="480">
+          <div>
+            <h1 id="hero-title" class="hero__title">Letícia <span class="grad">Brondi</span></h1>
+            <p class="hero__role">Dev com foco em <strong>IA</strong>, <strong>Dados</strong> e <strong>Design</strong></p>
+          </div>
+        </div>
+
+        <p class="hero__lead">
+          Construo soluções que unem código, dados e boa experiência. Hoje atuo como
+          <strong>Analista de Negócios no Portal Corporativo do Bradesco</strong> e pesquiso
+          <strong>IA Generativa aplicada à saúde</strong> como bolsista CNPq no IFSP.
+        </p>
+
+        <div class="hero__ctas">
+          <a class="btn btn--primary" href="#pesquisa">
+            Conhecer a pesquisa
+            <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn btn--ghost" href="#projetos">Ver projetos</a>
+        </div>
+      </div>
+
+      <!-- Resumo para recrutadores -->
+      <aside class="snapshot card" aria-labelledby="snapshot-title" data-tour="snapshot">
+        <header class="snapshot__head">
+          <h2 id="snapshot-title" class="eyebrow">Em 30 segundos</h2>
+          <span class="snapshot__hint">para recrutadores</span>
+        </header>
+        <dl class="snapshot__list">
+          <div>
+            <dt><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg>Agora</dt>
+            <dd>Estagiária no <strong>Bradesco</strong>, atuando como Analista de Negócios (BA) na squad estrutural do Portal Corporativo</dd>
+          </div>
+          <div>
+            <dt><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg>Pesquisa</dt>
+            <dd>Iniciação científica com <strong>bolsa CNPq</strong>: IA Generativa para farmacovigilância</dd>
+          </div>
+          <div>
+            <dt><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg>Formação</dt>
+            <dd>Tecnologia em ADS no <strong>IFSP Pirituba</strong>, conclusão em 2027</dd>
+          </div>
+          <div>
+            <dt><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Stack</dt>
+            <dd>Python, PySpark, SQL, JavaScript, Java, Power BI, Figma</dd>
+          </div>
+          <div>
+            <dt><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Idiomas</dt>
+            <dd>Inglês avançado · Espanhol intermediário</dd>
+          </div>
+          <div>
+            <dt><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Local</dt>
+            <dd>Carapicuíba, Grande São Paulo</dd>
+          </div>
+        </dl>
+        <div class="snapshot__actions">
+          <a class="btn btn--primary btn--block" href="assets/docs/Curriculo-Leticia-Brondi.pdf" download>
+            <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+            Baixar currículo (PDF)
+          </a>
+          <a class="btn btn--ghost btn--block" href="https://www.linkedin.com/in/leticiabrondi/" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>
+            LinkedIn
+            <span class="sr-only">(abre em nova aba)</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <ul class="stats container" aria-label="Destaques">
+      <li><strong>CNPq</strong><span>bolsista de iniciação científica</span></li>
+      <li><strong>Desde 2023</strong><span>em TI no setor bancário</span></li>
+      <li><strong>10+</strong><span>cursos em IA, dados e dev (USP, SENAI)</span></li>
+      <li><strong>Dev + BA + Design</strong><span>visão de produto completa</span></li>
+    </ul>
+  </section>
+
+  <!-- ============================================================
+       PESQUISA — iniciação científica em destaque
+       ============================================================ -->
+  <section class="section research" id="pesquisa" aria-labelledby="pesquisa-title" data-tour="pesquisa">
+    <div class="container">
+      <p class="section__kicker"><span>01</span> Pesquisa</p>
+      <div class="research__card">
+        <div class="research__badges">
+          <span class="badge badge--live"><span class="badge__dot" aria-hidden="true"></span>Em andamento</span>
+          <span class="badge">Iniciação científica</span>
+          <span class="badge badge--accent">Bolsa CNPq</span>
+        </div>
+
+        <h2 id="pesquisa-title" class="research__title">
+          Uso de IA Generativa para a farmacovigilância em redes sociais
+        </h2>
+
+        <p class="research__question">
+          Muitos efeitos adversos de medicamentos nunca chegam aos canais oficiais de notificação,
+          mas aparecem em relatos espontâneos nas redes sociais. A pesquisa investiga como a
+          IA Generativa pode <strong>coletar, analisar e mapear essas subnotificações</strong>,
+          gerando informação útil para a farmacovigilância.
+        </p>
+
+        <ol class="pipeline" aria-label="Etapas da pesquisa">
+          <li class="pipeline__step">
+            <span class="pipeline__icon" aria-hidden="true"><svg class="i"><use href="#i-message"/></svg></span>
+            <span class="pipeline__n">1</span>
+            <h3>Coleta</h3>
+            <p>Relatos públicos em redes sociais que mencionam medicamentos</p>
+          </li>
+          <li class="pipeline__step">
+            <span class="pipeline__icon" aria-hidden="true"><svg class="i"><use href="#i-database"/></svg></span>
+            <span class="pipeline__n">2</span>
+            <h3>Análise</h3>
+            <p>Limpeza e organização dos dados coletados</p>
+          </li>
+          <li class="pipeline__step">
+            <span class="pipeline__icon" aria-hidden="true"><svg class="i"><use href="#i-sparkles"/></svg></span>
+            <span class="pipeline__n">3</span>
+            <h3>IA Generativa</h3>
+            <p>Identificação de possíveis efeitos adversos em linguagem natural</p>
+          </li>
+          <li class="pipeline__step">
+            <span class="pipeline__icon" aria-hidden="true"><svg class="i"><use href="#i-grid"/></svg></span>
+            <span class="pipeline__n">4</span>
+            <h3>Mapeamento</h3>
+            <p>Eventos adversos estruturados para apoiar a farmacovigilância</p>
+          </li>
+        </ol>
+
+        <dl class="research__meta">
+          <div><dt>Orientador</dt><dd>Prof. Fabio Teixeira</dd></div>
+          <div><dt>Instituição</dt><dd>IFSP, Campus Pirituba</dd></div>
+          <div><dt>Fomento</dt><dd>CNPq</dd></div>
+          <div><dt>Áreas</dt><dd>IA Generativa · PLN · Dados em saúde</dd></div>
+        </dl>
+
+        <details class="glossary">
+          <summary>O que é farmacovigilância?</summary>
+          <p>É a área que monitora a segurança de medicamentos depois que chegam ao mercado:
+            detectar, avaliar e prevenir efeitos adversos. Como boa parte desses efeitos não é
+            notificada oficialmente, fontes alternativas, como as redes sociais, ajudam a enxergar o que fica de fora.</p>
+        </details>
+
+        <p class="research__note">
+          <svg class="i" aria-hidden="true"><use href="#i-pen"/></svg>
+          Pesquisa em fase de escrita. Artigo e resultados serão publicados aqui.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CARREIRA — experiência, habilidades, formação e cursos
+       ============================================================ -->
+  <section class="section" id="carreira" aria-labelledby="carreira-title">
+    <div class="container">
+      <p class="section__kicker"><span>02</span> Carreira</p>
+      <h2 id="carreira-title" class="section__title">Experiência real em ambiente corporativo</h2>
+      <p class="section__lead">Do suporte técnico ao desenvolvimento e à análise de negócios, sempre no ecossistema bancário.</p>
+
+      <div class="career">
+        <ol class="timeline" aria-label="Experiência profissional">
+          <li class="timeline__item timeline__item--now">
+            <div class="timeline__head">
+              <h3>Analista de Negócios (BA) · Estágio</h3>
+              <span class="timeline__when">2024 – atual</span>
+            </div>
+            <p class="timeline__org">Bradesco · Portal Corporativo, squad estrutural</p>
+            <ul class="timeline__points">
+              <li>Atua como BA na squad estrutural do cluster do Portal Corporativo, a intranet usada por colaboradores de todo o Brasil.</li>
+              <li>Faz a ponte entre áreas de negócio e time técnico: levantamento de necessidades, refinamento e priorização.</li>
+              <li>Começou como desenvolvedora de intranet (SharePoint Online e front-end), mapeando gargalos de navegação e implementando melhorias de UX.</li>
+            </ul>
+            <ul class="tags" aria-label="Ferramentas"><li>Análise de negócios</li><li>SharePoint Online</li><li>Front-end</li><li>UX</li><li>Ágil</li></ul>
+          </li>
+          <li class="timeline__item">
+            <div class="timeline__head">
+              <h3>Analista de Suporte · Help Desk</h3>
+              <span class="timeline__when">2023 – 2024</span>
+            </div>
+            <p class="timeline__org">TDS Informática</p>
+            <ul class="timeline__points">
+              <li>Suporte técnico N1 e N2 para correspondentes bancários do Bradesco em todo o Brasil.</li>
+            </ul>
+            <ul class="tags" aria-label="Ferramentas"><li>Suporte N1/N2</li><li>Atendimento</li><li>Resolução de problemas</li></ul>
+          </li>
+        </ol>
+
+        <div class="skills" id="habilidades" aria-labelledby="skills-title">
+          <h3 id="skills-title" class="subhead">Habilidades</h3>
+          <div class="skills__grid">
+            <article class="skill-group">
+              <h4><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg>IA &amp; Dados</h4>
+              <ul class="tags"><li>Python</li><li>Pandas</li><li>Apache Spark / PySpark</li><li>HDFS</li><li>Machine Learning</li><li>IA Generativa &amp; LLMs</li><li>Engenharia de Prompt</li><li>Power BI</li><li>Streamlit</li></ul>
+            </article>
+            <article class="skill-group">
+              <h4><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Desenvolvimento</h4>
+              <ul class="tags"><li>JavaScript</li><li>HTML &amp; CSS</li><li>Java</li><li>C</li><li>SQL Server · MySQL · SQLite</li><li>React (estudando)</li><li>Git &amp; GitHub</li><li>GitHub Actions</li><li>SonarQube</li></ul>
+            </article>
+            <article class="skill-group">
+              <h4><svg class="i" aria-hidden="true"><use href="#i-pen"/></svg>Produto &amp; Design</h4>
+              <ul class="tags"><li>Análise de negócios</li><li>Requisitos</li><li>UX &amp; acessibilidade</li><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>InDesign</li></ul>
+            </article>
+            <article class="skill-group">
+              <h4><svg class="i" aria-hidden="true"><use href="#i-database"/></svg>Plataformas</h4>
+              <ul class="tags"><li>Azure</li><li>SharePoint Online</li><li>Microsoft Teams</li></ul>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu" id="formacao">
+        <h3 class="subhead">Formação</h3>
+        <div class="edu__grid">
+          <article class="edu-card card">
+            <span class="edu-card__icon" aria-hidden="true"><svg class="i"><use href="#i-cap"/></svg></span>
+            <div>
+              <h4>Tecnologia em Análise e Desenvolvimento de Sistemas</h4>
+              <p>IFSP, Campus Pirituba · 2025 – 2027</p>
+            </div>
+          </article>
+          <article class="edu-card card">
+            <span class="edu-card__icon" aria-hidden="true"><svg class="i"><use href="#i-pen"/></svg></span>
+            <div>
+              <h4>Técnico em Multimeios (integrado ao Ensino Médio)</h4>
+              <p>SESI São Paulo · concluído em 2024 · design, audiovisual e comunicação</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="subhead">Cursos e certificações</h3>
+        <ul class="certs" id="certList" aria-label="Cursos e certificações"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROJETOS — filtros + cards + detalhes em diálogo
+       ============================================================ -->
+  <section class="section" id="projetos" aria-labelledby="projetos-title" data-tour="projetos">
+    <div class="container">
+      <p class="section__kicker"><span>03</span> Projetos</p>
+      <h2 id="projetos-title" class="section__title">Do código ao design</h2>
+      <p class="section__lead">Projetos com propósito, que mostram como penso produto: dados, interface e experiência juntos.</p>
+
+      <div class="filters" role="group" aria-label="Filtrar projetos">
+        <button type="button" class="chip" aria-pressed="true" data-filter="todos">Todos</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="ia">IA &amp; Dados</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="front">Front-end</button>
+        <button type="button" class="chip" aria-pressed="false" data-filter="design">Design</button>
+      </div>
+      <p class="sr-only" aria-live="polite" id="filterStatus"></p>
+
+      <ul class="projects" id="projectList"></ul>
+
+      <p class="projects__more">
+        <a class="link-arrow" href="https://github.com/leticiabrondi" target="_blank" rel="noopener">
+          Ver tudo no GitHub
+          <svg class="i" aria-hidden="true"><use href="#i-external"/></svg>
+          <span class="sr-only">(abre em nova aba)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTATO
+       ============================================================ -->
+  <section class="section contact" id="contato" aria-labelledby="contato-title">
+    <div class="container">
+      <div class="contact__card">
+        <p class="section__kicker"><span>04</span> Contato</p>
+        <h2 id="contato-title" class="contact__title">Vamos conversar?</h2>
+        <p class="contact__lead">Aberta a vagas de estágio e júnior em IA, Dados e Desenvolvimento, além de colaborações em pesquisa. Respondo rápido.</p>
+
+        <div class="contact__email">
+          <a class="btn btn--primary btn--lg" href="mailto:leticiabrondi06@gmail.com">
+            <svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>
+            leticiabrondi06@gmail.com
+          </a>
+          <button class="btn btn--ghost btn--lg" type="button" data-copy="leticiabrondi06@gmail.com">
+            <svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>
+            Copiar e-mail
+          </button>
+        </div>
+
+        <ul class="socials">
+          <li><a href="https://www.linkedin.com/in/leticiabrondi/" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn<span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://github.com/leticiabrondi" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg>GitHub<span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="https://www.behance.net/leticiabrondi" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-behance"/></svg>Behance<span class="sr-only"> (abre em nova aba)</span></a></li>
+          <li><a href="assets/docs/Curriculo-Leticia-Brondi.pdf" download><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Currículo PDF</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© <span id="year">2026</span> Letícia Brondi</p>
+    <p>Feito à mão com HTML, CSS e JavaScript · <a href="curriculo.html">versão para impressão do currículo</a></p>
+  </div>
+</footer>
+
+<!-- ============================================================
+     NAVEGAÇÃO DE APP — barra inferior (somente no celular)
+     ============================================================ -->
+<nav class="tabbar" aria-label="Navegação principal">
+  <a href="#inicio" data-nav="inicio"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Início</span></a>
+  <a href="#pesquisa" data-nav="pesquisa"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg><span>Pesquisa</span></a>
+  <a href="#carreira" data-nav="carreira"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg><span>Carreira</span></a>
+  <a href="#projetos" data-nav="projetos"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg><span>Projetos</span></a>
+  <a href="#contato" data-nav="contato"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg><span>Contato</span></a>
+</nav>
+
+<!-- Detalhes do projeto -->
+<dialog class="sheet" id="projectDialog" aria-labelledby="pdTitle">
+  <div class="sheet__inner">
+    <div class="sheet__grab" aria-hidden="true"></div>
+    <button class="icon-btn sheet__close" type="button" data-close aria-label="Fechar detalhes">
+      <svg class="i" aria-hidden="true"><use href="#i-close"/></svg>
+    </button>
+    <img class="sheet__img" id="pdImg" alt="" width="1200" height="700">
+    <div class="sheet__body">
+      <p class="sheet__meta" id="pdMeta"></p>
+      <h2 class="sheet__title" id="pdTitle"></h2>
+      <p id="pdDesc"></p>
+      <h3 class="sheet__sub">O que esse projeto mostra</h3>
+      <ul class="sheet__list" id="pdShows"></ul>
+      <ul class="tags" id="pdTags" aria-label="Tecnologias"></ul>
+    </div>
+  </div>
+</dialog>
+
+<!-- Convite para o tour (primeira visita) -->
+<div class="tour-invite" id="tourInvite" role="region" aria-label="Convite para o tour" hidden>
+  <p><strong>Primeira vez por aqui?</strong> Um tour de 30 segundos mostra o essencial.</p>
+  <div class="tour-invite__actions">
+    <button class="btn btn--primary btn--sm" type="button" data-tour-start>Fazer o tour</button>
+    <button class="btn btn--ghost btn--sm" type="button" id="tourDismiss">Agora não</button>
+  </div>
+</div>
+
+<!-- Tour guiado -->
+<div class="tour" id="tour" hidden>
+  <div class="tour__spot" id="tourSpot" aria-hidden="true"></div>
+  <div class="tour__pop" id="tourPop" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <p class="tour__step" id="tourStep"></p>
+    <h2 class="tour__title" id="tourTitle"></h2>
+    <p class="tour__text" id="tourText"></p>
+    <div class="tour__actions">
+      <button class="btn btn--ghost btn--sm" type="button" id="tourSkip">Pular</button>
+      <span class="tour__spacer"></span>
+      <button class="btn btn--ghost btn--sm" type="button" id="tourPrev">Voltar</button>
+      <button class="btn btn--primary btn--sm" type="button" id="tourNext">Próximo</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </body>
 </html>

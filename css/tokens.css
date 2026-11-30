@@ -1,0 +1,99 @@
+/* ============================================================
+   TOKENS — cores, tipografia, espaços e raios.
+   Tema segue o sistema; [data-theme] força claro ou escuro.
+   ============================================================ */
+:root {
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --r-sm: 10px;
+  --r: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  --gutter: clamp(16px, 4vw, 32px);
+  --maxw: 1160px;
+  --topbar-h: 64px;
+  --tabbar-h: 64px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* Claro (padrão) */
+  --bg: #f7f6fb;
+  --bg-2: #efedf7;
+  --surface: #ffffff;
+  --surface-2: #f4f2fb;
+  --border: rgba(20, 16, 40, .09);
+  --border-2: rgba(20, 16, 40, .16);
+  --text: #15121f;
+  --text-2: #4a4660;
+  --text-3: #625e78;
+  --accent: #6d28d9;
+  --accent-2: #7c3aed;
+  --accent-soft: rgba(109, 40, 217, .09);
+  --on-accent: #ffffff;
+  --data: #0e7490;
+  --data-soft: rgba(14, 116, 144, .1);
+  --live: #15803d;
+  --grad: linear-gradient(120deg, #6d28d9 0%, #c026d3 55%, #0e7490 100%);
+  --topbar-bg: rgba(247, 246, 251, .82);
+  --shadow: 0 1px 2px rgba(20, 16, 40, .05), 0 8px 24px rgba(20, 16, 40, .06);
+  --shadow-lg: 0 24px 60px rgba(20, 16, 40, .16);
+  --net-node: 109, 40, 217;
+  --net-line: 14, 116, 144;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0a12;
+    --bg-2: #100f19;
+    --surface: #14121e;
+    --surface-2: #1b1928;
+    --border: rgba(255, 255, 255, .08);
+    --border-2: rgba(255, 255, 255, .15);
+    --text: #f2f0fa;
+    --text-2: #b4b0c8;
+    --text-3: #8f8aa8;
+    --accent: #c084fc;
+    --accent-2: #a855f7;
+    --accent-soft: rgba(192, 132, 252, .12);
+    --on-accent: #14091f;
+    --data: #67e8f9;
+    --data-soft: rgba(103, 232, 249, .1);
+    --live: #4ade80;
+    --grad: linear-gradient(120deg, #c084fc 0%, #f472b6 50%, #67e8f9 100%);
+    --topbar-bg: rgba(11, 10, 18, .78);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, .55);
+    --net-node: 192, 132, 252;
+    --net-line: 103, 232, 249;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b0a12;
+  --bg-2: #100f19;
+  --surface: #14121e;
+  --surface-2: #1b1928;
+  --border: rgba(255, 255, 255, .08);
+  --border-2: rgba(255, 255, 255, .15);
+  --text: #f2f0fa;
+  --text-2: #b4b0c8;
+  --text-3: #8f8aa8;
+  --accent: #c084fc;
+  --accent-2: #a855f7;
+  --accent-soft: rgba(192, 132, 252, .12);
+  --on-accent: #14091f;
+  --data: #67e8f9;
+  --data-soft: rgba(103, 232, 249, .1);
+  --live: #4ade80;
+  --grad: linear-gradient(120deg, #c084fc 0%, #f472b6 50%, #67e8f9 100%);
+  --topbar-bg: rgba(11, 10, 18, .78);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .55);
+  --net-node: 192, 132, 252;
+  --net-line: 103, 232, 249;
+  color-scheme: dark;
+}

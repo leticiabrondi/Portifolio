@@ -1,0 +1,121 @@
+/* ============================================================
+   LAYOUT — contêiner, barra superior, barra de app (celular),
+   seções e rodapé
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: calc(var(--maxw) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Barra superior ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  padding-top: env(safe-area-inset-top);
+  background: var(--topbar-bg);
+  -webkit-backdrop-filter: saturate(1.6) blur(16px);
+  backdrop-filter: saturate(1.6) blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s var(--ease), background-color .3s var(--ease);
+}
+.topbar.is-scrolled { border-bottom-color: var(--border); }
+.topbar__inner {
+  height: var(--topbar-h);
+  display: flex; align-items: center; gap: 16px;
+}
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none; font-weight: 600;
+  margin-right: auto;
+}
+.brand__mark {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 10px;
+  background: var(--grad); color: #fff;
+  font-family: var(--font-display); font-weight: 800; font-size: .95rem;
+  letter-spacing: -.02em;
+}
+.brand__name { font-family: var(--font-display); font-size: 1.05rem; letter-spacing: -.01em; }
+
+.topnav ul { display: flex; gap: 4px; }
+.topnav a {
+  display: block; padding: 8px 14px; border-radius: var(--r-pill);
+  text-decoration: none; color: var(--text-2); font-weight: 500; font-size: .95rem;
+  transition: color .2s, background-color .2s;
+}
+.topnav a:hover { color: var(--text); background: var(--surface-2); }
+.topnav a[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+
+.topbar__actions { display: flex; align-items: center; gap: 6px; margin-left: 8px; }
+
+/* ---------- Barra de app (celular) ---------- */
+.tabbar { display: none; }
+
+@media (max-width: 899.98px) {
+  :root { --topbar-h: 56px; }
+  .topnav, .topbar__cv { display: none; }
+  .brand__name { font-size: 1rem; }
+
+  body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8px); }
+
+  .tabbar {
+    position: fixed; z-index: 45;
+    left: 10px; right: 10px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    height: var(--tabbar-h);
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    padding: 6px;
+    border-radius: 22px;
+    background: var(--topbar-bg);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px);
+    backdrop-filter: saturate(1.6) blur(18px);
+    border: 1px solid var(--border-2);
+    box-shadow: var(--shadow-lg);
+  }
+  .tabbar a {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-width: 44px; min-height: 44px;
+    border-radius: 16px;
+    text-decoration: none; color: var(--text-3);
+    font-size: .7rem; font-weight: 600; letter-spacing: .01em;
+    transition: color .2s, background-color .25s var(--ease);
+  }
+  .tabbar .i { width: 22px; height: 22px; transition: transform .25s var(--ease); }
+  .tabbar a[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+  .tabbar a[aria-current="true"] .i { transform: translateY(-1px) scale(1.06); }
+  .tabbar a:active .i { transform: scale(.9); }
+}
+
+/* ---------- Seções ---------- */
+.section { padding-block: clamp(64px, 10vw, 120px); }
+.section__kicker { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.section__kicker span {
+  display: inline-grid; place-items: center;
+  min-width: 30px; height: 22px; padding-inline: 6px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft); color: var(--accent);
+}
+.section__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.2vw, 2.9rem);
+  letter-spacing: -.025em;
+  max-width: 20ch;
+}
+.section__lead { margin-top: 12px; color: var(--text-2); max-width: 60ch; font-size: 1.05rem; }
+.subhead {
+  font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -.01em;
+  margin: 0 0 18px;
+}
+
+/* ---------- Rodapé ---------- */
+.footer { border-top: 1px solid var(--border); padding-block: 28px; color: var(--text-3); font-size: .9rem; }
+.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+.footer a { color: var(--text-2); }
+.topnav ul { list-style: none; padding: 0; }
+.brand__name { white-space: nowrap; }
+@media (max-width: 899.98px) {
+  .topbar .topbar__cv { display: none; }
+}
