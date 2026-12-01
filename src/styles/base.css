@@ -116,3 +116,9 @@ a[href], summary, label[for], select, [role="tab"] { cursor: var(--cursor-hand);
 button:disabled { cursor: not-allowed; }
 :root[data-contrast="high"] { --cursor-hand: pointer; }
 @media (forced-colors: active) { :root { --cursor-hand: pointer; } }
+
+/* Com um diálogo aberto (acessibilidade, projeto, foto ampliada), a página atrás não rola:
+   assim só existe uma barra de rolagem na tela, a do próprio diálogo. O espaço da barra fica
+   reservado para o conteúdo não "pular" ao abrir e fechar. */
+html { scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
