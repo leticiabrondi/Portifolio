@@ -6,7 +6,7 @@ import Gallery from '../ui/Gallery.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const { research, projects } = content(lang);
+const { research, projects, profile } = content(lang);
 const simad = projects.find((p) => p.id === 'simad')!;
 ---
 <section class="section" id="pesquisa" aria-labelledby="pesquisa-title">
@@ -16,7 +16,6 @@ const simad = projects.find((p) => p.id === 'simad')!;
       <div class="intro">
         <div class="intro-text">
         <div class="badges">
-          <span class="badge badge--live"><span class="dot" aria-hidden="true"></span>{research.status}</span>
           <span class="badge">{t.ic}</span>
           <span class="badge badge--accent">{t.fundingBadge}</span>
         </div>
@@ -25,6 +24,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
         <!-- Celular e tablet: linhas simples (etiquetas e uma linha discreta), pois são informações de apoio. -->
         <ul class="tags facts-lite" aria-label={t.areas}>{research.areas.map((a) => <li>{a}</li>)}</ul>
         <p class="meta-line facts-lite">{t.advisor}: <strong>{research.advisor}</strong> · {research.institution}</p>
+        {profile.links.lattes && <a class="btn btn--ghost btn--sm lattes facts-lite" href={profile.links.lattes} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-cap" /></svg>{t.lattes}<svg class="i ext" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a>}
         </div>
         <!-- Desktop largo: as mesmas informações ao lado do título, aproveitando o espaço à direita. -->
         <aside class="facts" aria-label={t.researchFacts}>
@@ -33,6 +33,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
             <div><dt><svg class="i" aria-hidden="true"><use href="#i-cap" /></svg>{t.institution}</dt><dd>{research.institution}</dd></div>
             <div class="facts-areas"><dt><svg class="i" aria-hidden="true"><use href="#i-network" /></svg>{t.areas}</dt><dd><ul class="tags">{research.areas.map((a) => <li>{a}</li>)}</ul></dd></div>
           </dl>
+          {profile.links.lattes && <a class="btn btn--ghost btn--sm lattes " href={profile.links.lattes} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-cap" /></svg>{t.lattes}<svg class="i ext" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a>}
         </aside>
       </div>
 
@@ -129,9 +130,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
     display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--r-pill);
     border: var(--border-w) solid var(--border-2); font-size: var(--t-sm); font-weight: 650; color: var(--ink-2);
   }
-  .badge--live { color: var(--live); }
   .badge--accent { background: var(--accent); color: var(--on-accent); border-color: transparent; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
   h2 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; max-width: 30ch; overflow-wrap: break-word; hyphens: manual; }
   .question { font-size: 1.0625rem; color: var(--ink-2); max-width: 75ch; }
   .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); }
@@ -150,6 +149,10 @@ const simad = projects.find((p) => p.id === 'simad')!;
   @media (max-width: 1023.98px) { .facts { display: none; } }
   @media (min-width: 1024px) { .facts-lite { display: none; } }
   .facts dl { display: grid; gap: 0; }
+  /* Lattes: link de verdade (forma de botão), separado das etiquetas, que não são clicáveis. */
+  .lattes { justify-self: start; gap: var(--s2); }
+  .lattes .ext { width: 14px; height: 14px; opacity: .7; }
+  .facts .lattes { justify-self: stretch; }
   .facts dl > div { display: grid; gap: 4px; padding: var(--s3) 0; border-top: var(--border-w) solid var(--border); }
   .facts dt { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
   .facts dt .i { width: 15px; height: 15px; color: var(--brand); }
