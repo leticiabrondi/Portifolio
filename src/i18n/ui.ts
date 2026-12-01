@@ -183,6 +183,7 @@ export const ui = {
   all: { pt: 'Todas', en: 'All', es: 'Todas' },
   area: { pt: 'Área', en: 'Field', es: 'Área' },
   skillsOf: { pt: 'Habilidades de', en: 'Skills in', es: 'Habilidades de' },
+  skillsByArea: { pt: 'Habilidades por área', en: 'Skills by area', es: 'Habilidades por área' },
   ms2024: { pt: 'Técnico em Multimeios', en: 'Multimedia technical diploma', es: 'Técnico en Multimedios' },
   ms2025: { pt: 'Entro no IFSP e na TDS', en: 'Start at IFSP and TDS', es: 'Entro al IFSP y a TDS' },
   ms2026: { pt: 'Bradesco e bolsa CNPq', en: 'Bradesco and CNPq scholarship', es: 'Bradesco y beca CNPq' },
