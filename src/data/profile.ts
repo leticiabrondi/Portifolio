@@ -7,9 +7,9 @@ export const profile: Localize<Profile> = {
   role: { pt: 'IA Generativa, Dados e Desenvolvimento', en: 'Generative AI, Data and Development', es: 'IA Generativa, Datos y Desarrollo' },
   tagline: { pt: 'Dados com contexto, IA com propósito.', en: 'Data with context, AI with purpose.', es: 'Datos con contexto, IA con propósito.' },
   intro: {
-    pt: 'Estudo Análise e Desenvolvimento de Sistemas no IFSP e uso IA generativa, agentes, machine learning e Python para transformar problemas reais em soluções, sem perder de vista quem vai usá-las.',
-    en: 'I study Systems Analysis and Development at IFSP and use generative AI, agents, machine learning and Python to turn real problems into solutions, never losing sight of the people who will use them.',
-    es: 'Estudio Análisis y Desarrollo de Sistemas en el IFSP y uso IA generativa, agentes, machine learning y Python para convertir problemas reales en soluciones, sin perder de vista a quienes las van a usar.'
+    pt: 'Pesquiso IA generativa com bolsa CNPq, trabalho com dados e requisitos no Bradesco e lidero o front-end de um projeto de extensão no IFSP. O que conecta tudo: transformar informação desorganizada em decisões claras.',
+    en: 'I research generative AI on a CNPq scholarship, work with data and requirements at Bradesco and lead the front-end of an extension project at IFSP. What ties it together: turning messy information into clear decisions.',
+    es: 'Investigo IA generativa con beca CNPq, trabajo con datos y requisitos en Bradesco y lidero el front-end de un proyecto de extensión en el IFSP. Lo que lo conecta todo: convertir información desordenada en decisiones claras.'
   },
   location: { pt: 'Zona Oeste de SP · híbrido ou remoto', en: 'São Paulo (West), Brazil · hybrid or remote', es: 'Zona Oeste de São Paulo · híbrido o remoto' },
   availability: { pt: 'Disponível para vagas júnior', en: 'Available for junior roles', es: 'Disponible para puestos junior' },
@@ -18,7 +18,8 @@ export const profile: Localize<Profile> = {
     linkedin: 'https://www.linkedin.com/in/leticiabrondi/',
     github: 'https://github.com/leticiabrondi',
     behance: 'https://www.behance.net/leticiabrondi',
-    site: 'https://leticiabrondi.github.io/Portifolio/'
+    site: 'https://leticiabrondi.github.io/Portifolio/',
+    lattes: '' // TODO: link do Currículo Lattes (aparece no contato e no PDF quando preenchido)
   },
   languages: [
     { name: { pt: 'Português', en: 'Portuguese', es: 'Portugués' }, level: { pt: 'nativo', en: 'native', es: 'nativo' }, native: true, score: 5 },

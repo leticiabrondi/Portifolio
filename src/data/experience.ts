@@ -7,7 +7,6 @@ export const experience: Localize<Experience>[] = [
     org: 'Bradesco',
     role: { pt: 'Analista de Negócios · Estágio', en: 'Business Analyst · Intern', es: 'Analista de Negocios · Prácticas' },
     team: { pt: 'Squad Estrutural, cluster Portal Corporativo', en: 'Structural Squad, Corporate Portal cluster', es: 'Squad Estructural, cluster Portal Corporativo' },
-    place: 'Osasco, SP',
     start: '2026-01',
     summary: {
       pt: 'Faço a ponte entre as áreas de negócio e o time técnico do portal corporativo, a intranet usada pelos funcionários do banco.',
@@ -31,7 +30,6 @@ export const experience: Localize<Experience>[] = [
     id: 'tds',
     org: 'TDS Informática S/A',
     role: { pt: 'Suporte Técnico · Help Desk · Estágio', en: 'IT Support · Help Desk · Intern', es: 'Soporte Técnico · Help Desk · Prácticas' },
-    place: 'Barueri, SP',
     start: '2025-08',
     end: '2025-12',
     summary: {

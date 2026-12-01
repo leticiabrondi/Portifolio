@@ -109,9 +109,9 @@ export const ui = {
     es: 'Es el área que vigila la seguridad de los medicamentos una vez que llegan al mercado. Muchos efectos adversos nunca se notifican oficialmente, y ahí entra la IA: leer grandes volúmenes de texto informal y encontrar lo que queda fuera.'
   },
   researchNote: {
-    pt: 'Artigo e resultados vão aparecer aqui quando a pesquisa for concluída.',
-    en: 'The paper and results will appear here once the research is complete.',
-    es: 'El artículo y los resultados aparecerán aquí cuando concluya la investigación.'
+    pt: 'Os resultados serão divulgados após a publicação.',
+    en: 'Results will be shared after publication.',
+    es: 'Los resultados se divulgarán después de la publicación.'
   },
 
   mainProject: { pt: 'Projeto de extensão', en: 'Extension project', es: 'Proyecto de extensión' },
@@ -200,11 +200,12 @@ export const ui = {
   // contato
   contactTitle: { pt: 'Vamos conversar?', en: 'Let’s talk?', es: '¿Hablamos?' },
   contactLead: {
-    pt: 'Estou aberta a vagas júnior e de estágio em IA, Dados e Desenvolvimento, e a colaborações em pesquisa. Respondo rápido.',
-    en: 'I’m open to junior and internship roles in AI, Data and Development, and to research collaborations. I reply quickly.',
-    es: 'Estoy abierta a puestos junior y de prácticas en IA, Datos y Desarrollo, y a colaboraciones de investigación. Respondo rápido.'
+    pt: 'Estou aberta a vagas júnior e de estágio em IA, Dados e Desenvolvimento, e a colaborações em pesquisa.',
+    en: 'I’m open to junior and internship roles in AI, Data and Development, and to research collaborations.',
+    es: 'Estoy abierta a puestos junior y de prácticas en IA, Datos y Desarrollo, y a colaboraciones de investigación.'
   },
   copyEmail: { pt: 'Copiar e-mail', en: 'Copy e-mail', es: 'Copiar e-mail' },
+  lattes: { pt: 'Currículo Lattes', en: 'Lattes CV', es: 'Currículum Lattes' },
   cvPdf: { pt: 'Currículo PDF', en: 'Résumé PDF', es: 'Currículum PDF' },
 
   // rodapé

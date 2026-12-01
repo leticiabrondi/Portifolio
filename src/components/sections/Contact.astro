@@ -9,7 +9,8 @@ const base = BASE;
 const socials = [
   { href: profile.links.linkedin, label: 'LinkedIn', icon: 'linkedin' },
   { href: profile.links.github, label: 'GitHub', icon: 'github' },
-  { href: profile.links.behance, label: 'Behance', icon: 'behance' }
+  { href: profile.links.behance, label: 'Behance', icon: 'behance' },
+  ...(profile.links.lattes ? [{ href: profile.links.lattes, label: t.lattes, icon: 'cap' }] : [])
 ];
 ---
 <section class="section" id="contato" aria-labelledby="contato-title">

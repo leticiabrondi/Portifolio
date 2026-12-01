@@ -44,6 +44,7 @@ const fmt = (ym: string) => fmtMonth(ym, lang);
         <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
         <li><a href={profile.links.linkedin}>linkedin.com/in/leticiabrondi</a></li>
         <li><a href={profile.links.github}>github.com/leticiabrondi</a></li>
+        {profile.links.lattes && <li><a href={profile.links.lattes}>{t.lattes}</a></li>}
       </ul>
     </header>
     <p class="summary">{profile.intro} {profile.availability}.</p>
@@ -59,7 +60,7 @@ const fmt = (ym: string) => fmtMonth(ym, lang);
     {experience.map((e) => (
       <div class="item">
         <div class="head"><h3>{e.role}</h3><span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : t.present}</span></div>
-        <p class="org">{e.org}{e.team ? ` · ${e.team}` : ''} · {e.place}</p>
+        <p class="org">{e.org}{e.team ? ` · ${e.team}` : ''}</p>
         <ul class="pts">{e.points.map((p) => <li>{p}</li>)}</ul>
       </div>
     ))}
@@ -115,8 +116,8 @@ const fmt = (ym: string) => fmtMonth(ym, lang);
   .contact { list-style: none; padding: 0; text-align: right; font-size: 9pt; color: var(--ink-2); line-height: 1.6; }
   .contact a { color: inherit; text-decoration: none; }
   .summary { margin-top: 9px; color: var(--ink-2); }
-  h2 { font-size: 9pt; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 12px 0 5px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
-  .item { margin-bottom: 7px; break-inside: avoid; }
+  h2 { font-size: 9pt; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 9px 0 4px; padding-bottom: 3px; border-bottom: 1px solid var(--line); }
+  .item { margin-bottom: 6px; break-inside: avoid; }
   .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
   h3 { font-size: 10.3pt; font-weight: 700; }
   .when { font-size: 8.8pt; color: var(--ink-3); white-space: nowrap; }

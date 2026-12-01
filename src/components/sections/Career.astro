@@ -36,7 +36,7 @@ const tabs = [
                 <h4>{e.role}</h4>
                 <span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : t.present}</span>
               </div>
-              <p class="org">{e.org}{e.team ? ` · ${e.team}` : ''} · {e.place}</p>
+              <p class="org">{e.org}{e.team ? ` · ${e.team}` : ''}</p>
               <p class="summary">{e.summary}</p>
               <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
               <ul class="tags" aria-label={t.toolsSkills}>{e.tags.map((t) => <li>{t}</li>)}</ul>

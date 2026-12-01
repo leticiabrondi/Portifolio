@@ -12,7 +12,7 @@ export interface Profile {
   location: string;
   availability: string;
   email: string;
-  links: { linkedin: string; github: string; behance: string; site: string };
+  links: { linkedin: string; github: string; behance: string; site: string; lattes?: string };
   languages: { name: string; level: string; native?: boolean; score: number }[]; // score de 1 a 5, só visual
 }
 
@@ -21,7 +21,6 @@ export interface Experience {
   org: string;
   role: string;
   team?: string;
-  place: string;
   start: string; // AAAA-MM
   end?: string; // vazio = atual
   summary: string;

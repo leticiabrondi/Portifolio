@@ -13,7 +13,6 @@ const { courses, areas: AREAS, skillGroups } = content(lang);
 const years = [2024, 2025, 2026];
 const areas = Object.keys(AREAS) as Area[];
 const milestones: Record<number, string> = { 2024: t.ms2024, 2025: t.ms2025, 2026: t.ms2026 };
-const issuers = new Set(courses.map((c) => c.issuer)).size;
 const sorted = [...courses].sort((a, b) => b.year - a.year);
 const first = sorted[0];
 const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((g) => g.skills);
@@ -24,11 +23,6 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
       <h3 class="title" id="trail-title">{t.trailTitle}</h3>
       <p class="sub">{t.trailSub}</p>
     </div>
-    <ul class="stats" aria-label={t.trailSummary}>
-      <li><strong>{courses.length}</strong><span>{t.courses}</span></li>
-      <li><strong>{areas.length}</strong><span>{t.areasCount}</span></li>
-      <li><strong>{issuers}</strong><span>{t.institutions}</span></li>
-    </ul>
   </div>
 
   <div class="filters" role="group" aria-label={t.filterTrail}>
@@ -100,10 +94,6 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); align-items: flex-end; }
   .title { font-size: var(--t-lg); }
   .sub { color: var(--ink-2); max-width: 56ch; margin-top: var(--s1); }
-  .stats { display: flex; gap: var(--s5); }
-  .stats li { display: grid; }
-  .stats strong { font-family: var(--font-mono); font-size: var(--t-lg); color: var(--brand); line-height: 1.2; }
-  .stats span { font-size: var(--t-sm); color: var(--ink-3); }
   .filters { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .chip {
     display: inline-flex; align-items: center; gap: var(--s2); min-height: 40px; padding: 0 var(--s4); border-radius: var(--r-pill);

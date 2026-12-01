@@ -11,7 +11,7 @@ const facts = [
   { icon: 'flask', label: t.factResearch, html: t.factResearchHtml },
   { icon: 'cap', label: t.factEdu, html: t.factEduHtml },
   { icon: 'code', label: t.factStack, html: 'Python, LLMs, SQL, PySpark, Flask, Power BI' },
-  { icon: 'globe', label: t.factLangs, html: profile.languages.filter((l) => !l.native).map((l) => `${l.name} ${l.level}`).join(' · ') },
+  { icon: 'globe', label: t.factLangs, html: profile.languages.filter((l) => l.score >= 4 && !l.native).map((l) => `${l.name} ${l.level}`).join(' · ') },
   { icon: 'pin', label: t.factPlace, html: profile.location }
 ];
 ---
