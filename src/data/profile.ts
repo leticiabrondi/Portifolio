@@ -19,7 +19,7 @@ export const profile: Localize<Profile> = {
     github: 'https://github.com/leticiabrondi',
     behance: 'https://www.behance.net/leticiabrondi',
     site: 'https://leticiabrondi.github.io/Portifolio/',
-    lattes: '' // TODO: link do Currículo Lattes (aparece no contato e no PDF quando preenchido)
+    lattes: 'https://busca-cv-lattes.cnpq.br/curriculo/0260300566950918'
   },
   languages: [
     { name: { pt: 'Português', en: 'Portuguese', es: 'Portugués' }, level: { pt: 'nativo', en: 'native', es: 'nativo' }, native: true, score: 5 },

@@ -43,8 +43,7 @@ const fmt = (ym: string) => fmtMonth(ym, lang);
         <li>{profile.location}</li>
         <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
         <li><a href={profile.links.linkedin}>linkedin.com/in/leticiabrondi</a></li>
-        <li><a href={profile.links.github}>github.com/leticiabrondi</a></li>
-        {profile.links.lattes && <li><a href={profile.links.lattes}>{t.lattes}</a></li>}
+        <li><a href={profile.links.github}>github.com/leticiabrondi</a>{profile.links.lattes && <> · <a href={profile.links.lattes}>{t.lattes}</a></>}</li>
       </ul>
     </header>
     <p class="summary">{profile.intro} {profile.availability}.</p>
