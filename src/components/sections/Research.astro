@@ -226,6 +226,12 @@ const simad = projects.find((p) => p.id === 'simad')!;
     .st-dot { width: 40px; height: 40px; border-radius: 50%; border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-family: var(--font-mono); font-weight: 600; }
     .st-dot[aria-current="step"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
     .st-nav .icon-btn:disabled { visibility: hidden; }
+    .st-nav .icon-btn { flex: none; }
+  }
+  /* Celular estreito: os números já navegam; as setas saem para não espremer os botões. */
+  @media (max-width: 380px) {
+    .st-nav .icon-btn { display: none; }
+    .st-nav { justify-content: center; }
   }
   @media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } .card { padding: var(--s5) var(--s4) var(--s5) var(--s5); } }
 </style>

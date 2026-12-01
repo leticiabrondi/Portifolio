@@ -197,9 +197,11 @@ const site = profile.links.site.replace('https://', '').replace(/\/$/, '');
   .langs li { display: grid; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
   .langs span { font: 500 7.6pt 'JetBrains Mono', ui-monospace, monospace; color: var(--ink-3); }
   @media screen and (max-width: 820px) {
-    .page { width: auto; min-height: 0; margin: 16px; padding: 24px; }
+    /* Na tela do celular, o texto em pt (pensado para A4) fica pequeno: amplia o conteúdo para ~12px no mínimo. */
+    .page { width: auto; min-height: 0; margin: 16px; padding: 20px; zoom: 1.15; }
     header, .cols { grid-template-columns: 1fr; } .contact { text-align: left; }
     .stack, .courses { grid-template-columns: 1fr; } .langs { grid-template-columns: 1fr 1fr 1fr; }
+    .head { flex-wrap: wrap; gap: 2px 12px; }
   }
   @media screen { .contact { line-height: 2.2; } .contact a { display: inline-block; min-height: 24px; } }
   @page { size: A4; margin: 10mm 0; }
