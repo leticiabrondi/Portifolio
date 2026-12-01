@@ -94,3 +94,6 @@ main:focus, section:focus { outline: none; }
 ::-webkit-scrollbar-corner { background: transparent; }
 @supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) var(--sb-track); } }
 :root[data-contrast="high"] { --sb-thumb: var(--ink); --sb-thumb-hover: var(--ink); }
+
+/* Seleção de texto na marca: fundo lima com texto escuro (contraste alto em todos os temas). */
+::selection { background: var(--accent); color: var(--on-accent, #1d1529); }
