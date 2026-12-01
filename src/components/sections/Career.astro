@@ -5,7 +5,7 @@ import Trail from './Trail.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const { experience, education, profile, nextSteps } = content(lang);
+const { experience, education, profile } = content(lang);
 const fmt = (ym: string) => fmtMonth(ym, lang);
 const tabs = [
   { id: 'exp', label: t.tabExp },
@@ -52,19 +52,30 @@ const tabs = [
       <div class="panel" id="panel-formacao" role="tabpanel" aria-labelledby="tab-formacao" data-panel>
         <h3 class="subhead">{t.tabEdu}</h3>
         <div class="edu">
-          {education.map((e) => (
-            <article>
-              <span class="edu-icon" aria-hidden="true"><svg class="i"><use href={`#i-${e.icon}`} /></svg></span>
-              <div><h4>{e.title}</h4><p>{e.org} · {e.period}</p></div>
-            </article>
-          ))}
-          <article>
-            <span class="edu-icon" aria-hidden="true"><svg class="i"><use href="#i-globe" /></svg></span>
-            <div><h4>{t.languages}</h4><p>{profile.languages.map((l) => `${l.name} ${l.level}`).join(' · ')}</p></div>
-          </article>
-          <article>
-            <span class="edu-icon" aria-hidden="true"><svg class="i"><use href="#i-arrow" /></svg></span>
-            <div><h4>{t.nextStudies}</h4><p>{nextSteps.join(' · ')}</p></div>
+          <div class="edu-list">
+            {education.map((e) => (
+              <article class:list={['edu-item', { now: e.current }]}>
+                <span class="edu-icon" aria-hidden="true"><svg class="i"><use href={`#i-${e.icon}`} /></svg></span>
+                <div>
+                  {e.current && <span class="now-badge"><span class="pulse" aria-hidden="true"></span>{t.studying}</span>}
+                  <h4>{e.title}</h4>
+                  <p>{e.org}</p>
+                  <p class="when">{e.period}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <article class="langs" aria-labelledby="langs-title">
+            <h4 id="langs-title"><svg class="i" aria-hidden="true"><use href="#i-globe" /></svg>{t.languages}</h4>
+            <ul>
+              {profile.languages.map((l) => (
+                <li>
+                  <span class="l-name">{l.name}</span>
+                  <span class="l-level">{l.level}</span>
+                  <span class="meter" aria-hidden="true">{[1, 2, 3, 4, 5].map((n) => <span class:list={{ on: n <= l.score }} />)}</span>
+                </li>
+              ))}
+            </ul>
           </article>
         </div>
       </div>
@@ -106,11 +117,31 @@ const tabs = [
   .org { color: var(--brand); font-weight: 650; font-size: .95rem; }
   .summary { color: var(--ink); }
   .points { display: grid; gap: var(--s1); padding-left: 1.2em; list-style: disc; color: var(--ink-2); font-size: .95rem; margin-bottom: var(--s2); }
-  .edu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
-  .edu article { display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface); border: var(--border-w) solid var(--border); }
+  .edu { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
+  .edu-list { display: grid; gap: var(--s3); }
+  .edu-item { position: relative; display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface); border: var(--border-w) solid var(--border); }
+  .edu-item.now {
+    background: linear-gradient(160deg, var(--brand-soft), transparent 70%), var(--surface);
+    border-color: color-mix(in srgb, var(--brand) 45%, transparent); box-shadow: var(--shadow);
+  }
+  .edu-item.now .now-badge { margin-bottom: var(--s2); }
+  .edu-item:not(.now) .edu-icon { background: var(--surface-2); color: var(--ink-3); }
+  :global(:root[data-contrast="high"]) .edu-item.now { background: var(--surface); border-width: 3px; border-color: var(--ink); }
   .edu-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); flex: none; }
-  .edu h4 { font-size: 1rem; margin-bottom: var(--s1); }
-  .edu p { font-size: .95rem; color: var(--ink-2); }
+  .edu-item h4 { font-size: 1.05rem; margin-bottom: var(--s1); }
+  .edu-item p { font-size: .95rem; color: var(--ink-2); }
+  .edu-item .when { font-size: var(--t-sm); color: var(--ink-3); margin-top: 2px; }
+  /* idiomas: visual próprio, em lista com medidor de nível */
+  .langs { padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) dashed var(--border-2); }
+  .langs h4 { display: flex; align-items: center; gap: var(--s2); font-size: 1.05rem; margin-bottom: var(--s4); }
+  .langs h4 .i { color: var(--brand); }
+  .langs ul { list-style: none; padding: 0; display: grid; gap: var(--s4); }
+  .langs li { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--s3); align-items: baseline; }
+  .l-name { font-weight: 650; }
+  .l-level { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-2); }
+  .meter { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .meter span { height: 6px; border-radius: 3px; background: var(--border-2); }
+  .meter span.on { background: var(--brand); }
 
   @media (max-width: 899.98px) {
     .tabs {

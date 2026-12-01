@@ -59,8 +59,9 @@ export const education: Localize<Education>[] = [
   {
     title: { pt: 'Tecnologia em Análise e Desenvolvimento de Sistemas', en: 'Associate degree in Systems Analysis and Development', es: 'Tecnología en Análisis y Desarrollo de Sistemas' },
     org: { pt: 'IFSP, Campus Pirituba', en: 'IFSP (Federal Institute of São Paulo), Pirituba', es: 'IFSP, Campus Pirituba' },
-    period: '2025 – 2027',
-    icon: 'cap'
+    period: { pt: '2025 – 2027 (previsão)', en: '2025 – 2027 (expected)', es: '2025 – 2027 (previsto)' },
+    icon: 'cap',
+    current: true
   },
   {
     title: { pt: 'Ensino Médio com Técnico em Multimeios', en: 'High school with Multimedia technical diploma', es: 'Bachillerato con Técnico en Multimedios' },

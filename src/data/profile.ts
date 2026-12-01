@@ -21,8 +21,8 @@ export const profile: Localize<Profile> = {
     site: 'https://leticiabrondi.github.io/Portifolio/'
   },
   languages: [
-    { name: { pt: 'Português', en: 'Portuguese', es: 'Portugués' }, level: { pt: 'nativo', en: 'native', es: 'nativo' }, native: true },
-    { name: { pt: 'Inglês', en: 'English', es: 'Inglés' }, level: { pt: 'avançado', en: 'advanced', es: 'avanzado' } },
-    { name: { pt: 'Espanhol', en: 'Spanish', es: 'Español' }, level: { pt: 'básico', en: 'basic', es: 'básico' } }
+    { name: { pt: 'Português', en: 'Portuguese', es: 'Portugués' }, level: { pt: 'nativo', en: 'native', es: 'nativo' }, native: true, score: 5 },
+    { name: { pt: 'Inglês', en: 'English', es: 'Inglés' }, level: { pt: 'avançado', en: 'advanced', es: 'avanzado' }, score: 4 },
+    { name: { pt: 'Espanhol', en: 'Spanish', es: 'Español' }, level: { pt: 'básico', en: 'basic', es: 'básico' }, score: 2 }
   ]
 };

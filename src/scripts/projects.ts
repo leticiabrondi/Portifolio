@@ -9,19 +9,66 @@ export function initProjects() {
   const chips = [...document.querySelectorAll<HTMLButtonElement>('#projetos [data-filter]')];
   const status = document.getElementById('projStatus');
 
-  chips.forEach((chip) => chip.addEventListener('click', () => {
-    const f = chip.dataset.filter!;
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-    let shown = 0;
+  /* Paginação: 5 por página. Com o SIMAD (que ocupa 2 colunas) na 1ª página, 5 cards fecham
+     duas linhas exatas no desktop. Filtro volta para a página 1. Sem JS, tudo aparece. */
+  const PER = 5;
+  const pager = document.getElementById('projPager');
+  const pgList = pager?.querySelector('.pg-list');
+  const prev = pager?.querySelector<HTMLButtonElement>('[data-pg="prev"]');
+  const next = pager?.querySelector<HTMLButtonElement>('[data-pg="next"]');
+  const pageWord = pager?.dataset.labelPage ?? '';
+  let filter = 'todos', page = 1;
+
+  const matches = (it: HTMLElement) => {
+    // "IA e Dados" inclui as duas áreas
+    const areas = it.dataset.areas!.split(' ');
+    return filter === 'todos' || areas.includes(filter) || (filter === 'ia' && areas.includes('dados'));
+  };
+
+  function render(announce: string | null, focusList = false) {
+    const visible = items.filter(matches);
+    const pages = Math.max(1, Math.ceil(visible.length / PER));
+    page = Math.min(page, pages);
     items.forEach((it) => {
-      // "IA e Dados" inclui as duas áreas
-      const areas = it.dataset.areas!.split(' ');
-      const show = f === 'todos' || areas.includes(f) || (f === 'ia' && areas.includes('dados'));
-      it.hidden = !show;
-      if (show) shown++;
+      const idx = visible.indexOf(it);
+      it.hidden = idx === -1;
+      it.toggleAttribute('data-page-hidden', idx !== -1 && Math.floor(idx / PER) + 1 !== page);
     });
-    if (status) status.textContent = tc('projCount', { n: shown, f: label(f) });
+    if (pager && pgList && prev && next) {
+      pager.hidden = pages <= 1;
+      pgList.replaceChildren(...Array.from({ length: pages }, (_, k) => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'pg'; b.textContent = String(k + 1);
+        b.setAttribute('aria-label', `${pageWord} ${k + 1}`);
+        if (k + 1 === page) b.setAttribute('aria-current', 'page');
+        b.addEventListener('click', () => go(k + 1));
+        li.append(b);
+        return li;
+      }));
+      prev.disabled = page === 1;
+      next.disabled = page === pages;
+    }
+    if (status && announce !== null) status.textContent = [announce, pages > 1 ? tc('pageOf', { i: page, n: pages }) : ''].filter(Boolean).join(' · ');
+    if (focusList) {
+      document.getElementById('projetos')?.scrollIntoView({ block: 'start' });
+      visible[(page - 1) * PER]?.querySelector<HTMLElement>('.card')?.focus({ preventScroll: true });
+    }
+    return visible.length;
+  }
+
+  function go(p: number) { page = p; render('', true); }
+  prev?.addEventListener('click', () => go(page - 1));
+  next?.addEventListener('click', () => go(page + 1));
+
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    filter = chip.dataset.filter!;
+    page = 1;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    const n = items.filter(matches).length;
+    render(tc('projCount', { n, f: label(filter) }));
   }));
+  render(null);
 
   // mais de um botão pode abrir o mesmo estudo de caso (ex.: SIMAD na pesquisa e em projetos)
   const opener = new WeakMap<HTMLDialogElement, HTMLElement>();

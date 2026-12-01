@@ -59,6 +59,18 @@ test('filtro de projetos mostra só a área escolhida', async ({ page }) => {
   await expect(page.locator('#projList .item:not([hidden])')).toHaveCount(5);
 });
 
+test('projetos mostram 5 por página e a paginação leva ao restante', async ({ page }) => {
+  const visible = page.locator('#projList .item:not([hidden]):not([data-page-hidden])');
+  await expect(visible).toHaveCount(5);
+  const pager = page.getByRole('navigation', { name: 'Páginas de projetos' });
+  await pager.getByRole('button', { name: 'Página 2' }).click();
+  await expect(visible).toHaveCount(1);
+  await expect(pager.getByRole('button', { name: 'Página 2' })).toHaveAttribute('aria-current', 'page');
+  await page.getByRole('button', { name: 'Design', exact: true }).click();
+  await expect(visible).toHaveCount(5);
+  await expect(pager).toBeHidden();
+});
+
 test('tour percorre os 4 passos e fecha', async ({ page }) => {
   await page.locator('[data-tour-start]').first().click();
   for (let i = 1; i <= 4; i++) {

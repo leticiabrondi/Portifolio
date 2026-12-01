@@ -5,7 +5,7 @@ import { profile } from './profile';
 import { research } from './research';
 import { experience, education } from './experience';
 import { courses, AREAS } from './courses';
-import { skillGroups, nextSteps } from './skills';
+import { skillGroups } from './skills';
 import { projects } from './projects';
 
 export function content(lang: Lang) {
@@ -17,7 +17,6 @@ export function content(lang: Lang) {
     courses: loc<Course[]>(courses, lang),
     areas: loc<Record<Area, { label: string }>>(AREAS as never, lang),
     skillGroups: loc<SkillGroup[]>(skillGroups, lang),
-    nextSteps: loc<string[]>(nextSteps, lang),
     projects: loc<Project[]>(projects, lang)
   };
 }

@@ -1,8 +1,7 @@
 import type { Research } from './types';
 import type { Localize } from '../i18n';
 
-/* Método: ingestão → anotação e divisão → NER com PEFT → normalização com LLM → métricas.
-   Produto final: um grafo do mapeamento, apresentado numa interface web. */
+/* Método em 5 etapas; produto final: um grafo do mapeamento numa interface web. */
 export const research: Localize<Research> = {
   title: {
     pt: 'Uso de IA Generativa para a farmacovigilância em redes sociais',
@@ -23,62 +22,63 @@ export const research: Localize<Research> = {
   institution: { pt: 'IFSP, Campus Pirituba', en: 'IFSP, Pirituba Campus', es: 'IFSP, Campus Pirituba' },
   funding: 'CNPq',
   areas: [
+    { pt: 'IA Generativa', en: 'Generative AI', es: 'IA Generativa' },
     'LLMs',
     { pt: 'PLN e NER', en: 'NLP and NER', es: 'PLN y NER' },
-    'BERT / RoBERTa',
-    'LoRA / QLoRA',
     { pt: 'Grafos', en: 'Graphs', es: 'Grafos' }
   ],
   status: { pt: 'Em andamento', en: 'In progress', es: 'En curso' },
+  /* Nível de detalhe proposital: dá para entender o passo a passo sem expor escolhas
+     ainda não publicadas (fontes exatas, modelos, parâmetros). A pesquisa vai para revista. */
   cvText: {
-    pt: 'NER com BERT/RoBERTa e LoRA em posts de redes sociais; um LLM normaliza os termos para MedDRA, SNOMED CT e CID-10. Entrega: grafo e interface web.',
-    en: 'NER with BERT/RoBERTa and LoRA on social media posts; an LLM normalises terms to MedDRA, SNOMED CT and ICD-10. Deliverable: graph and web interface.',
-    es: 'NER con BERT/RoBERTa y LoRA en publicaciones de redes sociales; un LLM normaliza los términos a MedDRA, SNOMED CT y CIE-10. Entrega: grafo e interfaz web.'
+    pt: 'Modelos de linguagem que reconhecem medicamentos e efeitos adversos em posts de redes sociais e um LLM que normaliza os termos para a terminologia médica padrão. Entrega: grafo e interface web.',
+    en: 'Language models that recognise drugs and adverse effects in social media posts, and an LLM that maps terms to standard medical terminology. Deliverable: graph and web interface.',
+    es: 'Modelos de lenguaje que reconocen medicamentos y efectos adversos en publicaciones de redes sociales y un LLM que normaliza los términos a la terminología médica estándar. Entrega: grafo e interfaz web.'
   },
   steps: [
     {
       icon: 'database',
-      title: { pt: 'Ingestão', en: 'Ingestion', es: 'Ingesta' },
+      title: { pt: 'Coleta', en: 'Collection', es: 'Recolección' },
       text: {
-        pt: 'Posts do Bluesky, X e Reddit por hashtags e termos, guardados em NoSQL. Portais de farmacovigilância formam o padrão-ouro.',
-        en: 'Bluesky, X and Reddit posts collected by hashtags and terms, stored in NoSQL. Pharmacovigilance portals form the gold standard.',
-        es: 'Publicaciones de Bluesky, X y Reddit por hashtags y términos, guardadas en NoSQL. Los portales de farmacovigilancia forman el estándar de oro.'
+        pt: 'Posts de redes sociais guardados em banco de dados. Portais de farmacovigilância formam o padrão-ouro.',
+        en: 'Social media posts stored in a database. Pharmacovigilance portals form the gold standard.',
+        es: 'Publicaciones de redes sociales guardadas en una base de datos. Los portales de farmacovigilancia forman el estándar de oro.'
       }
     },
     {
       icon: 'pen',
       title: { pt: 'Anotação e divisão', en: 'Annotation and split', es: 'Anotación y división' },
       text: {
-        pt: 'Entidades marcadas (medicamento e efeito adverso) e divisão em treino, validação e teste (70/15/15).',
-        en: 'Entities labelled (drug and adverse effect) and split into training, validation and test (70/15/15).',
-        es: 'Entidades etiquetadas (medicamento y efecto adverso) y división en entrenamiento, validación y prueba (70/15/15).'
+        pt: 'Medicamentos e efeitos adversos marcados no texto e divididos em bases de treino, validação e teste.',
+        en: 'Drugs and adverse effects labelled in the text and split into training, validation and test sets.',
+        es: 'Medicamentos y efectos adversos etiquetados en el texto y divididos en conjuntos de entrenamiento, validación y prueba.'
       }
     },
     {
       icon: 'code',
       title: { pt: 'Extração (NER)', en: 'Extraction (NER)', es: 'Extracción (NER)' },
       text: {
-        pt: 'BERT/RoBERTa com adaptadores LoRA/QLoRA, treinados de forma eficiente (PEFT), encontram as entidades no texto.',
-        en: 'BERT/RoBERTa with LoRA/QLoRA adapters, trained efficiently (PEFT), find the entities in the text.',
-        es: 'BERT/RoBERTa con adaptadores LoRA/QLoRA, entrenados de forma eficiente (PEFT), encuentran las entidades en el texto.'
+        pt: 'Um modelo de linguagem ajustado para a tarefa reconhece essas entidades em textos novos.',
+        en: 'A language model fine-tuned for the task recognises these entities in new text.',
+        es: 'Un modelo de lenguaje ajustado para la tarea reconoce esas entidades en textos nuevos.'
       }
     },
     {
       icon: 'sparkles',
       title: { pt: 'Normalização com LLM', en: 'LLM normalisation', es: 'Normalización con LLM' },
       text: {
-        pt: 'Um LLM traduz a gíria para o termo médico padrão (MedDRA, SNOMED CT, CID-10): "dor no coco" vira "cefaleia".',
-        en: 'An LLM maps slang to the standard medical term (MedDRA, SNOMED CT, ICD-10): a "splitting head" becomes "headache".',
-        es: 'Un LLM traduce la jerga al término médico estándar (MedDRA, SNOMED CT, CIE-10): "dolor de coco" se convierte en "cefalea".'
+        pt: 'Um LLM leva a linguagem informal para o termo médico padrão: "dor no coco" vira "cefaleia".',
+        en: 'An LLM maps informal language to the standard medical term: a "splitting head" becomes "headache".',
+        es: 'Un LLM lleva el lenguaje informal al término médico estándar: "dolor de coco" se convierte en "cefalea".'
       }
     },
     {
       icon: 'check',
       title: { pt: 'Resultados e métricas', en: 'Results and metrics', es: 'Resultados y métricas' },
       text: {
-        pt: 'Saída em JSON, avaliada com F1 estrito, precisão, recall e kappa de Cohen.',
-        en: 'JSON output, evaluated with strict F1, precision, recall and Cohen’s kappa.',
-        es: 'Salida en JSON, evaluada con F1 estricto, precisión, recall y kappa de Cohen.'
+        pt: 'Saída estruturada, avaliada com métricas usuais da área, como F1, precisão e recall.',
+        en: 'Structured output, evaluated with standard metrics such as F1, precision and recall.',
+        es: 'Salida estructurada, evaluada con métricas habituales del área, como F1, precisión y recall.'
       }
     }
   ],

@@ -13,7 +13,7 @@ export interface Profile {
   availability: string;
   email: string;
   links: { linkedin: string; github: string; behance: string; site: string };
-  languages: { name: string; level: string; native?: boolean }[];
+  languages: { name: string; level: string; native?: boolean; score: number }[]; // score de 1 a 5, só visual
 }
 
 export interface Experience {
@@ -61,6 +61,7 @@ export interface Education {
   org: string;
   period: string;
   icon: string;
+  current?: boolean;
 }
 
 export interface Research {

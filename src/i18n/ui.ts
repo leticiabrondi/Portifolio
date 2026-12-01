@@ -136,7 +136,7 @@ export const ui = {
   currentJob: { pt: 'Atual', en: 'Current', es: 'Actual' },
   toolsSkills: { pt: 'Ferramentas e competências', en: 'Tools and skills', es: 'Herramientas y competencias' },
   languages: { pt: 'Idiomas', en: 'Languages', es: 'Idiomas' },
-  nextStudies: { pt: 'Próximos estudos', en: 'Next up', es: 'Próximos estudios' },
+  studying: { pt: 'Cursando', en: 'In progress', es: 'Cursando' },
 
   // trilha
   trailTitle: { pt: 'Trilha de aprendizagem', en: 'Learning path', es: 'Ruta de aprendizaje' },
@@ -158,6 +158,10 @@ export const ui = {
   ms2026: { pt: 'Bradesco e bolsa CNPq', en: 'Bradesco and CNPq scholarship', es: 'Bradesco y beca CNPq' },
 
   // projetos
+  pagination: { pt: 'Páginas de projetos', en: 'Project pages', es: 'Páginas de proyectos' },
+  prevPage: { pt: 'Página anterior', en: 'Previous page', es: 'Página anterior' },
+  nextPage: { pt: 'Próxima página', en: 'Next page', es: 'Página siguiente' },
+  page: { pt: 'Página', en: 'Page', es: 'Página' },
   projTitle: { pt: 'Do problema à entrega', en: 'From problem to delivery', es: 'Del problema a la entrega' },
   projLead: { pt: 'Cada projeto mostra o problema, o meu papel e como fiz.', en: 'Each project shows the problem, my role and how I built it.', es: 'Cada proyecto muestra el problema, mi papel y cómo lo hice.' },
   filterProjects: { pt: 'Filtrar projetos', en: 'Filter projects', es: 'Filtrar proyectos' },
@@ -214,6 +218,7 @@ export const clientUi = {
   finish: { pt: 'Concluir', en: 'Done', es: 'Terminar' },
   next: { pt: 'Próximo', en: 'Next', es: 'Siguiente' },
   projCount: { pt: '{n} projeto(s) em {f}', en: '{n} project(s) in {f}', es: '{n} proyecto(s) en {f}' },
+  pageOf: { pt: 'Página {i} de {n}', en: 'Page {i} of {n}', es: 'Página {i} de {n}' },
   fall: { pt: 'todos', en: 'all', es: 'todos' },
   fia: { pt: 'IA e Dados', en: 'AI and Data', es: 'IA y Datos' },
   fdev: { pt: 'Desenvolvimento', en: 'Development', es: 'Desarrollo' },

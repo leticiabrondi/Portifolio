@@ -6,7 +6,7 @@ export const projects: Localize<Project>[] = [
   {
     id: 'simad',
     name: 'SIMAD',
-    year: '2026',
+    year: { pt: 'desde 2025', en: 'since 2025', es: 'desde 2025' },
     kind: { pt: 'front-end · liderança', en: 'front-end · leadership', es: 'front-end · liderazgo' },
     areas: ['dev', 'design'],
     featured: true,
