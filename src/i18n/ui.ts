@@ -144,9 +144,9 @@ export const ui = {
     es: 'Demostración simplificada, hecha solo para estos tres relatos, que funciona en tu navegador. No es el modelo de la investigación.'
   },
   simadPitch: {
-    pt: 'Se a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o time e o front-end de um sistema real de monitoramento e alerta de desastres, feito no IFSP, que liga a Defesa Civil aos moradores de Campo Limpo Paulista nos dois sentidos.',
-    en: 'If my research shows how I think about AI, SIMAD shows how I deliver: I lead the team and the front-end of a real disaster monitoring and alert system, built at IFSP, that connects Civil Defense and the residents of Campo Limpo Paulista both ways.',
-    es: 'Si la investigación muestra cómo pienso la IA, SIMAD muestra cómo entrego: lidero el equipo y el front-end de un sistema real de monitoreo y alerta de desastres, hecho en el IFSP, que conecta a la Defensa Civil con los vecinos de Campo Limpo Paulista en ambos sentidos.'
+    pt: 'O SIMAD, Sistema Integrado de Monitoramento e Alerta de Desastres, é um projeto de extensão do IFSP que conecta a Defesa Civil e os moradores de Campo Limpo Paulista. O morador avisa um problema perto de casa e recebe alertas; o agente acompanha os casos no mapa, organiza o atendimento e alerta a população. Lidero o time e o front-end.',
+    en: 'SIMAD, the Integrated Disaster Monitoring and Alert System, is an IFSP extension project that connects Civil Defense and the residents of Campo Limpo Paulista. Residents report a problem near home and receive alerts; agents track cases on a map, organize the response and alert the population. I lead the team and the front-end.',
+    es: 'SIMAD, Sistema Integrado de Monitoreo y Alerta de Desastres, es un proyecto de extensión del IFSP que conecta a la Defensa Civil con los vecinos de Campo Limpo Paulista. El vecino avisa un problema cerca de casa y recibe alertas; el agente sigue los casos en el mapa, organiza la atención y alerta a la población. Lidero el equipo y el front-end.'
   },
   // carreira
   careerTitle: { pt: 'Dados, produto e pessoas no meu dia a dia', en: 'Data, product and people, every day', es: 'Datos, producto y personas en mi día a día' },
