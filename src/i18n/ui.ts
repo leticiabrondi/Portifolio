@@ -138,9 +138,9 @@ export const ui = {
     es: 'Demostración simplificada, hecha solo para estos tres relatos y funcionando en tu navegador. No es el modelo de la investigación.'
   },
   simadPitch: {
-    pt: 'Enquanto a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o time e o front-end de um sistema real que liga a Defesa Civil aos moradores, nos dois sentidos.',
-    en: 'While my research shows how I think about AI, SIMAD shows how I deliver: I lead the team and the front-end of a real system that connects Civil Defense and residents, both ways.',
-    es: 'Si la investigación muestra cómo pienso la IA, SIMAD muestra cómo entrego: lidero el equipo y el front-end de un sistema real que conecta a la Defensa Civil con los vecinos, en ambos sentidos.'
+    pt: 'Se a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o time e o front-end de um sistema real de monitoramento e alerta de desastres, feito no IFSP, que liga a Defesa Civil aos moradores de Campo Limpo Paulista nos dois sentidos.',
+    en: 'If my research shows how I think about AI, SIMAD shows how I deliver: I lead the team and the front-end of a real disaster monitoring and alert system, built at IFSP, that connects Civil Defense and the residents of Campo Limpo Paulista both ways.',
+    es: 'Si la investigación muestra cómo pienso la IA, SIMAD muestra cómo entrego: lidero el equipo y el front-end de un sistema real de monitoreo y alerta de desastres, hecho en el IFSP, que conecta a la Defensa Civil con los vecinos de Campo Limpo Paulista en ambos sentidos.'
   },
   // carreira
   careerTitle: { pt: 'Dados, produto e pessoas no meu dia a dia', en: 'Data, product and people, every day', es: 'Datos, producto y personas en mi día a día' },
@@ -157,6 +157,9 @@ export const ui = {
   fullSize: { pt: 'Tamanho real', en: 'Full size', es: 'Tamaño real' },
   detOpen: { pt: 'Testar o mini detector', en: 'Try the mini detector', es: 'Probar el mini detector' },
   detClose: { pt: 'Fechar o detector', en: 'Close the detector', es: 'Cerrar el detector' },
+  stepLabel: { pt: 'Etapa', en: 'Stage', es: 'Etapa' },
+  prevStep: { pt: 'Etapa anterior', en: 'Previous stage', es: 'Etapa anterior' },
+  nextStep: { pt: 'Próxima etapa', en: 'Next stage', es: 'Siguiente etapa' },
   jobMore: { pt: 'Ver atividades e ferramentas', en: 'See activities and tools', es: 'Ver actividades y herramientas' },
   currentJob: { pt: 'Atual', en: 'Current', es: 'Actual' },
   toolsSkills: { pt: 'Ferramentas e competências', en: 'Tools and skills', es: 'Herramientas y competencias' },

@@ -10,9 +10,10 @@ export function initProjects() {
   const chips = [...document.querySelectorAll<HTMLButtonElement>('#projetos [data-filter]')];
   const status = document.getElementById('projStatus');
 
-  /* Paginação: 5 por página. Com o SIMAD (que ocupa 2 colunas) na 1ª página, 5 cards fecham
-     duas linhas exatas no desktop. Filtro volta para a página 1. Sem JS, tudo aparece. */
-  const PER = 5;
+  /* Paginação: 5 por página no desktop (o destaque ocupa 2 colunas e 5 cards fecham duas linhas)
+     e 3 no celular, para encurtar a rolagem. Filtro volta para a página 1. Sem JS, tudo aparece. */
+  const mobile = window.matchMedia('(max-width: 899.98px)');
+  let PER = mobile.matches ? 3 : 5;
   const pager = document.getElementById('projPager');
   const pgList = pager?.querySelector('.pg-list');
   const prev = pager?.querySelector<HTMLButtonElement>('[data-pg="prev"]');
@@ -59,6 +60,7 @@ export function initProjects() {
   }
 
   function go(p: number) { page = p; render('', true); }
+  mobile.addEventListener('change', () => { PER = mobile.matches ? 3 : 5; page = 1; render(null); });
   prev?.addEventListener('click', () => go(page - 1));
   next?.addEventListener('click', () => go(page + 1));
 

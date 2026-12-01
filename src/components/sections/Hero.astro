@@ -128,8 +128,11 @@ const facts = [
     .tagline { font-size: 1.15rem; }
     .lead { font-size: 1rem; }
   }
-  @media (max-width: 420px) {
+  /* Celular: Resumo em duas colunas; os dois itens longos (Agora, Pesquisa) ocupam a linha inteira. */
+  @media (max-width: 599.98px) {
+    dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s4); }
     dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
-    .snap-actions { grid-template-columns: minmax(0, 1fr); }
+    dl > div:nth-child(-n+2) { grid-column: 1 / -1; }
   }
+  @media (max-width: 420px) { .snap-actions { grid-template-columns: minmax(0, 1fr); } }
 </style>

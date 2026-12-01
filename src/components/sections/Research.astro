@@ -56,6 +56,15 @@ const simad = projects.find((p) => p.id === 'simad')!;
           </li>
         ))}
       </ol>
+      <div class="st-nav" data-stepper>
+        <button class="icon-btn st-prev" type="button" aria-label={t.prevStep} data-st-prev><svg class="i st-flip" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+        <div class="st-dots">
+          {research.steps.map((s, i) => (
+            <button type="button" class="st-dot" data-st-go={i} aria-current={i === 0 ? 'step' : undefined}><span class="sr-only">{t.stepLabel} </span>{i + 1}<span class="sr-only">: {s.title}</span></button>
+          ))}
+        </div>
+        <button class="icon-btn st-next" type="button" aria-label={t.nextStep} data-st-next><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+      </div>
       <Detector lang={lang} />
       <p class="note">{t.researchNote}</p>
     </article>
@@ -67,8 +76,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
         <span class="mp-meta">{simad.year} · {simad.kind}</span>
       </div>
       <h3 id="simad-title">{simad.name}</h3>
-      <p class="mp-summary">{simad.summary}</p>
-      <p class="mp-pitch">{t.simadPitch}</p>
+      <p class="mp-summary">{t.simadPitch}</p>
       <ul class="tags">{simad.tags.map((tag) => <li>{tag}</li>)}</ul>
       <button type="button" class="btn btn--ghost btn--sm mp-open" aria-haspopup="dialog" data-open="dlg-simad">
         {t.caseStudy}<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
@@ -78,6 +86,30 @@ const simad = projects.find((p) => p.id === 'simad')!;
     </article>
   </div>
 </section>
+
+<script>
+  /* Celular: as etapas viram um passo a passo (uma por vez), com números e setas. No desktop aparecem todas. */
+  document.querySelectorAll<HTMLElement>('[data-stepper]').forEach((nav) => {
+    const ol = nav.previousElementSibling as HTMLOListElement | null;
+    if (!ol) return;
+    const items = [...ol.children] as HTMLElement[];
+    const dots = [...nav.querySelectorAll<HTMLButtonElement>('[data-st-go]')];
+    const prev = nav.querySelector<HTMLButtonElement>('[data-st-prev]')!;
+    const next = nav.querySelector<HTMLButtonElement>('[data-st-next]')!;
+    let cur = 0;
+    const go = (i: number) => {
+      cur = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach((li, k) => li.classList.toggle('is-current', k === cur));
+      dots.forEach((d, k) => (k === cur ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current')));
+      prev.disabled = cur === 0; next.disabled = cur === items.length - 1;
+    };
+    ol.classList.add('js-stepper');
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    go(0);
+  });
+</script>
 
 <style>
   .card {
@@ -140,7 +172,6 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .mp-meta { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-3); }
   .main-project h3 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; }
   .mp-summary { font-size: 1.0625rem; max-width: 68ch; }
-  .mp-pitch { color: var(--ink-2); max-width: 68ch; }
   @media (max-width: 1100px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 899.98px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   /* Celular: etapas viram uma linha do tempo compacta (ícone à esquerda, sem caixa), o que corta a rolagem sem esconder conteúdo. */
@@ -150,6 +181,18 @@ const simad = projects.find((p) => p.id === 'simad')!;
     .steps li:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--border-2); }
     .steps .icon { grid-row: span 2; margin: 0; }
     .steps h3 { align-self: center; margin: 0; padding-top: 10px; }
+  }
+  .st-nav { display: none; }
+  .st-flip { transform: scaleX(-1); }
+  @media (max-width: 599.98px) {
+    .steps.js-stepper li:not(.is-current) { display: none; }
+    .steps.js-stepper li::before { display: none; }
+    .steps.js-stepper li { padding: var(--s4); min-height: 9rem; border-radius: var(--r); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+    .st-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+    .st-dots { display: flex; gap: 6px; }
+    .st-dot { width: 40px; height: 40px; border-radius: 50%; border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-family: var(--font-mono); font-weight: 600; }
+    .st-dot[aria-current="step"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+    .st-nav .icon-btn:disabled { visibility: hidden; }
   }
   @media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } .card { padding: var(--s5) var(--s4) var(--s5) var(--s5); } }
 </style>

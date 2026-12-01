@@ -61,12 +61,13 @@ test('filtro de projetos mostra só a área escolhida', async ({ page }) => {
   for (const areas of await shown.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.areas!))) expect(areas).toContain('design');
 });
 
-test('projetos mostram até 5 por página; com 5 ou menos, a paginação some', async ({ page }) => {
+test('projetos mostram até 5 por página (3 no celular); com menos, a paginação some', async ({ page }) => {
+  const per = (page.viewportSize()?.width ?? 1280) < 900 ? 3 : 5;
   const visible = page.locator('#projList .item:not([hidden]):not([data-page-hidden])');
   const total = await page.locator('#projList .item').count();
-  await expect(visible).toHaveCount(Math.min(total, 5));
+  await expect(visible).toHaveCount(Math.min(total, per));
   const pager = page.getByRole('navigation', { name: 'Páginas de projetos' });
-  if (total <= 5) await expect(pager).toBeHidden();
+  if (total <= per) await expect(pager).toBeHidden();
   else await expect(pager).toBeVisible();
 });
 
