@@ -6,13 +6,14 @@
   "description": "Portfólio e currículo virtual de Letícia Brondi",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/github-snapshot.mjs && astro build && node scripts/build-cv.mjs",
+    "build": "node scripts/images.mjs && node scripts/github-snapshot.mjs && astro build && node scripts/build-cv.mjs",
     "github": "node scripts/github-snapshot.mjs",
-    "build:site": "astro build",
+    "build:site": "node scripts/images.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
     "test": "playwright test",
-    "test:a11y": "playwright test tests/a11y.spec.ts"
+    "test:a11y": "playwright test tests/a11y.spec.ts",
+    "images": "node scripts/images.mjs"
   },
   "engines": {
     "node": ">=22"
@@ -29,6 +30,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.7",
+    "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   }
 }

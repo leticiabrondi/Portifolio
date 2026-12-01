@@ -23,8 +23,11 @@ const simad = projects.find((p) => p.id === 'simad')!;
         <p class="question">{research.question}</p>
         <!-- Celular e tablet: linhas simples (etiquetas e uma linha discreta), pois são informações de apoio. -->
         <ul class="tags facts-lite" aria-label={t.areas}>{research.areas.map((a) => <li>{a}</li>)}</ul>
-        <p class="meta-line facts-lite">{t.advisor}: <strong>{research.advisor}</strong> · {research.institution}</p>
-        {profile.links.lattes && <a class="btn btn--ghost btn--sm lattes facts-lite" href={profile.links.lattes} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-cap" /></svg>{t.lattes}<svg class="i ext" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a>}
+        <!-- Orientador à esquerda e Lattes à direita, na mesma linha; no celular o botão desce. -->
+        <div class="meta-row facts-lite">
+          <p class="meta-line">{t.advisor}: <strong>{research.advisor}</strong> · {research.institution}</p>
+          {profile.links.lattes && <a class="btn btn--ghost btn--sm lattes" href={profile.links.lattes} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-cap" /></svg>{t.lattes}<svg class="i ext" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a>}
+        </div>
         </div>
         <!-- Desktop largo: as mesmas informações ao lado do título, aproveitando o espaço à direita. -->
         <aside class="facts" aria-label={t.researchFacts}>
@@ -81,12 +84,15 @@ const simad = projects.find((p) => p.id === 'simad')!;
         <span class="badge badge--brand">{t.mainProject}</span>
         <span class="mp-meta">{simad.year} · {simad.kind}</span>
       </div>
-      <h3 id="simad-title">{simad.name}</h3>
+      <!-- "Ver projeto" na altura do título, à direita, como o "Ver tudo no GitHub" em Projetos. -->
+      <div class="mp-title">
+        <h3 id="simad-title">{simad.name}</h3>
+        <button type="button" class="btn btn--ghost btn--sm mp-open" aria-haspopup="dialog" data-open="dlg-simad">
+          {t.caseStudy}<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
+        </button>
+      </div>
       <p class="mp-summary">{t.simadPitch}</p>
       <ul class="tags">{simad.tags.map((tag) => <li>{tag}</li>)}</ul>
-      <button type="button" class="btn btn--ghost btn--sm mp-open" aria-haspopup="dialog" data-open="dlg-simad">
-        {t.caseStudy}<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
-      </button>
       </div>
       <Gallery lang={lang} id="gal-simad-research" name={simad.name} items={simad.gallery ?? []} side />
     </article>
@@ -143,11 +149,13 @@ const simad = projects.find((p) => p.id === 'simad')!;
   /* Ficha: fomento já está no selo "Bolsa CNPq"; aqui ficam orientação, instituição e áreas, com rótulo e valor bem distintos. */
   .facts { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
   .meta-line { font-size: var(--t-sm); color: var(--ink-3); }
+  .meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4); }
+  .meta-row .meta-line { flex: 1 1 18rem; }
   .meta-line strong { color: var(--ink-2); font-weight: 650; }
   .facts dl > div:first-child { border-top: 0; padding-top: 0; }
   .facts dl > div:last-child { padding-bottom: 0; }
   @media (max-width: 1023.98px) { .facts { display: none; } }
-  @media (min-width: 1024px) { .facts-lite { display: none; } }
+  @media (min-width: 1024px) { .facts-lite { display: none !important; } }
   .facts dl { display: grid; gap: 0; }
   /* Lattes: link de verdade (forma de botão), separado das etiquetas, que não são clicáveis. */
   .lattes { justify-self: start; gap: var(--s2); }
@@ -194,6 +202,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .mp-meta { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-3); }
   .main-project h3 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; }
   .mp-summary { font-size: 1.0625rem; max-width: 68ch; }
+  .mp-title { justify-self: stretch; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
   @media (min-width: 900px) {
     .steps { gap: var(--s5); }
     /* Etapas centralizadas: ícone no meio da coluna e a seta ligando o centro de um ícone ao próximo,

@@ -20,13 +20,11 @@ export const research: Localize<Research> = {
   },
   advisor: 'Prof. Fabio Teixeira',
   institution: { pt: 'IFSP, Campus Pirituba', en: 'IFSP, Pirituba Campus', es: 'IFSP, Campus Pirituba' },
-  funding: 'CNPq',
   areas: [
     { pt: 'IA Generativa', en: 'Generative AI', es: 'IA Generativa' },
     'LLMs',
     { pt: 'PLN e NER', en: 'NLP and NER', es: 'PLN y NER' }
   ],
-  status: { pt: 'Em andamento', en: 'In progress', es: 'En curso' },
   /* Nível de detalhe proposital: dá para entender o passo a passo sem expor escolhas
      ainda não publicadas (fontes exatas, modelos, parâmetros). A pesquisa vai para revista. */
   cvText: {

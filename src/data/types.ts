@@ -12,7 +12,7 @@ export interface Profile {
   location: string;
   availability: string;
   email: string;
-  links: { linkedin: string; github: string; behance: string; site: string; lattes?: string };
+  links: { linkedin: string; github: string; site: string; lattes?: string };
   languages: { name: string; level: string; native?: boolean; score: number }[]; // score de 1 a 5, só visual
 }
 
@@ -77,9 +77,7 @@ export interface Research {
   question: string;
   advisor: string;
   institution: string;
-  funding: string;
   areas: string[];
-  status: string;
   cvText: string;
   steps: { icon: string; title: string; text: string }[];
 }

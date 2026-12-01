@@ -13,7 +13,7 @@ export function initCopy() {
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
     b.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(b.dataset.copy!); toast(tc('copied')); }
-      catch { toast(b.dataset.copy!); }
+      catch { toast(tc('copyFail')); }
     })
   );
 }

@@ -18,7 +18,6 @@ export const profile: Localize<Profile> = {
   links: {
     linkedin: 'https://www.linkedin.com/in/leticiabrondi/',
     github: 'https://github.com/leticiabrondi',
-    behance: 'https://www.behance.net/leticiabrondi',
     site: 'https://leticiabrondi.github.io/Portifolio/',
     lattes: 'https://busca-cv-lattes.cnpq.br/curriculo/0260300566950918'
   },

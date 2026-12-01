@@ -16,13 +16,14 @@ export const experience: Localize<Experience>[] = [
     points: [
       { pt: 'Levanto requisitos e acompanho as entregas da squad, em Scrum.', en: 'I gather requirements and follow the squad’s deliveries, using Scrum.', es: 'Levanto requisitos y acompaño las entregas de la squad, con Scrum.' },
       { pt: 'Modelo e analiso dados para embasar decisões de produto e medir a performance do canal.', en: 'I model and analyze data to inform product decisions and measure channel performance.', es: 'Modelo y analizo datos para respaldar decisiones de producto y medir el rendimiento del canal.' },
+      { pt: 'Automatizo rotinas com Python: Selenium para tarefas repetitivas no navegador e Pandas para tratar e organizar dados.', en: 'I automate routines with Python: Selenium for repetitive browser tasks and Pandas to clean and organize data.', es: 'Automatizo rutinas con Python: Selenium para tareas repetitivas en el navegador y Pandas para tratar y organizar datos.' },
       { pt: 'Atuo com SharePoint Online e On-Premises e apoio a validação e o treinamento com CX, UX, Research e Analytics.', en: 'I work with SharePoint Online and On-Premises and support validation and training with CX, UX, Research and Analytics.', es: 'Trabajo con SharePoint Online y On-Premises y apoyo la validación y la capacitación con CX, UX, Research y Analytics.' }
     ],
     tags: [
       { pt: 'Análise de negócios', en: 'Business analysis', es: 'Análisis de negocios' },
       { pt: 'Requisitos', en: 'Requirements', es: 'Requisitos' },
       { pt: 'Análise de dados', en: 'Data analysis', es: 'Análisis de datos' },
-      'Power BI', 'SharePoint Online', 'SharePoint On-Premises', 'Scrum'
+      'Python', 'Pandas', 'Selenium', 'Power BI', 'SharePoint Online', 'SharePoint On-Premises', 'Scrum'
     ]
   },
   {

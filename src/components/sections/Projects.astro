@@ -46,7 +46,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
           <button type="button" class="card" aria-haspopup="dialog" data-open={`dlg-${p.id}`}>
             <span class="media" aria-hidden="true">
               {p.img
-                ? <img src={base + p.img} alt="" width="1200" height="700" loading="lazy" decoding="async" />
+                ? <img src={base + p.img} srcset={`${base + p.img.replace(/\.webp$/, '-sm.webp')} 720w, ${base + p.img} 1440w`} sizes={p.featured ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw'} alt="" width="1440" height="900" loading="lazy" decoding="async" />
                 : <span class="placeholder"><svg class="i"><use href="#i-pin" /></svg><span>{p.name}</span></span>}
             </span>
             <span class="body">

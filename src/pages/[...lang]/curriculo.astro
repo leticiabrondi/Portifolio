@@ -3,7 +3,8 @@
    (scripts/build-cv.mjs), então site e PDF nunca ficam diferentes. */
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
 import IconSprite from '../../components/ui/IconSprite.astro';
 import { content } from '../../data';
 import { cv as cvData } from '../../data/cv';
@@ -19,7 +20,7 @@ export function getStaticPaths() {
 }
 const { lang } = Astro.props as { lang: Lang };
 const t = useT(lang);
-const { profile, research, experience, education, courses, skillGroups, projects } = content(lang);
+const { profile, research, experience, education, courses, projects } = content(lang);
 const base = BASE;
 const fmt = (ym: string) => fmtMonth(ym, lang);
 const cv = loc<any>(cvData as never, lang);

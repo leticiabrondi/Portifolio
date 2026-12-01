@@ -17,7 +17,7 @@ const data = items.map((g) => ({ src: BASE + g.src, title: g.title ?? '', alt: g
       {shown.map((g, i) => (
         <li>
           <button type="button" class="g-thumb" data-index={i} aria-haspopup="dialog">
-            <span class="g-img"><img src={BASE + g.src} alt="" loading="lazy" decoding="async" />{i === shown.length - 1 && rest > 0 && <span class="g-more">+{rest}</span>}{side && i === 2 && items.length > 3 && <span class="g-more g-more--m" aria-hidden="true">+{items.length - 3}</span>}</span>
+            <span class="g-img"><img src={BASE + g.src.replace(/\.webp$/, '-sm.webp')} alt="" width="720" height="450" loading="lazy" decoding="async" />{i === shown.length - 1 && rest > 0 && <span class="g-more">+{rest}</span>}{side && i === 2 && items.length > 3 && <span class="g-more g-more--m" aria-hidden="true">+{items.length - 3}</span>}</span>
             <span class="g-name"><span class="sr-only">{t.enlarge}: </span>{g.title || g.alt}</span>
           </button>
         </li>

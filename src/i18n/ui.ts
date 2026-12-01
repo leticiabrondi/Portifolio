@@ -180,10 +180,7 @@ export const ui = {
     en: 'From Python and development in 2024 to AI and Data in 2026.',
     es: 'De Python y desarrollo en 2024 a IA y Datos en 2026.'
   },
-  trailSummary: { pt: 'Resumo dos cursos', en: 'Course summary', es: 'Resumen de los cursos' },
   courses: { pt: 'cursos', en: 'courses', es: 'cursos' },
-  areasCount: { pt: 'áreas', en: 'fields', es: 'áreas' },
-  institutions: { pt: 'instituições', en: 'institutions', es: 'instituciones' },
   filterTrail: { pt: 'Filtrar trilha por área', en: 'Filter path by field', es: 'Filtrar ruta por área' },
   all: { pt: 'Todas', en: 'All', es: 'Todas' },
   area: { pt: 'Área', en: 'Field', es: 'Área' },
@@ -241,7 +238,6 @@ export const ui = {
     es: 'Estoy abierta a puestos junior en IA, Datos y Desarrollo, y a colaboraciones en investigación.'
   },
   writeEmail: { pt: 'Escrever um e-mail', en: 'Write me an email', es: 'Escribir un correo' },
-  orWriteTo: { pt: 'ou use o endereço', en: 'or use the address', es: 'o usa la dirección' },
   mailSubject: { pt: 'Contato pelo seu portfólio', en: 'Reaching out via your portfolio', es: 'Contacto desde tu portafolio' },
   mailBody: { pt: 'Olá, Letícia! Vi seu portfólio e gostaria de conversar sobre ', en: 'Hi Letícia! I saw your portfolio and would like to talk about ', es: '¡Hola, Letícia! Vi tu portafolio y me gustaría hablar sobre ' },
   copyEmail: { pt: 'Copiar e-mail', en: 'Copy email', es: 'Copiar correo' },
@@ -257,13 +253,7 @@ export const ui = {
   cvDownload: { pt: 'Baixar PDF', en: 'Download PDF', es: 'Descargar PDF' },
   cvActions: { pt: 'Ações', en: 'Actions', es: 'Acciones' },
   cvOf: { pt: 'Currículo de', en: 'Résumé of', es: 'Currículum de' },
-  cvResearch: { pt: 'Pesquisa', en: 'Research', es: 'Investigación' },
   cvOngoing: { pt: 'em andamento', en: 'ongoing', es: 'en curso' },
-  cvExp: { pt: 'Experiência', en: 'Experience', es: 'Experiencia' },
-  cvFeatured: { pt: 'Projeto em destaque', en: 'Featured project', es: 'Proyecto destacado' },
-  cvEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
-  cvSkills: { pt: 'Habilidades', en: 'Skills', es: 'Habilidades' },
-  cvCourses: { pt: 'Cursos', en: 'Courses', es: 'Cursos' }
 } satisfies Record<string, T3>;
 
 /* Textos usados pelos scripts no navegador (vão para a página como JSON). */
@@ -283,7 +273,6 @@ export const clientUi = {
   ghLoading: { pt: 'Buscando no GitHub…', en: 'Fetching from GitHub…', es: 'Buscando en GitHub…' },
   ghLiveNow: { pt: 'Ao vivo', en: 'Live', es: 'En vivo' },
   ghUpdated: { pt: 'Atualizado em {d}', en: 'Updated {d}', es: 'Actualizado el {d}' },
-  ghLast: { pt: 'Último commit {t}', en: 'Last commit {t}', es: 'Último commit {t}' },
   ghShown: { pt: 'Mostrando a atividade recente no GitHub', en: 'Showing recent activity on GitHub', es: 'Mostrando la actividad reciente en GitHub' },
   ghChartDay: { pt: 'Commits por dia, últimos 30 dias', en: 'Commits per day, last 30 days', es: 'Commits por día, últimos 30 días' },
   ghChartWeek: { pt: 'Commits por semana, últimas 12 semanas', en: 'Commits per week, last 12 weeks', es: 'Commits por semana, últimas 12 semanas' },
