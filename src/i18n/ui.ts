@@ -155,6 +155,8 @@ export const ui = {
   tabEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
   present: { pt: 'atual', en: 'present', es: 'actual' },
   fullSize: { pt: 'Tamanho real', en: 'Full size', es: 'Tamaño real' },
+  detOpen: { pt: 'Testar o mini detector', en: 'Try the mini detector', es: 'Probar el mini detector' },
+  detClose: { pt: 'Fechar o detector', en: 'Close the detector', es: 'Cerrar el detector' },
   jobMore: { pt: 'Ver atividades e ferramentas', en: 'See activities and tools', es: 'Ver actividades y herramientas' },
   currentJob: { pt: 'Atual', en: 'Current', es: 'Actual' },
   toolsSkills: { pt: 'Ferramentas e competências', en: 'Tools and skills', es: 'Herramientas y competencias' },

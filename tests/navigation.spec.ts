@@ -120,6 +120,12 @@ test('seletor de idioma leva para a versão em inglês', async ({ page, isMobile
 
 test('mini detector marca medicamento e efeito com o termo padrão', async ({ page }) => {
   await expect(page.locator('[data-detector] textarea')).toHaveCount(0);
+  const toggle = page.locator('[data-det-toggle]');
+  if (await toggle.isVisible()) { // celular: começa recolhido e abre pelo botão
+    await expect(page.locator('#det-body')).toBeHidden();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  }
   const list = page.locator('[data-list] li');
   await expect(list.nth(0)).toContainText('dipirona');
   await expect(list.nth(1)).toContainText('Náusea');

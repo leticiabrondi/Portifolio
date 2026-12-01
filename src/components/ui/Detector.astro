@@ -16,7 +16,12 @@ const lex = lexicon[lang];
       <p>{t.detLead}</p>
     </div>
   </div>
+  <button class="det-toggle" type="button" aria-expanded="false" aria-controls="det-body" data-det-toggle>
+    <span data-open-label>{t.detOpen}</span><span data-close-label hidden>{t.detClose}</span>
+    <svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
+  </button>
 
+  <div class="det-body" id="det-body">
   <fieldset class="det-pick">
     <legend class="det-label">{t.detPick}</legend>
     {lex.examples.map((ex, i) => (
@@ -40,11 +45,22 @@ const lex = lexicon[lang];
   </div>
   <p class="sr-only" role="status" data-status></p>
   <p class="det-note">{t.detNote}</p>
+  </div>
 </section>
 
 <script>
   import { initDetector } from '../../scripts/detector';
   document.querySelectorAll<HTMLElement>('[data-detector]').forEach(initDetector);
+  /* Celular: o detector é opcional e fica recolhido; o botão abre e fecha. */
+  document.querySelectorAll<HTMLButtonElement>('[data-det-toggle]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.closest('.det')?.classList.toggle('is-open', open);
+      b.querySelector('[data-open-label]')?.toggleAttribute('hidden', open);
+      b.querySelector('[data-close-label]')?.toggleAttribute('hidden', !open);
+    })
+  );
 </script>
 
 <style>
@@ -78,6 +94,15 @@ const lex = lexicon[lang];
   :global(.det-list .k) { color: var(--brand); font-weight: 600; }
   :global(.det-list .v) { color: var(--ink); overflow-wrap: anywhere; }
   .det-note { font-size: var(--t-sm); color: var(--ink-3); }
+  .det-body { display: grid; gap: var(--s4); min-width: 0; }
+  .det-toggle { display: none; }
+  @media (max-width: 899.98px) {
+    .det:not(.is-open) .det-body { display: none; }
+    .det-toggle { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 48px; padding: 0 var(--s4); border-radius: var(--r-pill); background: var(--brand); color: var(--on-brand); font-weight: 650; border: 0; }
+    .det-toggle .i { width: 18px; height: 18px; transform: rotate(90deg); transition: transform .2s var(--ease); }
+    .det-toggle[aria-expanded="true"] { background: var(--surface); color: var(--brand); border: var(--border-w) solid var(--border-2); }
+    .det-toggle[aria-expanded="true"] .i { transform: rotate(-90deg); }
+  }
   @media (max-width: 899.98px) { .det-out, .det-pick { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 480px) { :global(.det-list li) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 </style>
