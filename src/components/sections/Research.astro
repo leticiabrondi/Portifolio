@@ -1,6 +1,6 @@
 ---
 import { content } from '../../data';
-import { useT, type Lang } from '../../i18n';
+import { useT, BASE, type Lang } from '../../i18n';
 import Detector from '../ui/Detector.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -12,13 +12,27 @@ const simad = projects.find((p) => p.id === 'simad')!;
   <div class="container">
     <p class="kicker">{t.navResearch}</p>
     <article class="card" data-tour="pesquisa">
-      <div class="badges">
-        <span class="badge badge--live"><span class="dot" aria-hidden="true"></span>{research.status}</span>
-        <span class="badge">{t.ic}</span>
-        <span class="badge badge--accent">{t.scholarship} {research.funding}</span>
+      <div class="intro">
+        <div class="intro-text">
+        <div class="badges">
+          <span class="badge badge--live"><span class="dot" aria-hidden="true"></span>{research.status}</span>
+          <span class="badge">{t.ic}</span>
+          <span class="badge badge--accent">{t.scholarship} {research.funding}</span>
+        </div>
+        <h2 id="pesquisa-title">{research.title}</h2>
+        <p class="question">{research.question}</p>
+        <details>
+          <summary>{t.whatIsPv}</summary>
+          <p>{t.whatIsPvText}</p>
+        </details>
+        </div>
+        <dl class="meta">
+          <div><dt>{t.advisor}</dt><dd>{research.advisor}</dd></div>
+          <div><dt>{t.institution}</dt><dd>{research.institution}</dd></div>
+          <div><dt>{t.funding}</dt><dd>{research.funding}</dd></div>
+          <div><dt>{t.areas}</dt><dd>{research.areas.join(' · ')}</dd></div>
+        </dl>
       </div>
-      <h2 id="pesquisa-title">{research.title}</h2>
-      <p class="question">{research.question}</p>
 
       <ol class="steps" aria-label={t.researchSteps}>
         {research.steps.map((s, i) => (
@@ -30,22 +44,11 @@ const simad = projects.find((p) => p.id === 'simad')!;
         ))}
       </ol>
       <Detector lang={lang} />
-
-      <dl class="meta">
-        <div><dt>{t.advisor}</dt><dd>{research.advisor}</dd></div>
-        <div><dt>{t.institution}</dt><dd>{research.institution}</dd></div>
-        <div><dt>{t.funding}</dt><dd>{research.funding}</dd></div>
-        <div><dt>{t.areas}</dt><dd>{research.areas.join(' · ')}</dd></div>
-      </dl>
-
-      <details>
-        <summary>{t.whatIsPv}</summary>
-        <p>{t.whatIsPvText}</p>
-      </details>
       <p class="note">{t.researchNote}</p>
     </article>
 
     <article class="main-project" aria-labelledby="simad-title">
+      <div class="mp-text">
       <div class="mp-head">
         <span class="badge badge--brand">{t.mainProject}</span>
         <span class="mp-meta">{simad.year} · {simad.kind}</span>
@@ -57,6 +60,8 @@ const simad = projects.find((p) => p.id === 'simad')!;
       <button type="button" class="btn btn--ghost btn--sm mp-open" aria-haspopup="dialog" data-open="dlg-simad">
         {t.caseStudy}<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
       </button>
+      </div>
+      {simad.img && <img class="mp-img" src={BASE + simad.img} alt="" width="1160" height="845" decoding="async" />}
     </article>
   </div>
 </section>
@@ -97,6 +102,17 @@ const simad = projects.find((p) => p.id === 'simad')!;
     padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: calc(var(--r-lg) + 8px);
     background: var(--surface); border: var(--border-w) solid var(--border-2); box-shadow: var(--shadow);
     overflow: hidden;
+  }
+  .intro { display: grid; gap: var(--s5); }
+  .intro-text { display: grid; gap: var(--s5); align-content: start; min-width: 0; }
+  .mp-text { display: grid; gap: var(--s3); justify-items: start; min-width: 0; }
+  .mp-img { display: none; }
+  @media (min-width: 1024px) {
+    .intro { grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--s7); align-items: start; }
+    .intro-text .question, .intro-text details { max-width: none; }
+    .meta { display: grid; gap: var(--s4); padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+    .main-project { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--s6); }
+    .mp-img { display: block; width: 100%; height: 100%; max-height: 20rem; object-fit: cover; object-position: top left; border-radius: var(--r); border: var(--border-w) solid var(--border); }
   }
   .main-project::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--accent); }
   :global(:root[data-contrast="high"]) .main-project::before { background: var(--ink); }

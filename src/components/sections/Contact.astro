@@ -16,9 +16,12 @@ const socials = [
 <section class="section" id="contato" aria-labelledby="contato-title">
   <div class="container">
     <div class="box" data-tour="contato">
-      <p class="kicker">{t.navContact}</p>
-      <h2 id="contato-title">{t.contactTitle}</h2>
-      <p class="lead">{t.contactLead}</p>
+      <div class="intro">
+        <p class="kicker">{t.navContact}</p>
+        <h2 id="contato-title">{t.contactTitle}</h2>
+        <p class="lead">{t.contactLead}</p>
+      </div>
+      <div class="actions">
       <div class="email">
         <a class="btn btn--primary" href={`mailto:${profile.email}`}><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>{profile.email}</a>
         <button class="btn btn--ghost" type="button" data-copy={profile.email}><svg class="i" aria-hidden="true"><use href="#i-copy" /></svg>{t.copyEmail}</button>
@@ -29,6 +32,7 @@ const socials = [
         ))}
         <li><a href={base + cvFile(lang)} download><svg class="i" aria-hidden="true"><use href="#i-download" /></svg>{t.cvPdf}</a></li>
       </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -41,6 +45,7 @@ const socials = [
 
 <style>
   .box { padding: clamp(1.5rem, 6vw, 4rem); border-radius: calc(var(--r-lg) + 8px); background: var(--brand); color: var(--on-brand); display: grid; gap: var(--s4); justify-items: start; }
+  .intro, .actions { display: grid; gap: var(--s4); min-width: 0; }
   .box .kicker { color: var(--on-brand); opacity: .85; }
   h2 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -.03em; }
   .lead { max-width: 55ch; font-size: 1.0625rem; opacity: .92; }
@@ -55,4 +60,12 @@ const socials = [
   :global(.toast.is-on) { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 899.98px) { .toast { bottom: calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom)); } }
   @media (max-width: 599.98px) { .email, .email .btn { width: 100%; } .email .btn { font-size: .92rem; } }
+  @media (min-width: 1024px) {
+    .box { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s7); justify-items: stretch; }
+    .email { margin-top: 0; }
+    .email .btn--primary { flex: 1; justify-content: center; }
+    .socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .socials a { width: 100%; }
+    .socials li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
 </style>
