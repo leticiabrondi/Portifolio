@@ -6,8 +6,8 @@ export const ui = {
   metaTitle: { pt: 'Letícia Brondi · IA, Dados e Desenvolvimento', en: 'Letícia Brondi · AI, Data and Development', es: 'Letícia Brondi · IA, Datos y Desarrollo' },
   metaDesc: {
     pt: 'Letícia Brondi: pesquisadora de iniciação científica em IA generativa e PLN (bolsa CNPq), Analista de Negócios no Bradesco e estudante de ADS no IFSP.',
-    en: 'Letícia Brondi: undergraduate researcher in generative AI and NLP (CNPq scholarship), Business Analyst intern at Bradesco and Systems Development student at IFSP.',
-    es: 'Letícia Brondi: investigadora de iniciación científica en IA generativa y PLN (beca CNPq), Analista de Negocios en Bradesco y estudiante de Desarrollo de Sistemas en el IFSP.'
+    en: 'Letícia Brondi: undergraduate researcher in generative AI and NLP (CNPq scholarship), Business Analyst intern at Bradesco and Systems Analysis and Development student at IFSP.',
+    es: 'Letícia Brondi: investigadora de iniciación científica en IA generativa y PLN (beca CNPq), Analista de Negocios en Bradesco y estudiante de Análisis y Desarrollo de Sistemas en el IFSP.'
   },
   skip: { pt: 'Pular para o conteúdo', en: 'Skip to content', es: 'Saltar al contenido' },
 
@@ -39,13 +39,13 @@ export const ui = {
   themeLight: { pt: 'Claro', en: 'Light', es: 'Claro' },
   themeDark: { pt: 'Escuro', en: 'Dark', es: 'Oscuro' },
   contrast: { pt: 'Alto contraste', en: 'High contrast', es: 'Alto contraste' },
-  contrastHint: { pt: 'Cores puras e bordas fortes (contraste 7:1)', en: 'Pure colours and strong borders (7:1 contrast)', es: 'Colores puros y bordes fuertes (contraste 7:1)' },
+  contrastHint: { pt: 'Cores puras e bordas fortes (contraste 7:1)', en: 'Pure colors and strong borders (7:1 contrast)', es: 'Colores puros y bordes fuertes (contraste 7:1)' },
   legible: { pt: 'Fonte de alta legibilidade', en: 'High-legibility font', es: 'Fuente de alta legibilidad' },
   legibleHint: { pt: 'Atkinson Hyperlegible, criada para baixa visão', en: 'Atkinson Hyperlegible, designed for low vision', es: 'Atkinson Hyperlegible, creada para baja visión' },
   spacing: { pt: 'Espaçamento de texto ampliado', en: 'Wider text spacing', es: 'Espaciado de texto ampliado' },
   spacingHint: { pt: 'Mais espaço entre linhas, letras e palavras', en: 'More space between lines, letters and words', es: 'Más espacio entre líneas, letras y palabras' },
   links: { pt: 'Sublinhar links', en: 'Underline links', es: 'Subrayar enlaces' },
-  linksHint: { pt: 'Links identificáveis sem depender de cor', en: 'Links you can spot without relying on colour', es: 'Enlaces identificables sin depender del color' },
+  linksHint: { pt: 'Links identificáveis sem depender de cor', en: 'Links you can spot without relying on color', es: 'Enlaces identificables sin depender del color' },
   motion: { pt: 'Pausar animações', en: 'Pause animations', es: 'Pausar animaciones' },
   motionHint: { pt: 'Remove movimentos e transições', en: 'Removes motion and transitions', es: 'Quita movimientos y transiciones' },
   reset: { pt: 'Restaurar padrão', en: 'Restore defaults', es: 'Restablecer' },
@@ -84,8 +84,8 @@ export const ui = {
   },
   factEduHtml: {
     pt: 'ADS no <strong>IFSP Pirituba</strong>, conclusão em 2027',
-    en: 'Systems Analysis and Development at <strong>IFSP</strong>, graduating 2027',
-    es: 'Análisis y Desarrollo de Sistemas en el <strong>IFSP</strong>, termino en 2027'
+    en: 'Systems Analysis and Development at <strong>IFSP</strong>, graduating in 2027',
+    es: 'Análisis y Desarrollo de Sistemas en el <strong>IFSP</strong>, finalización en 2027'
   },
   coursesMini: {
     pt: '<strong>Aprendizado contínuo</strong> em IA, dados e desenvolvimento, com formação e cursos pelo <strong>IFSP</strong>, <strong>USP</strong> e <strong>SENAI</strong>.',
@@ -136,7 +136,7 @@ export const ui = {
   detNote: {
     pt: 'Demonstração simplificada, feita só para estes três relatos e rodando no seu navegador. Não é o modelo da pesquisa.',
     en: 'Simplified demo, built only for these three posts and running in your browser. It is not the research model.',
-    es: 'Demostración simplificada, hecha solo para estos tres relatos y funcionando en tu navegador. No es el modelo de la investigación.'
+    es: 'Demostración simplificada, hecha solo para estos tres relatos, que funciona en tu navegador. No es el modelo de la investigación.'
   },
   simadPitch: {
     pt: 'Se a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o time e o front-end de um sistema real de monitoramento e alerta de desastres, feito no IFSP, que liga a Defesa Civil aos moradores de Campo Limpo Paulista nos dois sentidos.',
@@ -147,12 +147,12 @@ export const ui = {
   careerTitle: { pt: 'Dados, produto e pessoas no meu dia a dia', en: 'Data, product and people, every day', es: 'Datos, producto y personas en mi día a día' },
   careerLead: {
     pt: 'Do suporte técnico à análise de negócios em um dos maiores bancos do país, com IA e dados como direção.',
-    en: 'From tech support to business analysis at one of Brazil’s largest banks, with AI and data as my direction.',
+    en: 'From tech support to business analysis at one of Brazil’s largest banks, heading toward AI and data.',
     es: 'Del soporte técnico al análisis de negocios en uno de los mayores bancos de Brasil, con la IA y los datos como rumbo.'
   },
   careerParts: { pt: 'Partes da carreira', en: 'Career sections', es: 'Partes de la carrera' },
   tabExp: { pt: 'Experiência', en: 'Experience', es: 'Experiencia' },
-  tabTrail: { pt: 'Trilha e habilidades', en: 'Path and skills', es: 'Ruta y habilidades' },
+  tabTrail: { pt: 'Trilha e habilidades', en: 'Learning and skills', es: 'Ruta y habilidades' },
   tabEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
   present: { pt: 'atual', en: 'present', es: 'actual' },
   fullSize: { pt: 'Tamanho real', en: 'Full size', es: 'Tamaño real' },
@@ -185,7 +185,7 @@ export const ui = {
   skillsOf: { pt: 'Habilidades de', en: 'Skills in', es: 'Habilidades de' },
   skillsByArea: { pt: 'Habilidades por área', en: 'Skills by area', es: 'Habilidades por área' },
   ms2024: { pt: 'Técnico em Multimeios', en: 'Multimedia technical diploma', es: 'Técnico en Multimedios' },
-  ms2025: { pt: 'Entro no IFSP e na TDS', en: 'Start at IFSP and TDS', es: 'Entro al IFSP y a TDS' },
+  ms2025: { pt: 'Início no IFSP e na TDS', en: 'Joined IFSP and TDS', es: 'Ingreso al IFSP y a TDS' },
   ms2026: { pt: 'Bradesco e bolsa CNPq', en: 'Bradesco and CNPq scholarship', es: 'Bradesco y beca CNPq' },
 
   // projetos
@@ -217,7 +217,6 @@ export const ui = {
   ghR12m: { pt: '12 meses', en: '12 months', es: '12 meses' },
   ghTable: { pt: 'Ver dados em tabela', en: 'View data as a table', es: 'Ver datos en tabla' },
   ghPeriod: { pt: 'Período', en: 'Period', es: 'Período' },
-  ghCommits: { pt: 'Commits recentes', en: 'Recent commits', es: 'Commits recientes' },
   ghLangs: { pt: 'Linguagens em que tenho trabalhado', en: 'Languages I’ve been working with', es: 'Lenguajes con los que he trabajado' },
   ghProfiles: { pt: 'Perfis', en: 'Profiles', es: 'Perfiles' },
   allOnGithub: { pt: 'Ver tudo no GitHub', en: 'See everything on GitHub', es: 'Ver todo en GitHub' },
@@ -230,17 +229,17 @@ export const ui = {
   tech: { pt: 'Tecnologias', en: 'Technologies', es: 'Tecnologías' },
 
   // contato
-  contactTitle: { pt: 'Vamos conversar?', en: 'Let’s talk?', es: '¿Hablamos?' },
+  contactTitle: { pt: 'Vamos conversar?', en: 'Let’s talk', es: '¿Hablamos?' },
   contactLead: {
     pt: 'Estou aberta a vagas júnior em IA, Dados e Desenvolvimento, e a colaborações em pesquisa.',
     en: 'I’m open to junior roles in AI, Data and Development, and to research collaborations.',
-    es: 'Estoy abierta a puestos junior en IA, Datos y Desarrollo, y a colaboraciones de investigación.'
+    es: 'Estoy abierta a puestos junior en IA, Datos y Desarrollo, y a colaboraciones en investigación.'
   },
-  writeEmail: { pt: 'Escrever um e-mail', en: 'Write me an e-mail', es: 'Escribir un e-mail' },
+  writeEmail: { pt: 'Escrever um e-mail', en: 'Write me an email', es: 'Escribir un correo' },
   orWriteTo: { pt: 'ou use o endereço', en: 'or use the address', es: 'o usa la dirección' },
   mailSubject: { pt: 'Contato pelo seu portfólio', en: 'Reaching out via your portfolio', es: 'Contacto desde tu portafolio' },
   mailBody: { pt: 'Olá, Letícia! Vi seu portfólio e gostaria de conversar sobre ', en: 'Hi Letícia! I saw your portfolio and would like to talk about ', es: '¡Hola, Letícia! Vi tu portafolio y me gustaría hablar sobre ' },
-  copyEmail: { pt: 'Copiar e-mail', en: 'Copy e-mail', es: 'Copiar e-mail' },
+  copyEmail: { pt: 'Copiar e-mail', en: 'Copy email', es: 'Copiar correo' },
   lattes: { pt: 'Currículo Lattes', en: 'Lattes CV', es: 'Currículum Lattes' },
   cvPdf: { pt: 'Currículo PDF', en: 'Résumé PDF', es: 'Currículum PDF' },
 
@@ -266,8 +265,8 @@ export const ui = {
 export const clientUi = {
   themeToLight: { pt: 'Mudar para tema claro', en: 'Switch to light theme', es: 'Cambiar a tema claro' },
   themeToDark: { pt: 'Mudar para tema escuro', en: 'Switch to dark theme', es: 'Cambiar a tema oscuro' },
-  copied: { pt: 'E-mail copiado', en: 'E-mail copied', es: 'E-mail copiado' },
-  copyFail: { pt: 'Não deu para copiar. O e-mail está no botão ao lado.', en: 'Couldn’t copy. The e-mail is on the button next to it.', es: 'No se pudo copiar. El e-mail está en el botón de al lado.' },
+  copied: { pt: 'E-mail copiado', en: 'Email copied', es: 'Correo copiado' },
+  copyFail: { pt: 'Não deu para copiar. O endereço está no botão.', en: 'Couldn’t copy. The email address is on the button.', es: 'No se pudo copiar. La dirección está en el botón.' },
   stepOf: { pt: 'Passo {i} de {n}', en: 'Step {i} of {n}', es: 'Paso {i} de {n}' },
   finish: { pt: 'Concluir', en: 'Done', es: 'Terminar' },
   next: { pt: 'Próximo', en: 'Next', es: 'Siguiente' },
@@ -289,7 +288,6 @@ export const clientUi = {
   ghKpiLast: { pt: 'Último commit', en: 'Last commit', es: 'Último commit' },
   ghKpiPeak: { pt: 'Período mais ativo', en: 'Most active period', es: 'Período más activo' },
   ghNoneRange: { pt: 'Sem commits neste período. Experimente um período maior.', en: 'No commits in this range. Try a longer one.', es: 'Sin commits en este período. Prueba uno más largo.' },
-  ghEmpty: { pt: 'Nenhum commit recente para mostrar.', en: 'No recent commits to show.', es: 'No hay commits recientes para mostrar.' },
   pageOf: { pt: 'Página {i} de {n}', en: 'Page {i} of {n}', es: 'Página {i} de {n}' },
   fall: { pt: 'todos', en: 'all', es: 'todos' },
   fia: { pt: 'IA e Dados', en: 'AI and Data', es: 'IA y Datos' },
@@ -310,13 +308,13 @@ export const clientUi = {
   t3Title: { pt: 'Trilha de aprendizagem', en: 'Learning path', es: 'Ruta de aprendizaje' },
   t3Text: {
     pt: 'Cada ponto é um curso, com a cor da área. Dá para ver minha evolução até IA e Dados.',
-    en: 'Each dot is a course, coloured by field. You can see how I moved toward AI and Data.',
+    en: 'Each dot is a course, colored by field. You can see how I moved toward AI and Data.',
     es: 'Cada punto es un curso, con el color de su área. Se ve mi evolución hacia IA y Datos.'
   },
-  t4Title: { pt: 'Vamos conversar?', en: 'Let’s talk?', es: '¿Hablamos?' },
+  t4Title: { pt: 'Vamos conversar?', en: 'Let’s talk', es: '¿Hablamos?' },
   t4Text: {
-    pt: 'Baixe meu currículo ou fale comigo por e-mail e LinkedIn. O botão de acessibilidade, no topo, ajusta contraste e tamanho do texto.',
-    en: 'Download my résumé or reach me by e-mail and LinkedIn. The accessibility button at the top adjusts contrast and text size.',
-    es: 'Descarga mi currículum o escríbeme por e-mail y LinkedIn. El botón de accesibilidad, arriba, ajusta el contraste y el tamaño del texto.'
+    pt: 'Baixe meu currículo ou fale comigo por e-mail ou LinkedIn. O botão de acessibilidade, no topo, ajusta contraste e tamanho do texto.',
+    en: 'Download my résumé or reach me by email or LinkedIn. The accessibility button at the top adjusts contrast and text size.',
+    es: 'Descarga mi currículum o escríbeme por correo o LinkedIn. El botón de accesibilidad, arriba, ajusta el contraste y el tamaño del texto.'
   }
 } satisfies Record<string, T3>;

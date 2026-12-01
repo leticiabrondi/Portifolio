@@ -12,13 +12,14 @@ export function initGallery() {
   const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
   const prev = dlg.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
   const next = dlg.querySelector<HTMLButtonElement>('[data-lb-next]')!;
+  const full = dlg.querySelector<HTMLAnchorElement>('[data-lb-full]');
   let items: Item[] = [], name = '', i = 0, opener: HTMLElement | null = null;
 
   function show(n: number) {
     i = Math.max(0, Math.min(items.length - 1, n));
     const it = items[i];
     img.src = it.src;
-    const full = dlg.querySelector<HTMLAnchorElement>('[data-lb-full]'); if (full) full.href = it.src;
+    if (full) full.href = it.src;
     img.alt = it.alt;
     ttl.textContent = it.title;
     cap.textContent = it.caption || it.alt;

@@ -144,7 +144,7 @@ test('GitHub ao vivo troca a lista pelo painel e um filtro volta para os projeto
   await expect(live).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('#ghPanel')).toBeVisible();
   await expect(page.locator('#projList')).toBeHidden();
-  await expect(page.locator('#ghPanel [data-gh-list] li').first()).toBeVisible();
+  await expect(page.locator('#ghPanel [data-gh-langs] li').first()).toBeVisible();
   await expect(page.locator('[data-gh-state]')).toHaveAttribute('data-mode', 'snapshot');
   await page.locator('#projetos [data-filter="todos"]').click();
   await expect(live).toHaveAttribute('aria-pressed', 'false');
@@ -152,15 +152,13 @@ test('GitHub ao vivo troca a lista pelo painel e um filtro volta para os projeto
   await expect(page.locator('#projList')).toBeVisible();
 });
 
-test('GitHub ao vivo mostra commits buscados na hora', async ({ page }) => {
+test('GitHub ao vivo mostra commits buscados na hora (só os dela)', async ({ page }) => {
   await page.route('https://api.github.com/**', (r) => r.fulfill({ json: [
     { author: { login: 'leticiabrondi' }, commit: { message: 'novo portfólio em Astro\n\ndetalhes', author: { date: new Date().toISOString() } }, html_url: 'https://github.com/x' },
     { author: { login: 'colega' }, commit: { message: 'commit de outra pessoa', author: { date: new Date().toISOString() } }, html_url: 'https://github.com/y' }
   ] }));
   await page.locator('#ghLive').click();
   await expect(page.locator('[data-gh-state]')).toHaveAttribute('data-mode', 'live');
-  await expect(page.locator('#ghPanel')).toContainText('novo portfólio em Astro');
-  await expect(page.locator('#ghPanel')).not.toContainText('commit de outra pessoa');
   await expect(page.locator('[data-gh-kpis]')).toContainText('Último commit');
   await expect(page.locator('[data-gh-svg] rect.bar[height]:not([height="0"])')).toHaveCount(1);
   await page.locator('#ghPanel label').filter({ hasText: '30 dias' }).click();

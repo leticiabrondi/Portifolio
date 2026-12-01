@@ -93,10 +93,6 @@ const filters: { id: 'todos' | Area; label: string }[] = [
           <ul class="gh-langs" data-gh-langs></ul>
         </div>
         <div>
-          <h4 class="gh-label">{t.ghCommits}</h4>
-          <ol class="gh-commits" data-gh-list></ol>
-        </div>
-        <div>
           <h4 class="gh-label">{t.ghProfiles}</h4>
           <ul class="gh-profiles">
             {githubAccounts.map((a) => (
@@ -171,18 +167,8 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   .gh-state[data-mode="snapshot"] .live-dot { background: var(--ink-3); }
   .gh-state[data-mode="snapshot"] .live-dot::after { display: none; }
   .gh-label { font-family: var(--font-mono); font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s2); }
-  .gh-commits { list-style: none; padding: 0; display: grid; gap: var(--s2); }
-  :global(.gh-commits a) {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r);
-    border: var(--border-w) solid var(--border); background: var(--surface-2); color: var(--ink); text-decoration: none; transition: border-color .2s;
-  }
-  :global(.gh-commits a:hover) { border-color: var(--brand); }
-  :global(.gh-commits .msg) { font-weight: 600; overflow-wrap: anywhere; }
-  :global(.gh-commits .when) { font-size: var(--t-sm); color: var(--ink-3); white-space: nowrap; }
-  :global(.gh-commits .repo) { grid-column: 1 / -1; font-family: var(--font-mono); font-size: .8rem; color: var(--brand); }
-  :global(.gh-tag) { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--r-pill); background: var(--brand-soft); color: var(--brand); font-family: var(--font-mono); font-size: .7rem; vertical-align: 1px; }
-  :global(.gh-empty) { color: var(--ink-3); }
-  .gh-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: var(--s6); margin-top: var(--s3); }
+  :global(.gh-tag) { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--r-pill); background: var(--brand-soft); color: var(--brand); font-family: var(--font-mono); font-size: .75rem; vertical-align: 1px; }
+  .gh-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6); margin-top: var(--s3); }
   .gh-kpis { display: flex; flex-wrap: wrap; gap: var(--s3); }
   :global(.gh-kpi) { flex: 1 1 8rem; max-width: 16rem; padding: var(--s3) var(--s4); border-radius: var(--r); background: var(--surface-2); border: var(--border-w) solid var(--border); }
   :global(.gh-kpi dt) { font-size: var(--t-sm); color: var(--ink-3); }
@@ -203,8 +189,8 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   :global(.gh-chart .hit) { fill: transparent; }
   :global(.gh-chart .grid) { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
   :global(.gh-chart .base) { stroke: var(--border-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  :global(.gh-axis) { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-3); }
-  :global(.gh-ymax) { position: absolute; top: -2px; left: 0; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-3); background: var(--surface); padding-right: 6px; }
+  :global(.gh-axis) { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .75rem; color: var(--ink-3); }
+  :global(.gh-ymax) { position: absolute; top: -2px; left: 0; font-family: var(--font-mono); font-size: .75rem; color: var(--ink-3); background: var(--surface); padding-right: 6px; }
   .gh-tip { position: absolute; z-index: 2; pointer-events: none; padding: 6px 10px; border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--t-sm); white-space: nowrap; transform: translate(-50%, calc(-100% - 8px)); }
   .gh-tip[hidden] { display: none; }
   .gh-empty-chart { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); text-align: center; }
@@ -221,8 +207,8 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   .gh-profiles { list-style: none; padding: 0; display: grid; gap: var(--s1); }
   .gh-profiles a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--ink); font-weight: 600; }
   .gh-profiles a:hover { color: var(--brand); }
-  @media (max-width: 1023.98px) { .gh-foot { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 599.98px) { .gh-chart-wrap { padding: var(--s3); } :global(.gh-commits a) { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 599.98px) { .gh-foot { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 599.98px) { .gh-chart-wrap { padding: var(--s3); } }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
   .grid[hidden] { display: none; }
   .item { display: flex; }
@@ -238,6 +224,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   .media img { width: 100%; height: 100%; object-fit: cover; }
   .featured .media { aspect-ratio: auto; height: 100%; min-height: 12rem; }
   .featured .card { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  @media (min-width: 900px) { .featured .body { align-content: center; padding: var(--s6, 2.5rem); } }
   .placeholder {
     display: grid; place-items: center; align-content: center; gap: var(--s2); height: 100%; min-height: 12rem;
     background: repeating-linear-gradient(135deg, var(--brand-soft) 0 12px, transparent 12px 24px), var(--surface-2);
@@ -300,4 +287,5 @@ const filters: { id: 'todos' | Area; label: string }[] = [
     .name { font-size: 1.1rem; }
     .summary { font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   }
+  @media (max-width: 599.98px) { .filters { flex-wrap: wrap; overflow: visible; } .divider { display: none; } }
 </style>

@@ -117,7 +117,7 @@ const facts = [
   dt .i { color: var(--brand); }
   dd { font-size: .95rem; color: var(--ink-2); line-height: 1.45; }
   .mini { font-size: var(--t-sm); color: var(--ink-2); padding: var(--s3); border-radius: var(--r-sm); background: var(--brand-soft); }
-  .snap-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); }
+  .snap-actions { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s2); } /* currículo maior, mas na proporção, em qualquer largura */
 
   @media (max-width: 899.98px) {
     .grid { grid-template-columns: minmax(0, 1fr); }
@@ -137,7 +137,7 @@ const facts = [
     dl { gap: 0; }
     dl > div { grid-template-columns: 6.25rem minmax(0, 1fr); gap: var(--s3); padding: var(--s2) 0; border-top: var(--border-w) solid var(--border); align-items: baseline; }
     dl > div:first-child { border-top: 0; padding-top: 0; }
-    dt { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; gap: 6px; }
+    dt { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; gap: 6px; }
     dt .i { width: 14px; height: 14px; }
     dd { color: var(--ink); font-weight: 500; font-size: .92rem; }
   }

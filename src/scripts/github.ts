@@ -1,4 +1,4 @@
-/* Painel "GitHub ao vivo": gráfico de commits por período, linguagens e commits recentes.
+/* Painel "GitHub ao vivo": gráfico de commits por período, indicadores e linguagens.
    Busca na hora do clique (API pública do GitHub). Se falhar, usa a cópia salva no build ("Atualizado em"). */
 import { tc } from './i18n';
 
@@ -119,22 +119,7 @@ export function initGithub() {
     }));
   }
 
-  function drawRest(recent: Commit[], live: boolean, updated: string) {
-    const list = $('[data-gh-list]');
-    list.replaceChildren(...recent.slice(0, 3).map((c) => {
-      const li = document.createElement('li');
-      const a = document.createElement('a');
-      a.href = c.url; a.target = '_blank'; a.rel = 'noopener';
-      const msg = document.createElement('span'); msg.className = 'msg'; msg.textContent = c.msg;
-      const when = document.createElement('time'); when.className = 'when'; when.dateTime = c.date; when.textContent = ago(c.date);
-      const repo = document.createElement('span'); repo.className = 'repo'; repo.textContent = c.repo.split('/')[1];
-      const tag = document.createElement('span'); tag.className = 'gh-tag'; tag.textContent = tagOf.get(c.login.toLowerCase()) ?? '';
-      repo.append(tag);
-      a.append(msg, when, repo);
-      li.append(a);
-      return li;
-    }));
-    if (!recent.length) { const li = document.createElement('li'); li.className = 'gh-empty'; li.textContent = tc('ghEmpty'); list.append(li); }
+  function drawRest(live: boolean, updated: string) {
     const totalBytes = cfg.snapshot.languages.reduce((a, l) => a + l.bytes, 0) || 1;
     const top = cfg.snapshot.languages.slice(0, 5);
     $('[data-gh-langs]').replaceChildren(...top.map((l) => {
@@ -160,7 +145,7 @@ export function initGithub() {
     range = has('w12') ? 'w12' : has('m12') ? 'm12' : 'w12';
     root.querySelectorAll<HTMLInputElement>('input[name="gh-range"]').forEach((i) => { i.checked = i.value === range; });
     drawChart();
-    drawRest(src ? src.slice(0, 3) : cfg.snapshot.recent, live, cfg.snapshot.updated);
+    drawRest(live, cfg.snapshot.updated);
   }
 
   async function fetchLive(): Promise<Commit[]> {

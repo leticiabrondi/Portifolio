@@ -6,8 +6,8 @@ export const projects: Localize<Project>[] = [
   {
     id: 'simad',
     name: 'SIMAD',
-    year: { pt: 'desde 2025', en: 'Since 2025', es: 'Desde 2025' },
-    kind: { pt: 'front-end · liderança', en: 'Front-end · leadership', es: 'Front-end · liderazgo' },
+    year: { pt: 'desde 2025', en: 'since 2025', es: 'desde 2025' },
+    kind: { pt: 'front-end · liderança', en: 'front-end · leadership', es: 'front-end · liderazgo' },
     areas: ['dev', 'design'],
     img: 'img/projects/simad.webp',
     gallery: [
@@ -38,20 +38,20 @@ export const projects: Localize<Project>[] = [
       {
         src: 'img/projects/simad-ocorrencias.webp',
         title: { pt: 'Ocorrências', en: 'Reports', es: 'Ocurrencias' },
-        caption: { pt: 'A lista de casos recebidos, com busca e filtros para o agente organizar o atendimento. Dados desfocados.', en: 'The list of incoming cases, with search and filters so agents can organise the response. Data blurred.', es: 'La lista de casos recibidos, con búsqueda y filtros para organizar la atención. Datos difuminados.' },
+        caption: { pt: 'A lista de casos recebidos, com busca e filtros para o agente organizar o atendimento. Dados desfocados.', en: 'The list of incoming cases, with search and filters so agents can organize the response. Data blurred.', es: 'La lista de casos recibidos, con búsqueda y filtros para organizar la atención. Datos difuminados.' },
         alt: { pt: 'Lista de ocorrências com visões rápidas, busca, filtros de status e urgência e tabela com a prioridade de cada caso. Nomes e endereços estão desfocados.', en: 'Report list with quick views, search, status and urgency filters and a table with each case priority. Names and addresses are blurred.', es: 'Lista de ocurrencias con vistas rápidas, búsqueda, filtros de estado y urgencia y tabla con la prioridad de cada caso. Nombres y direcciones están difuminados.' }
       },
       {
         src: 'img/projects/simad-mapa.webp',
         title: { pt: 'Mapa de ocorrências', en: 'Report map', es: 'Mapa de ocurrencias' },
         caption: { pt: 'Mostra onde estão os casos na cidade e a urgência de cada um. Dados desfocados.', en: 'Shows where cases are in the city and how urgent each one is. Data blurred.', es: 'Muestra dónde están los casos en la ciudad y la urgencia de cada uno. Datos difuminados.' },
-        alt: { pt: 'Mapa de ocorrências com filtros de status, urgência e bairro e marcadores com formas diferentes por urgência. A lista lateral está desfocada.', en: 'Report map with status, urgency and neighbourhood filters and markers shaped by urgency. The side list is blurred.', es: 'Mapa de ocurrencias con filtros de estado, urgencia y barrio y marcadores con formas según la urgencia. La lista lateral está difuminada.' }
+        alt: { pt: 'Mapa de ocorrências com filtros de status, urgência e bairro e marcadores com formas diferentes por urgência. A lista lateral está desfocada.', en: 'Report map with status, urgency and neighborhood filters and markers shaped by urgency. The side list is blurred.', es: 'Mapa de ocurrencias con filtros de estado, urgencia y barrio y marcadores con formas según la urgencia. La lista lateral está difuminada.' }
       }
     ],
     placement: 'pesquisa',
     summary: {
       pt: 'Sistema de monitoramento e alerta de desastres feito no IFSP, que conecta a Defesa Civil e os moradores de Campo Limpo Paulista.',
-      en: 'Disaster monitoring and alert system built at IFSP that connects the Civil Defense and the residents of Campo Limpo Paulista.',
+      en: 'Disaster monitoring and alert system built at IFSP that connects Civil Defense with the residents of Campo Limpo Paulista.',
       es: 'Sistema de monitoreo y alerta de desastres hecho en el IFSP, que conecta a la Defensa Civil con los vecinos de Campo Limpo Paulista.'
     },
     problem: {
@@ -61,7 +61,7 @@ export const projects: Localize<Project>[] = [
     },
     role: {
       pt: 'Lidero o time e o front-end: organizo as entregas, desenho as telas e desenvolvo as interfaces com apoio de IA.',
-      en: 'I lead the team and the front-end: I organise deliveries, design the screens and build the interfaces with AI assistance.',
+      en: 'I lead the team and the front-end: I organize deliveries, design the screens and build the interfaces with AI assistance.',
       es: 'Lidero el equipo y el front-end: organizo las entregas, diseño las pantallas y desarrollo las interfaces con apoyo de IA.'
     },
     how: {
@@ -108,20 +108,20 @@ export const projects: Localize<Project>[] = [
     id: 'aurora',
     name: 'Aurora',
     year: '2025',
-    kind: { pt: 'arte generativa', en: 'Generative art', es: 'Arte generativo' },
+    kind: { pt: 'arte generativa', en: 'generative art', es: 'arte generativo' },
     areas: ['dev', 'design'],
     img: 'img/projects/aurora.webp',
     gallery: [
       {
         src: 'img/projects/aurora.webp',
         title: { pt: 'Escolha da emoção', en: 'Choosing an emotion', es: 'Elección de la emoción' },
-        caption: { pt: 'A pessoa escolhe a emoção do momento e a interface muda de cor e som.', en: 'People pick how they feel and the interface changes colour and sound.', es: 'La persona elige la emoción del momento y la interfaz cambia de color y sonido.' },
+        caption: { pt: 'A pessoa escolhe a emoção do momento e a interface muda de cor e som.', en: 'People pick how they feel and the interface changes color and sound.', es: 'La persona elige la emoción del momento y la interfaz cambia de color y sonido.' },
         alt: { pt: 'Tela do Aurora: cartão branco com o título Aurora, o texto “Escolha sua emoção do momento e se transforme.”, uma lista de emoções e o botão Transformar.', en: 'Aurora screen: white card with the title Aurora, the text “Choose your emotion and transform.”, an emotion list and the Transform button.', es: 'Pantalla de Aurora: tarjeta blanca con el título Aurora, el texto “Elige tu emoción del momento y transfórmate.”, una lista de emociones y el botón Transformar.' }
       }
     ],
     summary: {
       pt: 'Experiência sensorial que transforma emoções em cores e sons, em JavaScript puro.',
-      en: 'A sensory experience that turns emotions into colours and sounds, in plain JavaScript.',
+      en: 'A sensory experience that turns emotions into colors and sounds, in plain JavaScript.',
       es: 'Experiencia sensorial que transforma emociones en colores y sonidos, en JavaScript puro.'
     },
     problem: {
@@ -166,7 +166,7 @@ export const projects: Localize<Project>[] = [
     role: {
       pt: 'Programação da plataforma na empresa júnior do curso técnico.',
       en: 'Built the platform at my technical school’s junior enterprise.',
-      es: 'Programación de la plataforma en la empresa júnior del curso técnico.'
+      es: 'Programación de la plataforma en la empresa junior del curso técnico.'
     },
     how: {
       pt: 'Decisões de interface guiadas por UX empático e acessibilidade.',
@@ -204,7 +204,7 @@ export const projects: Localize<Project>[] = [
     id: 'bookredesign',
     name: 'Book Redesign',
     year: '2024',
-    kind: { pt: 'design editorial', en: 'Editorial design', es: 'Diseño editorial' },
+    kind: { pt: 'design editorial', en: 'editorial design', es: 'diseño editorial' },
     areas: ['design'],
     img: 'img/projects/redesign.webp',
     gallery: [
@@ -212,13 +212,13 @@ export const projects: Localize<Project>[] = [
         src: 'img/projects/redesign.webp',
         title: { pt: 'Capa, lombada e contracapa', en: 'Front cover, spine and back cover', es: 'Portada, lomo y contraportada' },
         caption: { pt: 'Capa e contracapa do livro.', en: 'Front and back cover of the book.', es: 'Portada y contraportada del libro.' },
-        alt: { pt: 'Mockup do livro O Dragão Vermelho aberto, com capa vermelho-escura, título desenhado à mão, lombada e contracapa com sinopse sobre um padrão de dentes.', en: 'Mockup of the open book Red Dragon, with a dark red cover, hand-drawn title, spine and back cover with a synopsis over a teeth pattern.', es: 'Mockup del libro abierto El Dragón Rojo, con portada rojo oscuro, título dibujado a mano, lomo y contraportada con sinopsis sobre un patrón de dientes.' }
+        alt: { pt: 'Mockup do livro O Dragão Vermelho aberto, com capa vermelho-escura, título desenhado à mão, lombada e contracapa com sinopse sobre um padrão de dentes.', en: 'Mockup of the open book Red Dragon, with a dark red cover, hand-drawn title, spine and back cover with a synopsis over a teeth pattern.', es: 'Mockup del libro abierto El dragón rojo, con portada rojo oscuro, título dibujado a mano, lomo y contraportada con sinopsis sobre un patrón de dientes.' }
       }
     ],
     summary: {
-      pt: 'Redesign editorial completo de "O Dragão Vermelho", de Thomas Harris.',
-      en: 'Complete editorial redesign of Thomas Harris’s "Red Dragon".',
-      es: 'Rediseño editorial completo de "El dragón rojo", de Thomas Harris.'
+      pt: 'Redesign editorial completo de “O Dragão Vermelho”, de Thomas Harris.',
+      en: 'Complete editorial redesign of Thomas Harris’s “Red Dragon”.',
+      es: 'Rediseño editorial completo de “El dragón rojo”, de Thomas Harris.'
     },
     problem: { pt: 'Criar uma nova identidade para um clássico do suspense.', en: 'Creating a new identity for a thriller classic.', es: 'Crear una nueva identidad para un clásico del suspense.' },
     role: { pt: 'Projeto final do Técnico em Multimeios.', en: 'Final project of my Multimedia technical diploma.', es: 'Proyecto final del Técnico en Multimedios.' },

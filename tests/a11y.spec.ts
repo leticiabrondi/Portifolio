@@ -57,7 +57,7 @@ for (const m of modes.slice(0, 2)) {
     await page.route('https://api.github.com/**', (r) => r.fulfill({ status: 403, body: '{}' }));
     await page.goto('./');
     await page.locator('#ghLive').click();
-    await expect(page.locator('#ghPanel [data-gh-list] li').first()).toBeVisible();
+    await expect(page.locator('#ghPanel [data-gh-langs] li').first()).toBeVisible();
     await audit(page);
     await page.locator('#projetos [data-filter="todos"]').click();
     await page.locator('#pesquisa [data-open="dlg-simad"]').click();
