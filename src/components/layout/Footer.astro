@@ -1,0 +1,20 @@
+---
+import { useT, pagePath, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const name = 'Letícia Brondi';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>© {year} {name}</p>
+    <p>{t.footerMade} · <a href={pagePath(lang, 'curriculo/')}>{t.printCv}</a></p>
+  </div>
+</footer>
+<style>
+  .footer { border-top: var(--border-w) solid var(--border); padding-block: var(--s5); color: var(--ink-3); font-size: var(--t-sm); }
+  .footer a { display: inline-block; padding-block: 4px; }
+  .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); }
+  a { color: var(--ink-2); }
+</style>

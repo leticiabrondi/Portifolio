@@ -1,0 +1,172 @@
+---
+/* Trilha de aprendizagem: cursos por área (linhas) e ano (colunas),
+   com o tamanho do ponto proporcional à carga horária.
+   As habilidades de cada área aparecem ao lado da sua linha. */
+import { content } from '../../data';
+import { useT, type Lang } from '../../i18n';
+import type { Area } from '../../data/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { courses, areas: AREAS, skillGroups } = content(lang);
+
+const years = [2024, 2025, 2026];
+const areas = Object.keys(AREAS) as Area[];
+const milestones: Record<number, string> = { 2024: t.ms2024, 2025: t.ms2025, 2026: t.ms2026 };
+const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((g) => g.skills);
+---
+<div class="trail" data-tour="trilha">
+  <div class="head">
+    <div>
+      <h3 class="title" id="trail-title">{t.trailTitle}</h3>
+      <p class="sub">{t.trailSub}</p>
+    </div>
+    <div class="filters" role="group" aria-label={t.filterTrail}>
+    <button type="button" class="chip" aria-pressed="true" data-area="todas">{t.all}</button>
+    {areas.map((a) => <button type="button" class="chip" aria-pressed="false" data-area={a}><span class="sw" style={`background:var(--area-${a})`} aria-hidden="true"></span>{AREAS[a].label}</button>)}
+    </div>
+  </div>
+
+  <div class="board" role="table" aria-labelledby="trail-title">
+    <div class="row row--years" role="row">
+      <span class="lane-label" role="columnheader"><span class="sr-only">{t.area}</span></span>
+      {years.map((y) => (
+        <span class="year" role="columnheader">
+          <span class="y">{y}</span>
+          <span class="milestone">{milestones[y]}</span>
+        </span>
+      ))}
+    </div>
+    {areas.map((a) => (
+      <div class="row lane" role="row" data-lane={a} style={`--c:var(--area-${a})`}>
+        <div class="lane-label" role="rowheader">
+          <span class="lane-name">{AREAS[a].label}</span>
+          <ul class="lane-skills" aria-label={`${t.skillsOf} ${AREAS[a].label}`}>
+            {skillsFor(a).slice(0, 5).map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+        {years.map((y) => (
+          <div class="cell" role="cell">
+            {courses.filter((c) => c.area === a && c.year === y).map((c) => (
+              <div class="course">
+                <span class="bubble" aria-hidden="true"></span>
+                <span class="ctext"><span class="cname">{c.name}</span><span class="cinfo">{c.issuer} · {c.topics}</span></span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+
+  <!-- Celular: linha do tempo por ano (mais recente primeiro), itens leves sem caixa, com as habilidades por área antes (visão geral primeiro, cursos depois). -->
+  <div class="mtl">
+    <section class="m-skills" aria-labelledby="m-skills-title">
+      <h4 id="m-skills-title" class="m-sh">{t.skillsByArea}</h4>
+      <dl>
+        {areas.map((a) => (
+          <div data-mskill={a} style={`--c:var(--area-${a})`}>
+            <dt><span class="sw" aria-hidden="true"></span>{AREAS[a].label}</dt>
+            <dd>{skillsFor(a).join(' · ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    {[...years].reverse().filter((y) => courses.some((c) => c.year === y)).map((y) => (
+      <section class="m-group" data-mgroup aria-labelledby={`m-y-${y}`}>
+        <h4 class="m-yh" id={`m-y-${y}`}><span class="m-y">{y}</span><span class="m-ms">{milestones[y]}</span></h4>
+        <ul class="m-items">
+          {courses.filter((c) => c.year === y).map((c) => (
+            <li class="m-item" data-mcard={c.area} style={`--c:var(--area-${c.area})`}>
+              <span class="m-dot" aria-hidden="true"></span>
+              <p class="m-name">{c.name}</p>
+              <p class="m-info"><span class="m-area">{AREAS[c.area].label}</span> · {c.issuer} · {c.topics}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.trail').forEach((trail) => {
+    const chips = [...trail.querySelectorAll<HTMLButtonElement>('[data-area]')];
+    chips.forEach((c) => c.addEventListener('click', () => {
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      const a = c.dataset.area;
+      trail.querySelectorAll<HTMLElement>('[data-lane]').forEach((l) => l.classList.toggle('is-dim', a !== 'todas' && l.dataset.lane !== a));
+      trail.querySelectorAll<HTMLElement>('[data-mcard]').forEach((m) => (m.hidden = a !== 'todas' && m.dataset.mcard !== a));
+      trail.querySelectorAll<HTMLElement>('[data-mskill]').forEach((m) => (m.hidden = a !== 'todas' && m.dataset.mskill !== a));
+      trail.querySelectorAll<HTMLElement>('[data-mgroup]').forEach((g) => (g.hidden = !g.querySelector('[data-mcard]:not([hidden])')));
+    }));
+  });
+</script>
+
+<style>
+  .trail { display: grid; gap: var(--s4); padding: clamp(1rem, 3vw, 1.75rem); border-radius: var(--r-lg); background: var(--surface); border: var(--border-w) solid var(--border); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); align-items: flex-end; }
+  .trail > * { min-width: 0; }
+  .head > div:first-child { flex: 1 1 18rem; min-width: 0; }
+  .head .filters { flex: 0 1 auto; }
+  .title { font-size: var(--t-lg); }
+  .sub { color: var(--ink-2); max-width: 56ch; margin-top: var(--s1); }
+  .filters { display: flex; min-width: 0; max-width: 100%; gap: var(--s2); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: var(--s2); min-height: 40px; padding: 0 var(--s4); border-radius: var(--r-pill);
+    border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: var(--t-sm); white-space: nowrap;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .sw { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+
+  .board { display: grid; border-top: var(--border-w) solid var(--border); }
+  .row { display: grid; grid-template-columns: minmax(12rem, 1.3fr) repeat(3, minmax(0, 1fr)); border-bottom: var(--border-w) solid var(--border); transition: opacity .3s; }
+  .row.is-dim { opacity: .28; }
+  .year { padding: var(--s2) var(--s3); border-left: var(--border-w) dashed var(--border); display: grid; }
+  .y { font-family: var(--font-mono); font-weight: 600; }
+  .milestone { font-size: var(--t-sm); color: var(--ink-3); line-height: 1.35; }
+  .lane-label { padding: var(--s2) var(--s3) var(--s2) 0; display: grid; gap: 2px; align-content: start; }
+  .lane-name { font-weight: 700; display: flex; align-items: center; gap: var(--s2); }
+  .lane-name::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--c); }
+  /* Quadro compacto: habilidades como uma linha de texto (sem pílulas) e linhas mais baixas. */
+  .lane-skills { display: block; font-size: .78rem; line-height: 1.45; color: var(--ink-3); }
+  .lane-skills li { display: inline; }
+  .lane-skills li:not(:last-child)::after { content: " · "; }
+  .cell { padding: var(--s2); border-left: var(--border-w) dashed var(--border); display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+  /* A informação do curso fica na própria célula: sem clique, sem painel repetido embaixo. */
+  .course { display: flex; align-items: flex-start; gap: var(--s2); padding: 4px 4px 4px 2px; text-align: left; }
+  .course .bubble { margin-top: 3px; }
+  .ctext { display: grid; gap: 1px; }
+  .cinfo { font-size: .75rem; color: var(--ink-3); line-height: 1.35; }
+  .bubble { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
+  .cname { font-size: var(--t-sm); font-weight: 600; line-height: 1.3; }
+
+
+  /* Celular: linha do tempo por ano. Itens sem caixa (menos peso visual e menos altura), ponto da cor da área
+     sobre um fio vertical; ano e marco do ano como cabeçalho; habilidades por área no topo (o desktop as mostra na linha). */
+  .mtl { display: none; }
+  @media (max-width: 899.98px) {
+    .board { display: none; }
+    .filters { flex-wrap: wrap; overflow: visible; }
+    .chip { min-height: 40px; padding: 0 var(--s3); }
+    .mtl { display: grid; gap: var(--s5); }
+    .m-group[hidden], .m-item[hidden], .m-skills [hidden] { display: none; }
+    .m-yh { display: flex; align-items: baseline; gap: var(--s3); padding-bottom: var(--s2); border-bottom: var(--border-w) solid var(--border); margin-bottom: var(--s3); }
+    .m-y { font-family: var(--font-mono); font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+    .m-ms { font-family: var(--font-body, inherit); font-size: var(--t-sm); font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+    .m-items { list-style: none; padding: 0; display: grid; gap: var(--s4); position: relative; }
+    .m-items::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--border); }
+    .m-item { position: relative; display: grid; gap: 2px; padding-left: calc(14px + var(--s3)); }
+    .m-dot { position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px color-mix(in srgb, var(--c) 25%, transparent); }
+    .m-name { font-weight: 650; line-height: 1.3; color: var(--ink); }
+    .m-info { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.45; }
+    .m-area { font-weight: 650; color: var(--ink); }
+    .m-skills { padding: var(--s4); border-radius: var(--r); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+    .m-sh { font-size: 1rem; margin-bottom: var(--s2); }
+    .m-skills dl > div { display: grid; gap: 2px; padding: var(--s2) 0; border-top: var(--border-w) solid var(--border); }
+    .m-skills dl > div:first-child { border-top: 0; }
+    .m-skills dt { display: flex; align-items: center; gap: var(--s2); font-weight: 650; font-size: var(--t-sm); }
+    .m-skills dd { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.45; }
+  }
+</style>

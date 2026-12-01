@@ -1,0 +1,237 @@
+---
+import { content } from '../../data';
+import { useT, type Lang } from '../../i18n';
+import Detector from '../ui/Detector.astro';
+import Gallery from '../ui/Gallery.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { research, projects, profile } = content(lang);
+const simad = projects.find((p) => p.id === 'simad')!;
+---
+<section class="section" id="pesquisa" aria-labelledby="pesquisa-title">
+  <div class="container">
+    <p class="kicker">{t.navResearch}</p>
+    <article class="card" data-tour="pesquisa">
+      <div class="intro">
+        <div class="intro-text">
+        <!-- Linha de credenciais: etiquetas à esquerda e o Lattes (link externo) no canto superior direito. -->
+        <div class="cred">
+          <div class="badges">
+            <span class="badge">{t.ic}</span>
+            <span class="badge badge--accent">{t.fundingBadge}</span>
+          </div>
+          {profile.links.lattes && <a class="lattes" href={profile.links.lattes} target="_blank" rel="noopener">{t.lattes}<svg class="i" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a>}
+        </div>
+        <h2 id="pesquisa-title">{research.title}</h2>
+        <p class="question">{research.question}</p>
+        <!-- Celular e tablet: linhas simples (etiquetas e uma linha discreta), pois são informações de apoio. -->
+        <ul class="tags facts-lite" aria-label={t.areas}>{research.areas.map((a) => <li>{a}</li>)}</ul>
+        <p class="meta-line facts-lite">{t.advisor}: <strong>{research.advisor}</strong> · {research.institution}</p>
+        </div>
+        <!-- Desktop largo: as mesmas informações ao lado do título, aproveitando o espaço à direita. -->
+        <aside class="facts" aria-label={t.researchFacts}>
+          <dl>
+            <div><dt><svg class="i" aria-hidden="true"><use href="#i-message" /></svg>{t.advisor}</dt><dd>{research.advisor}</dd></div>
+            <div><dt><svg class="i" aria-hidden="true"><use href="#i-cap" /></svg>{t.institution}</dt><dd>{research.institution}</dd></div>
+            <div class="facts-areas"><dt><svg class="i" aria-hidden="true"><use href="#i-network" /></svg>{t.areas}</dt><dd><ul class="tags">{research.areas.map((a) => <li>{a}</li>)}</ul></dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- Desktop: as duas respostas já visíveis lado a lado (curtas, há espaço). Celular: sanfona, uma de cada vez. -->
+      <div class="faq-open">
+        <div><h3>{t.whatIsPv}</h3><p>{t.whatIsPvText}</p></div>
+        <div><h3>{t.whatIsUnder}</h3><p>{t.whatIsUnderText}</p></div>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>{t.whatIsPv}</summary>
+          <p>{t.whatIsPvText}</p>
+        </details>
+        <details>
+          <summary>{t.whatIsUnder}</summary>
+          <p>{t.whatIsUnderText}</p>
+        </details>
+      </div>
+
+      <ol class="steps" aria-label={t.researchSteps}>
+        {research.steps.map((s, i) => (
+          <li>
+            <span class="icon" aria-hidden="true"><svg class="i"><use href={`#i-${s.icon}`} /></svg></span>
+            <h3><span class="n">{i + 1}.</span> {s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="st-nav" data-stepper>
+        <button class="icon-btn st-prev" type="button" aria-label={t.prevStep} data-st-prev><svg class="i st-flip" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+        <div class="st-dots">
+          {research.steps.map((s, i) => (
+            <button type="button" class="st-dot" data-st-go={i} aria-current={i === 0 ? 'step' : undefined}><span class="sr-only">{t.stepLabel} </span>{i + 1}<span class="sr-only">: {s.title}</span></button>
+          ))}
+        </div>
+        <button class="icon-btn st-next" type="button" aria-label={t.nextStep} data-st-next><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+      </div>
+      <Detector lang={lang} />
+      <p class="note">{t.researchNote}</p>
+    </article>
+
+    <article class="main-project" aria-labelledby="simad-title">
+      <div class="mp-text">
+      <div class="mp-head">
+        <span class="badge badge--brand">{t.mainProject}</span>
+        <span class="mp-meta">{simad.year} · {simad.kind}</span>
+      </div>
+      <h3 id="simad-title">{simad.name}</h3>
+      <p class="mp-summary">{t.simadPitch}</p>
+      <ul class="tags">{simad.tags.map((tag) => <li>{tag}</li>)}</ul>
+      <button type="button" class="btn btn--ghost btn--sm mp-open" aria-haspopup="dialog" data-open="dlg-simad">
+        {t.caseStudy}<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
+      </button>
+      </div>
+      <Gallery lang={lang} id="gal-simad-research" name={simad.name} items={simad.gallery ?? []} side />
+    </article>
+  </div>
+</section>
+
+<script>
+  /* Celular: as etapas viram um passo a passo (uma por vez), com números e setas. No desktop aparecem todas. */
+  document.querySelectorAll<HTMLElement>('[data-stepper]').forEach((nav) => {
+    const ol = nav.previousElementSibling as HTMLOListElement | null;
+    if (!ol) return;
+    const items = [...ol.children] as HTMLElement[];
+    const dots = [...nav.querySelectorAll<HTMLButtonElement>('[data-st-go]')];
+    const prev = nav.querySelector<HTMLButtonElement>('[data-st-prev]')!;
+    const next = nav.querySelector<HTMLButtonElement>('[data-st-next]')!;
+    let cur = 0;
+    const go = (i: number) => {
+      cur = Math.max(0, Math.min(items.length - 1, i));
+      items.forEach((li, k) => li.classList.toggle('is-current', k === cur));
+      dots.forEach((d, k) => (k === cur ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current')));
+      prev.disabled = cur === 0; next.disabled = cur === items.length - 1;
+    };
+    ol.classList.add('js-stepper');
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    prev.addEventListener('click', () => go(cur - 1));
+    next.addEventListener('click', () => go(cur + 1));
+    go(0);
+  });
+</script>
+
+<style>
+  .card {
+    position: relative; overflow: hidden; display: grid; gap: var(--s5);
+    padding: clamp(1.25rem, 5vw, 3.5rem); border-radius: calc(var(--r-lg) + 8px);
+    background: var(--surface); border: var(--border-w) solid var(--border-2); box-shadow: var(--shadow);
+  }
+  .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--brand); }
+  .card > * { min-width: 0; }
+  .badges { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--r-pill);
+    border: var(--border-w) solid var(--border-2); font-size: var(--t-sm); font-weight: 650; color: var(--ink-2);
+  }
+  .badge--accent { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+  h2 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; max-width: 30ch; overflow-wrap: break-word; hyphens: manual; }
+  .question { font-size: 1.0625rem; color: var(--ink-2); max-width: 75ch; }
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); }
+  /* Etapas sem caixa: texto solto e setas entre elas, para ler como fluxo e contrastar com os blocos acima e abaixo. */
+  .steps li { position: relative; }
+  .icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); margin-bottom: var(--s3); }
+  .steps h3 { font-size: 1rem; margin-bottom: var(--s1); }
+  .n { color: var(--ink-3); font-family: var(--font-mono); font-weight: 400; }
+  .steps p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
+  /* Ficha: fomento já está no selo "Bolsa CNPq"; aqui ficam orientação, instituição e áreas, com rótulo e valor bem distintos. */
+  .facts { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+  .meta-line { font-size: var(--t-sm); color: var(--ink-3); }
+  .cred { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); }
+  .lattes { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; font-size: var(--t-sm); color: var(--brand); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .lattes:hover { text-decoration-thickness: 2px; }
+  .lattes .i { width: 15px; height: 15px; }
+  .meta-line strong { color: var(--ink-2); font-weight: 650; }
+  .facts dl > div:first-child { border-top: 0; padding-top: 0; }
+  .facts dl > div:last-child { padding-bottom: 0; }
+  @media (max-width: 1023.98px) { .facts { display: none; } }
+  @media (min-width: 1024px) { .facts-lite { display: none !important; } }
+  .facts dl { display: grid; gap: 0; }
+  .facts dl > div { display: grid; gap: 4px; padding: var(--s3) 0; border-top: var(--border-w) solid var(--border); }
+  .facts dt { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .facts dt .i { width: 15px; height: 15px; color: var(--brand); }
+  .facts dd { font-weight: 600; color: var(--ink); }
+  .facts .tags { margin-top: 2px; }
+  @media (min-width: 1024px) {
+    .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  }
+
+  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
+  .faq-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+  .faq-open > div { padding: var(--s4); border-radius: var(--r); border: var(--border-w) solid var(--border-2); }
+  .faq-open h3 { font-size: 1rem; margin-bottom: var(--s2); }
+  .faq-open p { color: var(--ink-2); }
+  @media (min-width: 900px) { .faq { display: none; } }
+  @media (max-width: 899.98px) { .faq-open { display: none; } }
+  details { border-radius: var(--r); border: var(--border-w) solid var(--border-2); }
+  @media (max-width: 899.98px) { .faq { grid-template-columns: minmax(0, 1fr); } }
+  summary { cursor: var(--cursor-hand); padding: var(--s3) var(--s4); font-weight: 650; min-height: 48px; display: flex; align-items: center; }
+  details p { padding: 0 var(--s4) var(--s4); color: var(--ink-2); }
+  .note { font-size: var(--t-sm); color: var(--ink-3); }
+  .main-project {
+    position: relative; margin-top: var(--s4); display: grid; gap: var(--s3); justify-items: start;
+    padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: calc(var(--r-lg) + 8px);
+    background: var(--surface); border: var(--border-w) solid var(--border-2); box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .intro { display: grid; gap: var(--s5); }
+  .intro-text { display: grid; gap: var(--s5); align-content: start; min-width: 0; }
+  .mp-text { display: grid; gap: var(--s3); justify-items: start; min-width: 0; }
+  /* Desktop: texto à esquerda, telas na lateral direita; o card fica com a altura do texto. */
+  @media (min-width: 1024px) {
+    .main-project { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: var(--s6, 2.5rem); align-items: center; }
+  }
+  .main-project::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--accent); }
+  :global(:root[data-contrast="high"]) .main-project::before { background: var(--ink); }
+  .mp-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+  .badge--brand { background: var(--brand); color: var(--on-brand); border-color: transparent; }
+  .mp-meta { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-3); }
+  .main-project h3 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; }
+  .mp-summary { font-size: 1.0625rem; max-width: 68ch; }
+  @media (min-width: 900px) {
+    .steps { gap: var(--s5); }
+    /* Etapas centralizadas: ícone no meio da coluna e a seta ligando o centro de um ícone ao próximo,
+       com a mesma folga dos dois lados; o conjunto fica simétrico, sem sobra à direita. */
+    .steps li { text-align: center; }
+    .steps .icon { margin-inline: auto; }
+    .steps li:not(:last-child)::after { content: ""; position: absolute; top: 19px; left: calc(50% + 32px); width: calc(100% + var(--s5) - 64px); height: 2px; background: color-mix(in srgb, var(--brand) 40%, transparent); }
+    .steps li:not(:last-child)::before { content: ""; position: absolute; top: 15px; left: calc(150% + var(--s5) - 32px - 9px); width: 9px; height: 9px; border-top: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); border-right: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); transform: rotate(45deg); }
+    :global(:root[data-contrast="high"]) .steps li::after { background: var(--ink); }
+    :global(:root[data-contrast="high"]) .steps li::before { border-color: var(--ink); }
+  }
+  /* Tablet e celular: linha do tempo vertical compacta (ícone à esquerda, sem caixa). */
+  @media (max-width: 899.98px) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s3); padding: 0 0 var(--s4); background: none; border: 0; border-radius: 0; position: relative; }
+    .steps li:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--border-2); }
+    .steps .icon { grid-row: span 2; margin: 0; }
+    .steps h3 { align-self: center; margin: 0; padding-top: 10px; }
+  }
+  .st-nav { display: none; }
+  .st-flip { transform: scaleX(-1); }
+  @media (max-width: 599.98px) {
+    .steps.js-stepper li:not(.is-current) { display: none; }
+    .steps.js-stepper li::before { display: none; }
+    .steps.js-stepper li { min-height: 8rem; padding-bottom: var(--s2); }
+    .st-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+    .st-dots { display: flex; gap: 6px; }
+    .st-dot { width: 40px; height: 40px; border-radius: 50%; border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-family: var(--font-mono); font-weight: 600; }
+    .st-dot[aria-current="step"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+    .st-nav .icon-btn:disabled { visibility: hidden; }
+    .st-nav .icon-btn { flex: none; }
+  }
+  /* Celular estreito: os números já navegam; as setas saem para não espremer os botões. */
+  @media (max-width: 380px) {
+    .st-nav .icon-btn { display: none; }
+    .st-nav { justify-content: center; }
+  }
+  @media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } .card { padding: var(--s5) var(--s4) var(--s5) var(--s5); } }
+</style>

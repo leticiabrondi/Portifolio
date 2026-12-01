@@ -1,0 +1,145 @@
+---
+import { content } from '../../data';
+import { useT, cvFile, BASE, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { profile } = content(lang);
+const base = BASE;
+const facts = [
+  { icon: 'briefcase', label: t.factNow, html: t.factNowHtml },
+  { icon: 'flask', label: t.factResearch, html: t.factResearchHtml },
+  { icon: 'cap', label: t.factEdu, html: t.factEduHtml },
+  { icon: 'code', label: t.factStack, html: 'Python, LLMs, SQL, PySpark, Flask, Power BI' },
+  { icon: 'globe', label: t.factLangs, html: profile.languages.filter((l) => l.score >= 4 && !l.native).map((l) => `${l.name} ${l.level}`).join(' · ') },
+  { icon: 'pin', label: t.factPlace, html: profile.location }
+];
+---
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <canvas class="hero__net" id="heroNet" aria-hidden="true"></canvas>
+  <div class="container grid">
+    <div class="intro">
+      <div class="id">
+        <span class="photo-wrap">
+          <img class="photo" src={base + 'img/leticia-320.webp'} srcset={`${base}img/leticia-320.webp 320w, ${base}img/leticia.webp 640w`} sizes="136px" alt={t.photoAlt} width="320" height="320" fetchpriority="high" />
+          <span class="photo-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#logo" /></svg></span>
+        </span>
+        <div>
+          <h1 id="hero-title">{profile.name}</h1>
+          <p class="role">{profile.role}</p>
+        </div>
+      </div>
+      <p class="tagline"><span>{profile.tagline}</span></p>
+      <p class="lead">{profile.intro}</p>
+      <div class="ctas">
+        <a class="btn btn--primary" href="#pesquisa">{t.ctaResearch}<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+        <a class="btn btn--ghost" href="#projetos">{t.ctaProjects}</a>
+      </div>
+    </div>
+
+    <aside class="snapshot" aria-labelledby="snap-title" data-tour="snapshot">
+      <div class="snap-head">
+        <h2 id="snap-title">{t.snapTitle}</h2>
+        <p class="status"><span class="dot" aria-hidden="true"></span>{profile.availability}</p>
+      </div>
+      <dl>
+        {facts.map((f) => (
+          <div>
+            <dt><svg class="i" aria-hidden="true"><use href={`#i-${f.icon}`} /></svg>{f.label}</dt>
+            <dd set:html={f.html} />
+          </div>
+        ))}
+      </dl>
+      <p class="mini" set:html={t.coursesMini} />
+      <div class="snap-actions">
+        <a class="btn btn--accent btn--block" href={base + cvFile(lang)} download>
+          <svg class="i" aria-hidden="true"><use href="#i-download" /></svg>{t.downloadCv}
+        </a>
+        <a class="btn btn--ghost" href={profile.links.linkedin} target="_blank" rel="noopener">
+          <svg class="i" aria-hidden="true"><use href="#i-linkedin" /></svg>LinkedIn<span class="sr-only">{t.newTab}</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+  import { initNetwork } from '../../scripts/network';
+  const c = document.getElementById('heroNet');
+  if (c instanceof HTMLCanvasElement) initNetwork(c);
+</script>
+
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem); }
+  /* Desktop: o início ocupa a primeira tela inteira, então a Pesquisa só aparece depois de rolar. */
+  @media (min-width: 900px) and (min-height: 600px) { .hero { min-height: calc(100svh - var(--topbar-h)); display: grid; align-content: center; } }
+  .hero__net {
+    position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+    -webkit-mask-image: radial-gradient(110% 90% at 75% 30%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(110% 90% at 75% 30%, #000 30%, transparent 75%);
+  }
+  :global(:root[data-contrast="high"]) .hero__net { display: none; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .intro { display: grid; gap: var(--s5); justify-items: start; }
+  /* Disponibilidade é um estado, não uma ação: texto com ponto verde no topo do Resumo, sem forma de botão. */
+  .snap-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s3); }
+  .status { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--live); flex: none; }
+  .id { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 1.5rem); }
+  .photo-wrap { position: relative; flex: none; }
+  .photo {
+    width: clamp(88px, 11vw, 136px); aspect-ratio: 1; border-radius: 50%; object-fit: cover;
+    border: 4px solid var(--surface); box-shadow: 0 0 0 3px var(--brand);
+  }
+  /* o símbolo da marca encostado na foto: o cacho que vira rede */
+  .photo-mark {
+    position: absolute; right: -6px; bottom: -4px; width: 40%; aspect-ratio: 1; border-radius: 50%;
+    display: grid; place-items: center; background: var(--brand); color: var(--on-brand); --node: var(--accent); --halo: var(--brand);
+    border: 3px solid var(--surface);
+  }
+  .photo-mark svg { width: 64%; height: 70%; }
+  h1 { font-size: var(--t-hero); font-weight: 750; letter-spacing: -.045em; line-height: .98; }
+  .role { margin-top: var(--s2); font-size: var(--t-lg); color: var(--ink-2); font-weight: 550; line-height: 1.3; }
+  .tagline { font-family: var(--font-display); font-size: var(--t-lg); font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  /* marca-texto lima: energia sem perder a leitura */
+  .tagline span { background: linear-gradient(transparent 58%, var(--highlight) 58%, var(--highlight) 92%, transparent 92%); padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .lead { font-size: 1.0625rem; color: var(--ink-2); max-width: 56ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); }
+
+  .snapshot {
+    padding: clamp(1.25rem, 2.5vw, 1.75rem); display: grid; gap: var(--s4);
+    background: var(--surface); border: var(--border-w) solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow);
+  }
+  .snapshot h2 { font-size: var(--t-lg); }
+  dl { display: grid; gap: var(--s3); }
+  dl > div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s3); }
+  dt { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); color: var(--ink-3); font-weight: 550; }
+  dt .i { color: var(--brand); }
+  dd { font-size: .95rem; color: var(--ink-2); line-height: 1.45; }
+  .mini { font-size: var(--t-sm); color: var(--ink-2); padding: var(--s3); border-radius: var(--r-sm); background: var(--brand-soft); }
+  .snap-actions { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s2); } /* currículo maior, mas na proporção, em qualquer largura */
+
+  @media (max-width: 899.98px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .ctas .btn { flex: 1 1 auto; }
+  }
+  @media (max-width: 599.98px) {
+    .intro { gap: var(--s4); }
+    .photo { width: 80px; border-width: 3px; }
+    h1 { font-size: clamp(2.1rem, 10vw, 2.6rem); }
+    .role { font-size: 1.05rem; }
+    .tagline { font-size: 1.15rem; }
+    .lead { font-size: 1rem; }
+  }
+  /* Celular: Resumo em duas colunas; os dois itens longos (Agora, Pesquisa) ocupam a linha inteira. */
+  /* Celular: lista com hierarquia clara. Rótulo pequeno em caixa alta à esquerda, valor em destaque à direita, linhas separadas. */
+  @media (max-width: 599.98px) {
+    dl { gap: 0; }
+    dl > div { grid-template-columns: 6.25rem minmax(0, 1fr); gap: var(--s3); padding: var(--s2) 0; border-top: var(--border-w) solid var(--border); align-items: baseline; }
+    dl > div:first-child { border-top: 0; padding-top: 0; }
+    dt { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; gap: 6px; }
+    dt .i { width: 14px; height: 14px; }
+    dd { color: var(--ink); font-weight: 500; font-size: .92rem; }
+  }
+  @media (max-width: 420px) { .snap-actions { grid-template-columns: minmax(0, 1fr); } }
+</style>

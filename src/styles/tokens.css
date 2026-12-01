@@ -1,0 +1,124 @@
+/* ============================================================
+   TOKENS — cor, tipo, espaço. Marca: VIOLETA + LIMA.
+   Violeta (criatividade, imaginação, tech com personalidade) é a cor da marca;
+   lima é a faísca de energia e destaque. Sem o azul padrão de currículo.
+   Modos: tema (claro/escuro/sistema) × contraste (normal/alto). Todos os pares de texto ≥ 4,5:1.
+   Escuro: texto principal levemente abaixo do branco puro e lima menos saturado, para evitar brilho
+   excessivo e vibração em fundo escuro (orientação de temas escuros do Material Design).
+   ============================================================ */
+:root {
+  --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', var(--font-sans);
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* escala de espaço: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 */
+  --s1: .25rem; --s2: .5rem; --s3: .75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4rem;
+  /* escala de tipo: 4 tamanhos + o título principal */
+  --t-sm: .875rem; --t-md: 1rem; --t-lg: 1.375rem; --t-xl: clamp(1.75rem, 3.6vw, 2.5rem); --t-hero: clamp(2.5rem, 6.5vw, 4.25rem);
+
+  --r-sm: 10px; --r: 16px; --r-lg: 24px; --r-pill: 999px;
+  --gutter: max(16px, 5vw);
+  --maxw: 1160px;
+  --topbar-h: 64px;
+  --tabbar-h: 64px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --border-w: 1px;
+  --focus: var(--brand);
+
+  /* claro */
+  --bg: #faf8fd;
+  --surface: #ffffff;
+  --surface-2: #f1edf8;
+  --ink: #1d1529;
+  --ink-2: #463d55;
+  --ink-3: #625a72;
+  --border: rgba(29, 21, 41, .11);
+  --border-2: rgba(29, 21, 41, .22);
+  --brand: #5b2bc4;
+  --on-brand: #ffffff;
+  --brand-soft: rgba(91, 43, 196, .09);
+  --accent: #c8f04a;
+  --on-accent: #1d1529;
+  --highlight: #c8f04a;
+  --live: #2c6e0e;
+  --bar-bg: rgba(250, 248, 253, .86);
+  --shadow: 0 1px 2px rgba(29, 21, 41, .05), 0 10px 30px rgba(60, 30, 120, .08);
+  --shadow-lg: 0 24px 60px rgba(40, 20, 80, .2);
+  --scrim: rgba(17, 10, 28, .55);
+  --net: 91, 43, 196;
+  --net-node: 120, 160, 20;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #110d18; --surface: #1a1424; --surface-2: #241c31;
+    --ink: #ebe6f3; --ink-2: #c9c0d8; --ink-3: #a499b5;
+    --border: rgba(255, 255, 255, .09); --border-2: rgba(255, 255, 255, .18);
+    --brand: #b89cff; --on-brand: #1a0b3d; --brand-soft: rgba(184, 156, 255, .13);
+    --accent: #c9e86a; --on-accent: #1a1a08; --highlight: rgba(201, 232, 106, .24); --live: #a8e85a;
+    --bar-bg: rgba(17, 13, 24, .84);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, .6); --scrim: rgba(0, 0, 0, .7);
+    --net: 184, 156, 255;
+    --net-node: 201, 232, 106;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #110d18; --surface: #1a1424; --surface-2: #241c31;
+  --ink: #ebe6f3; --ink-2: #c9c0d8; --ink-3: #a499b5;
+  --border: rgba(255, 255, 255, .09); --border-2: rgba(255, 255, 255, .18);
+  --brand: #b89cff; --on-brand: #1a0b3d; --brand-soft: rgba(184, 156, 255, .13);
+  --accent: #c9e86a; --on-accent: #1a1a08; --highlight: rgba(201, 232, 106, .24); --live: #a8e85a;
+  --bar-bg: rgba(17, 13, 24, .84);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, .6); --scrim: rgba(0, 0, 0, .7);
+  --net: 184, 156, 255;
+  --net-node: 201, 232, 106;
+  color-scheme: dark;
+}
+
+/* ---------- Alto contraste (WCAG AAA, 7:1) ---------- */
+:root[data-contrast="high"] {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #ffffff;
+  --ink: #000000; --ink-2: #000000; --ink-3: #1a1a1a;
+  --border: #000000; --border-2: #000000; --border-w: 2px;
+  --brand: #3d0f9e; --on-brand: #ffffff; --brand-soft: #efe8ff;
+  --accent: #d8ff5a; --on-accent: #000000; --highlight: #d8ff5a; --live: #1f5200;
+  --bar-bg: #ffffff; --shadow: none; --shadow-lg: 0 0 0 2px #000;
+  --focus: #000000;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="high"]:not([data-theme="light"]) {
+    --bg: #000000; --surface: #000000; --surface-2: #000000;
+    --ink: #ffffff; --ink-2: #ffffff; --ink-3: #f0f0f0;
+    --border: #ffffff; --border-2: #ffffff;
+    --brand: #d6c6ff; --on-brand: #000000; --brand-soft: #1f0f45;
+    --accent: #e4ff7a; --highlight: #3a4410; --live: #c4ff7a; --bar-bg: #000000; --shadow-lg: 0 0 0 2px #fff;
+    --focus: #e4ff7a;
+    color-scheme: dark;
+  }
+}
+:root[data-contrast="high"][data-theme="dark"] {
+  --bg: #000000; --surface: #000000; --surface-2: #000000;
+  --ink: #ffffff; --ink-2: #ffffff; --ink-3: #f0f0f0;
+  --border: #ffffff; --border-2: #ffffff;
+  --brand: #d6c6ff; --on-brand: #000000; --brand-soft: #1f0f45;
+  --accent: #e4ff7a; --highlight: #3a4410; --live: #c4ff7a; --bar-bg: #000000; --shadow-lg: 0 0 0 2px #fff;
+  --focus: #e4ff7a;
+  color-scheme: dark;
+}
+
+/* ---------- Preferências de leitura ---------- */
+:root { font-size: calc(100% * var(--scale, 1)); }
+:root[data-font="legible"] { --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif; }
+
+/* ---------- Cores das áreas (trilha e filtros): violeta, verde-água, lima e magenta ---------- */
+:root { --area-ia: #6a35d6; --area-dados: #0b7466; --area-dev: #4a7300; --area-design: #b3266f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --area-ia: #b89cff; --area-dados: #5ed8c4; --area-dev: #c8f04a; --area-design: #ff8fc8; }
+}
+:root[data-theme="dark"] { --area-ia: #b89cff; --area-dados: #5ed8c4; --area-dev: #c8f04a; --area-design: #ff8fc8; }
+:root[data-contrast="high"] { --area-ia: var(--ink); --area-dados: var(--ink); --area-dev: var(--ink); --area-design: var(--ink); }

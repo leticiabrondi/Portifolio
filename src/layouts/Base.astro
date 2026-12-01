@@ -1,0 +1,75 @@
+---
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-ext-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-700.css';
+import '@fontsource/atkinson-hyperlegible/latin-ext-700.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import IconSprite from '../components/ui/IconSprite.astro';
+
+import { LANGS, LANG_META, pagePath, clientStrings, BASE, type Lang } from '../i18n';
+
+interface Props { title: string; description: string; lang: Lang; path?: string }
+const { title, description, lang, path = '' } = Astro.props;
+const base = BASE;
+const canonical = new URL(pagePath(lang, path), Astro.site).href;
+const ogImage = new URL(base + 'og.png', Astro.site).href;
+const alternates = LANGS.map((l) => ({ l, href: new URL(pagePath(l, path), Astro.site).href }));
+---
+<!doctype html>
+<html lang={LANG_META[lang].html}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="author" content="Letícia Brondi">
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content={LANG_META[lang].og}>
+  {alternates.map((a) => <link rel="alternate" hreflang={LANG_META[a.l].html} href={a.href} />)}
+  <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf8fd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#110d18" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Letícia">
+  <link rel="manifest" href={base + 'manifest.webmanifest'}>
+  <link rel="icon" href={base + 'icons/icon-32.png'} sizes="32x32">
+  <link rel="apple-touch-icon" href={base + 'icons/icon-180.png'}>
+  <!-- Aplica tema e preferências de acessibilidade antes da pintura -->
+  <script is:inline>
+    (function () {
+      var d = document.documentElement, p = {};
+      try { p = JSON.parse(localStorage.getItem('prefs') || '{}') || {}; } catch (e) {}
+      if (p.theme === 'light' || p.theme === 'dark') d.dataset.theme = p.theme;
+      if (p.contrast === 'high') d.dataset.contrast = 'high';
+      if (p.font === 'legible') d.dataset.font = 'legible';
+      if (p.spacing === 'wide') d.dataset.spacing = 'wide';
+      if (p.links === 'underline') d.dataset.links = 'underline';
+      if (p.motion === 'reduce') d.dataset.motion = 'reduce';
+      if (typeof p.scale === 'number') d.style.setProperty('--scale', String(p.scale));
+    })();
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Person', name: 'Letícia Brondi Carvalheiro',
+    jobTitle: 'Analista de Negócios · Pesquisadora de Iniciação Científica em IA Generativa', url: canonical,
+    sameAs: ['https://www.linkedin.com/in/leticiabrondi/', 'https://github.com/leticiabrondi'],
+    alumniOf: 'Instituto Federal de São Paulo (IFSP)'
+  })} />
+</head>
+<body>
+  <script type="application/json" id="i18n" set:html={JSON.stringify(clientStrings(lang))} />
+  <IconSprite />
+  <slot />
+</body>
+</html>

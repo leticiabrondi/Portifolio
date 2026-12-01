@@ -1,0 +1,81 @@
+---
+import { content } from '../../data';
+import { useT, cvFile, BASE, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const { profile } = content(lang);
+const base = BASE;
+/* mailto já abre o app de e-mail com destinatário, assunto e saudação: a pessoa só escreve a mensagem */
+const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(t.mailBody)}`;
+const socials = [
+  { href: profile.links.linkedin, label: 'LinkedIn', icon: 'linkedin' },
+  { href: profile.links.github, label: 'GitHub', icon: 'github' },
+  ...(profile.links.lattes ? [{ href: profile.links.lattes, label: t.lattes, icon: 'cap' }] : [])
+];
+---
+<section class="section" id="contato" aria-labelledby="contato-title">
+  <div class="container">
+    <div class="box" data-tour="contato">
+      <div class="intro">
+        <p class="kicker">{t.navContact}</p>
+        <h2 id="contato-title">{t.contactTitle}</h2>
+        <p class="lead">{t.contactLead}</p>
+      </div>
+      <div class="actions">
+      <div class="email">
+        <a class="btn btn--primary btn--write" href={mailto}><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>{t.writeEmail}</a>
+        <button class="copy" type="button" data-copy={profile.email}>
+          <svg class="i" aria-hidden="true"><use href="#i-copy" /></svg>
+          <span class="copy-txt"><span class="copy-label">{t.copyEmail}</span><span class="copy-addr">{profile.email}</span></span>
+        </button>
+      </div>
+      <ul class="socials">
+        {socials.map((s) => (
+          <li><a href={s.href} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href={`#i-${s.icon}`} /></svg>{s.label}<span class="sr-only">{t.newTab}</span></a></li>
+        ))}
+        <li><a href={base + cvFile(lang)} download><svg class="i" aria-hidden="true"><use href="#i-download" /></svg>{t.cvPdf}</a></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  import { initCopy } from '../../scripts/ui';
+  initCopy();
+</script>
+
+<style>
+  .box { padding: clamp(1.5rem, 6vw, 4rem); border-radius: calc(var(--r-lg) + 8px); background: var(--brand); color: var(--on-brand); display: grid; gap: var(--s4); justify-items: start; }
+  .intro, .actions { display: grid; gap: var(--s4); min-width: 0; }
+  .actions { justify-self: stretch; }
+  .box .kicker { color: var(--on-brand); opacity: .85; }
+  h2 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -.03em; }
+  .lead { max-width: 55ch; font-size: 1.0625rem; opacity: .92; }
+  .email { display: grid; gap: var(--s3); margin-top: var(--s2); }
+  .btn--write { justify-content: center; min-height: 52px; font-size: 1.02rem; }
+  /* Um botão só, com rótulo e endereço dentro: nada de texto solto fora do botão. */
+  .copy { width: 100%; display: flex; align-items: center; justify-content: center; gap: var(--s3); min-height: 56px; padding: var(--s2) var(--s4); border-radius: var(--r-pill); background: transparent; color: var(--on-brand); border: var(--border-w) solid color-mix(in srgb, var(--on-brand) 45%, transparent); text-align: left; }
+  .copy:hover { background: color-mix(in srgb, var(--on-brand) 12%, transparent); }
+  .copy .i { width: 18px; height: 18px; flex: none; }
+  .copy-txt { display: grid; min-width: 0; line-height: 1.25; }
+  .copy-label { font-weight: 650; font-size: var(--t-sm); }
+  .copy-addr { font-size: var(--t-sm); overflow-wrap: anywhere; }
+  .email .btn--primary { background: var(--on-brand); color: var(--brand); }
+  .socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .socials li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .socials a { width: 100%; display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-pill); text-decoration: none; color: var(--on-brand); border: var(--border-w) solid color-mix(in srgb, var(--on-brand) 35%, transparent); font-weight: 550; }
+  .socials a:hover { background: color-mix(in srgb, var(--on-brand) 12%, transparent); }
+  .box :focus-visible { outline-color: var(--on-brand); }
+  .toast { position: fixed; left: 50%; z-index: 95; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; padding: 10px 18px; border-radius: var(--r-pill); background: var(--ink); color: var(--bg); font-weight: 650; transition: opacity .25s, transform .25s var(--ease); }
+  :global(.toast.is-on) { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 899.98px) { .toast { bottom: calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom)); } }
+  @media (max-width: 479.98px) { .socials { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 599.98px) { .email .btn { width: 100%; } }
+  @media (min-width: 1024px) {
+    .box { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s7); justify-items: stretch; }
+    .email { margin-top: 0; }
+  }
+</style>

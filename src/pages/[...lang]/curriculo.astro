@@ -1,0 +1,210 @@
+---
+/* Currículo para impressão. O PDF é gerado a partir desta página no build
+   (scripts/build-cv.mjs), então site e PDF nunca ficam diferentes. */
+import '@fontsource-variable/figtree';
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+import IconSprite from '../../components/ui/IconSprite.astro';
+import { content } from '../../data';
+import { cv as cvData } from '../../data/cv';
+import { loc } from '../../i18n';
+import { useT, fmtMonth, pagePath, cvFile, LANG_META, LANGS, BASE, type Lang } from '../../i18n';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: undefined }, props: { lang: 'pt' } },
+    { params: { lang: 'en' }, props: { lang: 'en' } },
+    { params: { lang: 'es' }, props: { lang: 'es' } }
+  ];
+}
+const { lang } = Astro.props as { lang: Lang };
+const t = useT(lang);
+const { profile, research, experience, education, courses, projects } = content(lang);
+const base = BASE;
+const fmt = (ym: string) => fmtMonth(ym, lang);
+const cv = loc<any>(cvData as never, lang);
+const simad = projects.find((p) => p.id === 'simad')!;
+const [first, ...rest] = profile.fullName.split(' ');
+const site = profile.links.site.replace('https://', '').replace(/\/$/, '');
+---
+<!doctype html>
+<html lang={LANG_META[lang].html}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{t.cv} · {profile.name}</title>
+  <meta name="description" content={`${t.cvOf} ${profile.fullName}.`}>
+  <link rel="icon" href={base + 'icons/icon-32.png'} sizes="32x32">
+</head>
+<body>
+  <IconSprite />
+  <!-- Barra no mesmo estilo do topo do site: marca, idiomas e ação principal. Some na impressão e no PDF. -->
+  <header class="bar">
+    <div class="bar__in">
+      <a class="brand" href={pagePath(lang)}><span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#logo" /></svg></span><span class="brand__back"><svg class="i flip" aria-hidden="true"><use href="#i-arrow" /></svg>{t.cvBack.replace('← ', '')}</span></a>
+      <nav class="bar__actions" aria-label={t.cvActions}>
+        <ul class="langs-sw" aria-label={t.langLabel}>
+          {LANGS.map((l) => <li><a href={pagePath(l, 'curriculo/')} hreflang={LANG_META[l].html} lang={LANG_META[l].html} aria-current={l === lang ? 'page' : undefined}>{LANG_META[l].short}</a></li>)}
+        </ul>
+        <a class="dl" href={base + cvFile(lang)} download><svg class="i" aria-hidden="true"><use href="#i-download" /></svg>{t.cvDownload}</a>
+      </nav>
+    </div>
+  </header>
+  <main class="page">
+    <header>
+      <div class="id">
+        <p class="kicker">{cv.kicker}</p>
+        <h1>{first} <span>{rest[0]}</span> {rest.slice(1).join(' ')}</h1>
+        <p class="headline" set:html={cv.headline} />
+        <p class="loc">{profile.location} · {profile.availability}</p>
+      </div>
+      <ul class="contact">
+        <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+        <li><a href={profile.links.linkedin}>linkedin.com/in/leticiabrondi</a></li>
+        <li><a href={profile.links.github}>github.com/leticiabrondi</a></li>
+        <li><a href={profile.links.site}>{site}</a></li>
+        <li><a href={profile.links.lattes}>{t.lattes}</a></li>
+      </ul>
+    </header>
+
+    <h2>{cv.sections.profile}</h2>
+    <p class="box" set:html={cv.profile} />
+
+    <h2>{cv.sections.stack}</h2>
+    <div class="stack">
+      {cv.stack.map((g: any) => (
+        <div class="sgroup"><h3>{g.title}</h3><ul class="chips">{g.items.map((i: string) => <li>{i}</li>)}</ul></div>
+      ))}
+    </div>
+
+    <h2>{cv.sections.research}</h2>
+    <div class="item highlight">
+      <div class="head"><h3>{research.subtitle}</h3><span class="when">{t.cvOngoing}</span></div>
+      <p class="org">{t.ic} · {t.fundingBadge} · {research.institution} · {t.advisor}: {research.advisor}</p>
+      <p class="txt">{research.cvText}</p>
+      <ul class="chips">{research.areas.map((a) => <li>{a}</li>)}</ul>
+    </div>
+
+    <h2>{cv.sections.exp}</h2>
+    {experience.map((e) => (
+      <div class="item">
+        <div class="head"><h3>{e.role}</h3><span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : t.present}</span></div>
+        <p class="org"><b>{e.org}</b>{e.team ? ` · ${e.team}` : ''}</p>
+        <p class="txt">{e.summary}</p>
+        <ul class="pts">{e.points.map((p) => <li>{p}</li>)}</ul>
+        <ul class="chips">{e.tags.map((tg) => <li>{tg}</li>)}</ul>
+      </div>
+    ))}
+
+    <h2>{cv.sections.project}</h2>
+    <div class="item">
+      <div class="head"><h3>SIMAD · {t.mainProject}</h3><span class="when">{simad.year}</span></div>
+      <p class="txt">{simad.summary} {simad.role}</p>
+      <ul class="chips">{simad.tags.map((tg) => <li>{tg}</li>)}</ul>
+    </div>
+
+    <section class="keep">
+    <h2>{cv.sections.track}</h2>
+    <div class="box track"><h3>{cv.trackTitle}</h3><p>{cv.trackText}</p></div>
+    <ul class="courses">
+      {courses.map((c) => <li><span class="cmeta">{c.issuer}{c.hours ? ` · ${c.hours}h` : ''} · {c.year}</span><b>{c.name}</b></li>)}
+    </ul>
+    </section>
+
+    <h2>{cv.sections.edu}</h2>
+    {education.map((e) => (
+      <div class="item">
+        <div class="head"><h3>{e.title}</h3><span class="when">{e.period}</span></div>
+        <p class="org">{e.org}</p>
+      </div>
+    ))}
+
+    <div class="cols">
+      <section>
+        <h2>{cv.sections.langs}</h2>
+        <ul class="langs">{profile.languages.map((l) => <li><b>{l.name}</b><span>{l.level}</span></li>)}</ul>
+      </section>
+      <section>
+        <h2>{cv.sections.soft}</h2>
+        <ul class="chips">{cv.soft.map((x: string) => <li>{x}</li>)}</ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+
+<style is:global>
+  /* Estrutura do currículo original da Letícia, em versão clara (imprime bem e lê bem em sistemas de triagem). */
+  :root { --ink: #1d1529; --ink-2: #463d55; --ink-3: #5f5670; --brand: #5b2bc4; --soft: #f4f0fc; --line: #e4def0; color-scheme: light; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #efecf5; color: var(--ink); font: 400 9.3pt/1.4 'Figtree Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  body { background: #faf8fd; }
+  .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .flip { transform: scaleX(-1); }
+  .bar { position: sticky; top: 0; z-index: 5; background: rgba(250, 248, 253, .88); -webkit-backdrop-filter: saturate(1.5) blur(16px); backdrop-filter: saturate(1.5) blur(16px); border-bottom: 1px solid rgba(29, 21, 41, .08); }
+  .bar__in { max-width: 210mm; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 650; font-size: 15px; }
+  .brand__mark { display: grid; place-items: center; width: 30px; height: 38px; color: var(--brand); --node: #c8f04a; --halo: #faf8fd; }
+  .brand__mark svg { width: 30px; height: 38px; }
+  .brand__back { display: inline-flex; align-items: center; gap: 6px; }
+  .brand:hover .brand__back { color: var(--brand); }
+  .bar__actions { display: flex; align-items: center; gap: 10px; }
+  .langs-sw { list-style: none; padding: 3px; display: flex; gap: 2px; border: 1px solid rgba(29, 21, 41, .18); border-radius: 999px; }
+  .langs-sw a { display: grid; place-items: center; min-width: 36px; min-height: 36px; border-radius: 999px; font: 600 12px 'JetBrains Mono', ui-monospace, monospace; color: var(--ink-2); text-decoration: none; }
+  .langs-sw a[aria-current="page"] { background: var(--ink); color: #fff; }
+  .dl { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--brand); color: #fff; font: 650 15px 'Figtree Variable', sans-serif; text-decoration: none; }
+  .dl:hover { background: #4a1fae; }
+  a:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+  @media screen and (max-width: 520px) { .brand__back { font-size: 0; gap: 0; } .brand__back .i { display: none; } .dl { padding: 0 14px; } }
+  .page { width: 210mm; min-height: 297mm; margin: 24px auto 40px; background: #fff; padding: 11mm 13mm 10mm; border: 1px solid rgba(29, 21, 41, .08); border-radius: 16px; box-shadow: 0 1px 2px rgba(29, 21, 41, .05), 0 10px 30px rgba(60, 30, 120, .08); }
+  header { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: start; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+  .kicker { font: 600 7.6pt 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  h1 { font-family: 'Bricolage Grotesque Variable', 'Figtree Variable', sans-serif; font-size: 24pt; font-weight: 750; letter-spacing: -.03em; line-height: 1.05; margin-top: 3px; }
+  h1 span { color: var(--brand); }
+  .headline { margin-top: 6px; color: var(--ink-2); max-width: 118mm; }
+  .headline b, .box b { color: var(--ink); font-weight: 700; }
+  .loc { display: inline-block; margin-top: 7px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 8.4pt; color: var(--ink-2); }
+  .contact { list-style: none; padding: 0; text-align: right; font: 400 8.2pt/1.75 'JetBrains Mono', ui-monospace, monospace; color: var(--ink-2); }
+  .contact a { color: inherit; text-decoration: none; }
+  h2 { display: flex; align-items: center; gap: 8px; font: 700 7.8pt 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--brand); margin: 11px 0 5px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h3 { font-size: 10pt; font-weight: 700; }
+  .box { padding: 7px 11px; border-left: 3px solid var(--brand); background: var(--soft); color: var(--ink-2); border-radius: 0 6px 6px 0; }
+  .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .sgroup { border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px 6px; break-inside: avoid; }
+  .sgroup h3 { font: 700 7pt 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+  .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
+  .sgroup .chips { margin-top: 0; }
+  .chips li { padding: 0 6px; border: 1px solid var(--line); border-radius: 4px; font-size: 8pt; line-height: 1.6; color: var(--ink-2); background: #fff; }
+  .item { margin-bottom: 7px; break-inside: avoid; }
+  .keep { break-inside: avoid; }
+  h2 { break-after: avoid; }
+  .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .when { font: 500 7.8pt 'JetBrains Mono', ui-monospace, monospace; color: var(--ink-3); white-space: nowrap; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; }
+  .org { color: var(--ink-2); margin-top: 1px; }
+  .org b { color: var(--ink); }
+  .txt { color: var(--ink-2); margin-top: 2px; }
+  .pts { padding-left: 1.1em; color: var(--ink-2); margin-top: 2px; }
+  .highlight { border-left: 3px solid var(--brand); padding: 6px 10px; background: var(--soft); border-radius: 0 6px 6px 0; }
+  .track h3 { color: var(--ink); margin-bottom: 1px; }
+  .courses { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin-top: 6px; }
+  .courses li { display: grid; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; break-inside: avoid; }
+  .cmeta { font: 500 7.2pt 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); }
+  .courses b { font-weight: 600; font-size: 8.8pt; }
+  .cols { display: grid; grid-template-columns: 1fr 1.4fr; gap: 0 18px; break-inside: avoid; }
+  .langs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .langs li { display: grid; border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+  .langs span { font: 500 7.6pt 'JetBrains Mono', ui-monospace, monospace; color: var(--ink-3); }
+  @media screen and (max-width: 820px) {
+    /* Na tela do celular, o texto em pt (pensado para A4) fica pequeno: amplia o conteúdo para ~12px no mínimo. */
+    .page { width: auto; min-height: 0; margin: 16px; padding: 20px; zoom: 1.15; }
+    header, .cols { grid-template-columns: 1fr; } .contact { text-align: left; }
+    .stack, .courses { grid-template-columns: 1fr; } .langs { grid-template-columns: 1fr 1fr 1fr; }
+    .head { flex-wrap: wrap; gap: 2px 12px; }
+  }
+  @media screen { .contact { line-height: 2.2; } .contact a { display: inline-block; min-height: 24px; } }
+  @page { size: A4; margin: 10mm 0; }
+  @page :first { margin-top: 0; }
+  @media print { body { background: #fff; } .bar, svg[aria-hidden][width="0"] { display: none; } .page { margin: 0; box-shadow: none; border: 0; border-radius: 0; padding-top: 0; padding-bottom: 0; } .page > header { padding-top: 11mm; } }
+</style>

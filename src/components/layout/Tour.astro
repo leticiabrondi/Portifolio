@@ -1,0 +1,78 @@
+---
+/* Tour guiado opcional de 4 passos. Convite aparece só na primeira visita. */
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<div class="invite" id="tourInvite" role="region" aria-label={t.tourInvite} hidden>
+  <p><strong>{t.tourFirst}</strong> {t.tourPitch}</p>
+  <div class="invite__actions">
+    <button class="btn btn--primary btn--sm" type="button" data-tour-start>{t.tourStart}</button>
+    <button class="btn btn--ghost btn--sm" type="button" id="tourDismiss">{t.tourLater}</button>
+  </div>
+</div>
+
+<div class="tour" id="tour" hidden>
+  <div class="tour__spot" id="tourSpot" aria-hidden="true"></div>
+  <div class="tour__pop" id="tourPop" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <p class="tour__step" id="tourStep"></p>
+    <h2 class="tour__title" id="tourTitle"></h2>
+    <p class="tour__text" id="tourText"></p>
+    <div class="tour__actions">
+      <button class="btn btn--ghost btn--sm" type="button" id="tourSkip">{t.tourSkip}</button>
+      <span class="spacer"></span>
+      <button class="btn btn--ghost btn--sm" type="button" id="tourPrev">{t.tourPrev}</button>
+      <button class="btn btn--primary btn--sm" type="button" id="tourNext">{t.tourNext}</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initTour } from '../../scripts/tour';
+  initTour();
+</script>
+
+<style>
+  .tour { position: fixed; inset: 0; z-index: 90; }
+  .tour__spot {
+    position: fixed; border-radius: 20px; pointer-events: none;
+    box-shadow: 0 0 0 4px var(--accent), 0 0 0 200vmax var(--scrim);
+    transition: all .45s var(--ease);
+  }
+  /* Superfície invertida (figura e fundo): o balão é escuro com texto claro, o oposto da página,
+     então nunca se confunde com o conteúdo atrás. O lima liga o balão ao anel de destaque. */
+  .tour__pop {
+    --tp-bg: #1d1529; --tp-ink: #ffffff; --tp-ink-2: #ddd5ec; --tp-line: rgba(255, 255, 255, .28);
+    position: fixed; z-index: 91; width: min(360px, calc(100% - 32px)); padding: var(--s5);
+    border-radius: var(--r-lg); background: var(--tp-bg); color: var(--tp-ink);
+    border: var(--border-w) solid var(--tp-line); border-top: 4px solid var(--accent);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .45);
+    transition: top .45s var(--ease), left .45s var(--ease);
+  }
+  /* No tema escuro a inversão vira um balão claro sobre a página escura */
+  :global(:root[data-theme="dark"]) .tour__pop { --tp-bg: #f4f0fa; --tp-ink: #1d1529; --tp-ink-2: #463b58; --tp-line: rgba(29, 21, 41, .28); --tp-step: #5b2bc4; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .tour__pop { --tp-bg: #f4f0fa; --tp-ink: #1d1529; --tp-ink-2: #463b58; --tp-line: rgba(29, 21, 41, .28); --tp-step: #5b2bc4; }
+  }
+  .tour__pop .btn--ghost:hover { border-color: var(--tp-step, var(--accent)); color: var(--tp-step, var(--accent)); }
+  :global(:root[data-contrast="high"]) .tour__pop { --tp-bg: #000000; --tp-ink: #ffffff; --tp-ink-2: #ffffff; --tp-line: #ffffff; --tp-step: var(--accent); }
+  .tour__step { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--tp-step, var(--accent)); }
+  .tour__title { font-size: var(--t-lg); margin: var(--s1) 0 var(--s2); color: var(--tp-ink); }
+  .tour__text { color: var(--tp-ink-2); line-height: 1.55; }
+  .tour__pop .btn--ghost { background: transparent; color: var(--tp-ink); border-color: var(--tp-line); }
+  .tour__pop .btn--primary { background: var(--accent); color: var(--on-accent); }
+  .tour__pop :focus-visible { outline-color: var(--accent); }
+  .tour__actions { display: flex; gap: var(--s2); margin-top: var(--s4); align-items: center; }
+  .spacer { flex: 1; }
+  .invite {
+    position: fixed; z-index: 50; right: 20px; bottom: 20px; width: min(360px, calc(100% - 20px));
+    padding: var(--s4) var(--s5); border-radius: var(--r-lg); background: var(--surface);
+    border: var(--border-w) solid var(--border-2); box-shadow: var(--shadow-lg); color: var(--ink-2);
+  }
+  .invite__actions { display: flex; gap: var(--s2); margin-top: var(--s3); }
+  @media (max-width: 899.98px) {
+    .invite { left: 10px; right: 10px; width: auto; bottom: calc(var(--tabbar-h) + 24px + env(safe-area-inset-bottom)); }
+    .tour__pop { left: 0 !important; right: 0; bottom: 0; top: auto !important; width: 100%; border-radius: 26px 26px 0 0; padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom)); }
+  }
+</style>
