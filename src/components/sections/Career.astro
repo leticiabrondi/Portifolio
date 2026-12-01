@@ -38,8 +38,11 @@ const tabs = [
               </div>
               <p class="org">{e.org}{e.team ? ` · ${e.team}` : ''}</p>
               <p class="summary">{e.summary}</p>
-              <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
-              <ul class="tags" aria-label={t.toolsSkills}>{e.tags.map((t) => <li>{t}</li>)}</ul>
+              {e.end && <button class="more-btn" type="button" aria-expanded="false" aria-controls={`job-more-${e.id}`} data-job-more><span>{t.jobMore}</span><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></button>}
+              <div class="job-more" id={`job-more-${e.id}`}>
+                <ul class="points">{e.points.map((p) => <li>{p}</li>)}</ul>
+                <ul class="tags" aria-label={t.toolsSkills}>{e.tags.map((t) => <li>{t}</li>)}</ul>
+              </div>
             </li>
           ))}
         </ol>
@@ -86,6 +89,14 @@ const tabs = [
 <script>
   import { initCareerTabs } from '../../scripts/career';
   initCareerTabs();
+  /* Celular: experiências anteriores mostram só o resumo; o botão abre atividades e ferramentas. */
+  document.querySelectorAll<HTMLButtonElement>('[data-job-more]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      b.closest('.job')?.classList.toggle('is-open', open);
+    })
+  );
 </script>
 
 <style>
@@ -117,6 +128,14 @@ const tabs = [
   .org { color: var(--brand); font-weight: 650; font-size: .95rem; }
   .summary { color: var(--ink); }
   .points { display: grid; gap: var(--s1); padding-left: 1.2em; list-style: disc; color: var(--ink-2); font-size: .95rem; margin-bottom: var(--s2); }
+  .job-more { display: grid; gap: var(--s2); }
+  .more-btn { display: none; }
+  @media (max-width: 899.98px) {
+    .job:not(.now):not(.is-open) .job-more { display: none; }
+    .more-btn { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-pill); border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--brand); font-weight: 650; font-size: var(--t-sm); }
+    .more-btn .i { width: 16px; height: 16px; transform: rotate(90deg); transition: transform .2s var(--ease); }
+    .more-btn[aria-expanded="true"] .i { transform: rotate(-90deg); }
+  }
   .edu { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
   .edu-list { display: grid; gap: var(--s3); }
   .edu-item { position: relative; display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface); border: var(--border-w) solid var(--border); }

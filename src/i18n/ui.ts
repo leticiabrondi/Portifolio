@@ -154,6 +154,7 @@ export const ui = {
   tabTrail: { pt: 'Trilha e habilidades', en: 'Path and skills', es: 'Ruta y habilidades' },
   tabEdu: { pt: 'Formação', en: 'Education', es: 'Formación' },
   present: { pt: 'atual', en: 'present', es: 'actual' },
+  jobMore: { pt: 'Ver atividades e ferramentas', en: 'See activities and tools', es: 'Ver actividades y herramientas' },
   currentJob: { pt: 'Atual', en: 'Current', es: 'Actual' },
   toolsSkills: { pt: 'Ferramentas e competências', en: 'Tools and skills', es: 'Herramientas y competencias' },
   languages: { pt: 'Idiomas', en: 'Languages', es: 'Idiomas' },

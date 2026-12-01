@@ -83,3 +83,14 @@ main:focus, section:focus { outline: none; }
 :root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
   animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
 }
+
+/* Barra de rolagem na identidade do site: trilho discreto, polegar violeta com pontas arredondadas.
+   Chrome/Safari/Edge usam ::-webkit-scrollbar (permite arredondar); o Firefox só aceita cor e espessura. */
+:root { --sb-thumb: color-mix(in srgb, var(--brand) 55%, var(--surface)); --sb-thumb-hover: var(--brand); --sb-track: transparent; }
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: var(--sb-track); }
+::-webkit-scrollbar-thumb { background: var(--sb-thumb); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; min-height: 40px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sb-thumb-hover); background-clip: padding-box; }
+::-webkit-scrollbar-corner { background: transparent; }
+@supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: var(--sb-thumb) var(--sb-track); } }
+:root[data-contrast="high"] { --sb-thumb: var(--ink); --sb-thumb-hover: var(--ink); }

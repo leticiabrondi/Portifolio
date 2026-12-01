@@ -31,6 +31,11 @@ const simad = projects.find((p) => p.id === 'simad')!;
         </dl>
       </div>
 
+      <!-- Desktop: as duas respostas já visíveis lado a lado (curtas, há espaço). Celular: sanfona, uma de cada vez. -->
+      <div class="faq-open">
+        <div><h3>{t.whatIsPv}</h3><p>{t.whatIsPvText}</p></div>
+        <div><h3>{t.whatIsUnder}</h3><p>{t.whatIsUnderText}</p></div>
+      </div>
       <div class="faq">
         <details>
           <summary>{t.whatIsPv}</summary>
@@ -102,6 +107,12 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .meta dt { font-size: var(--t-sm); color: var(--ink-3); }
   .meta dd { font-weight: 650; }
   .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
+  .faq-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+  .faq-open > div { padding: var(--s4); border-radius: var(--r); border: var(--border-w) solid var(--border-2); }
+  .faq-open h3 { font-size: 1rem; margin-bottom: var(--s2); }
+  .faq-open p { color: var(--ink-2); }
+  @media (min-width: 900px) { .faq { display: none; } }
+  @media (max-width: 899.98px) { .faq-open { display: none; } }
   details { border-radius: var(--r); border: var(--border-w) solid var(--border-2); }
   @media (max-width: 899.98px) { .faq { grid-template-columns: minmax(0, 1fr); } }
   summary { cursor: pointer; padding: var(--s3) var(--s4); font-weight: 650; min-height: 48px; display: flex; align-items: center; }
@@ -132,5 +143,13 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .mp-pitch { color: var(--ink-2); max-width: 68ch; }
   @media (max-width: 1100px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 899.98px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* Celular: etapas viram uma linha do tempo compacta (ícone à esquerda, sem caixa), o que corta a rolagem sem esconder conteúdo. */
+  @media (max-width: 599.98px) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s3); padding: 0 0 var(--s4); background: none; border: 0; border-radius: 0; position: relative; }
+    .steps li:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--border-2); }
+    .steps .icon { grid-row: span 2; margin: 0; }
+    .steps h3 { align-self: center; margin: 0; padding-top: 10px; }
+  }
   @media (max-width: 480px) { .steps { grid-template-columns: minmax(0, 1fr); } .card { padding: var(--s5) var(--s4) var(--s5) var(--s5); } }
 </style>
