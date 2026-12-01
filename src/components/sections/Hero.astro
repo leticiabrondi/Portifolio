@@ -19,7 +19,6 @@ const facts = [
   <canvas class="hero__net" id="heroNet" aria-hidden="true"></canvas>
   <div class="container grid">
     <div class="intro">
-      <p class="status"><span class="dot" aria-hidden="true"></span>{profile.availability}</p>
       <div class="id">
         <span class="photo-wrap">
           <img class="photo" src={base + 'img/leticia.webp'} alt={t.photoAlt} width="640" height="640" fetchpriority="high" />
@@ -39,7 +38,10 @@ const facts = [
     </div>
 
     <aside class="snapshot" aria-labelledby="snap-title" data-tour="snapshot">
-      <h2 id="snap-title">{t.snapTitle}</h2>
+      <div class="snap-head">
+        <h2 id="snap-title">{t.snapTitle}</h2>
+        <p class="status"><span class="dot" aria-hidden="true"></span>{profile.availability}</p>
+      </div>
       <dl>
         {facts.map((f) => (
           <div>
@@ -77,10 +79,9 @@ const facts = [
   :global(:root[data-contrast="high"]) .hero__net { display: none; }
   .grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
   .intro { display: grid; gap: var(--s5); justify-items: start; }
-  .status {
-    display: inline-flex; align-items: center; gap: var(--s2); padding: 6px 14px 6px 12px; border-radius: var(--r-pill);
-    background: var(--surface); border: var(--border-w) solid var(--border-2); font-size: var(--t-sm); font-weight: 550; color: var(--ink-2);
-  }
+  /* Disponibilidade é um estado, não uma ação: texto com ponto verde no topo do Resumo, sem forma de botão. */
+  .snap-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s1) var(--s3); }
+  .status { display: inline-flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
   .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--live); flex: none; }
   .id { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 1.5rem); }
   .photo-wrap { position: relative; flex: none; }

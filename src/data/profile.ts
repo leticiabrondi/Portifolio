@@ -13,7 +13,7 @@ export const profile: Localize<Profile> = {
   },
 
   location: { pt: 'Zona Oeste de SP · híbrido ou remoto', en: 'São Paulo (West), Brazil · hybrid or remote', es: 'Zona Oeste de São Paulo · híbrido o remoto' },
-  availability: { pt: 'Disponível para vagas júnior', en: 'Available for junior roles', es: 'Disponible para puestos junior' },
+  availability: { pt: 'Aberta a estágio e júnior', en: 'Open to internships and junior roles', es: 'Abierta a pasantías y puestos junior' },
   email: 'leticiabrondi06@gmail.com',
   links: {
     linkedin: 'https://www.linkedin.com/in/leticiabrondi/',
