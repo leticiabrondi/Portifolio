@@ -8,6 +8,7 @@ const t = useT(Astro.props.lang);
   <div class="lb-inner">
     <div class="lb-bar">
       <p class="lb-count" data-lb-count aria-live="polite"></p>
+      <a class="lb-full" data-lb-full href="#" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-external" /></svg>{t.fullSize}<span class="sr-only">{t.newTab}</span></a>
       <button class="icon-btn lb-close" type="button" data-lb-close aria-label={t.closeImage}><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
     </div>
     <figure class="lb-fig">
@@ -32,7 +33,10 @@ const t = useT(Astro.props.lang);
   .lightbox::backdrop { background: color-mix(in srgb, #0b0710 82%, transparent); }
   .lb-inner { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
   .lb-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s3) var(--s3) var(--s5); border-bottom: var(--border-w) solid var(--border); }
-  .lb-count { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-2); }
+  .lb-full { margin-left: auto; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 var(--s3); border-radius: var(--r-pill); color: var(--brand); font-weight: 650; font-size: var(--t-sm); text-decoration: none; }
+  .lb-full:hover { background: var(--brand-soft); }
+  .lb-full .i { width: 16px; height: 16px; }
+  .lb-count { white-space: nowrap; font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-2); }
   .lb-fig { display: grid; grid-template-rows: minmax(0, 1fr) 6.5rem; gap: var(--s3); padding: var(--s4) var(--s5) 0; min-height: 0; margin: 0; }
   .lb-stage { min-height: 0; display: grid; place-items: center; border-radius: var(--r); background: var(--surface-2); overflow: hidden; }
   .lb-stage img { width: 100%; height: 100%; object-fit: contain; }
@@ -43,5 +47,5 @@ const t = useT(Astro.props.lang);
   .lb-nav .icon-btn:disabled { opacity: .35; cursor: not-allowed; }
   .lb-nav .icon-btn[hidden] { display: inline-grid; visibility: hidden; }
   .flip { transform: scaleX(-1); }
-  @media (max-width: 599.98px) { .lb-fig { grid-template-rows: minmax(0, 1fr) 9rem; padding: var(--s3) var(--s3) 0; } }
+  @media (max-width: 599.98px) { .lb-stage { background: transparent !important; } .lb-fig { grid-template-rows: minmax(0, 1fr) 9rem; padding: var(--s3) var(--s3) 0; } }
 </style>

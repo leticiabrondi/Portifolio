@@ -6,45 +6,45 @@ export const projects: Localize<Project>[] = [
   {
     id: 'simad',
     name: 'SIMAD',
-    year: { pt: 'desde 2025', en: 'since 2025', es: 'desde 2025' },
-    kind: { pt: 'front-end · liderança', en: 'front-end · leadership', es: 'front-end · liderazgo' },
+    year: { pt: 'desde 2025', en: 'Since 2025', es: 'Desde 2025' },
+    kind: { pt: 'front-end · liderança', en: 'Front-end · leadership', es: 'Front-end · liderazgo' },
     areas: ['dev', 'design'],
     img: 'img/projects/simad.webp',
     gallery: [
       {
         src: 'img/projects/simad.webp',
         title: { pt: 'Página inicial', en: 'Home page', es: 'Página de inicio' },
-        caption: { pt: 'Tela inicial. Explica o que é o SIMAD e leva direto para avisar um problema ou ligar 199.', en: 'Home screen. Explains what SIMAD is and leads straight to reporting a problem or calling 199.', es: 'Pantalla inicial. Explica qué es el SIMAD y lleva directo a avisar un problema o llamar al 199.' },
+        caption: { pt: 'Explica o que é o SIMAD e leva direto para avisar um problema ou ligar 199.', en: 'Explains what SIMAD is and leads straight to reporting a problem or calling 199.', es: 'Explica qué es el SIMAD y lleva directo a avisar un problema o llamar al 199.' },
         alt: { pt: 'Página inicial do SIMAD: “Se algo estiver errado perto de você, avise a Defesa Civil.”, com o botão Avisar um problema e a ilustração de um farol.', en: 'SIMAD home page: “If something is wrong near you, tell Civil Defense.”, with the Report a problem button and a lighthouse illustration.', es: 'Página de inicio del SIMAD: “Si algo está mal cerca de ti, avisa a Defensa Civil.”, con el botón Avisar un problema y la ilustración de un faro.' }
       },
       {
         src: 'img/projects/simad-avisar.webp',
         title: { pt: 'Avisar um problema', en: 'Report a problem', es: 'Avisar un problema' },
-        caption: { pt: 'Avisar um problema. O morador escolhe o tipo, informa o local e envia, em 3 passos.', en: 'Report a problem. Residents pick the type, add the location and send it, in 3 steps.', es: 'Avisar un problema. El vecino elige el tipo, indica el lugar y envía, en 3 pasos.' },
+        caption: { pt: 'O morador escolhe o tipo, informa o local e envia, em 3 passos.', en: 'Residents pick the type, add the location and send it, in 3 steps.', es: 'El vecino elige el tipo, indica el lugar y envía, en 3 pasos.' },
         alt: { pt: 'Tela Avisar um problema, etapa 1 de 3, com alerta para ligar 199 e botões grandes para alagamento, deslizamento, árvore caída, casa ou muro em risco, vento forte e outro problema.', en: 'Report a problem screen, step 1 of 3, with a call-199 warning and large buttons for flooding, landslide, fallen tree, house or wall at risk, strong wind and other.', es: 'Pantalla Avisar un problema, paso 1 de 3, con aviso para llamar al 199 y botones grandes para inundación, deslizamiento, árbol caído, casa o muro en riesgo, viento fuerte y otro.' }
       },
       {
         src: 'img/projects/simad-plano.webp',
         title: { pt: 'Plano da família', en: 'Family plan', es: 'Plan de la familia' },
-        caption: { pt: 'Plano da família. Um passo a passo para a família se preparar antes de uma emergência.', en: 'Family plan. A step-by-step guide for families to get ready before an emergency.', es: 'Plan familiar. Un paso a paso para que la familia se prepare antes de una emergencia.' },
+        caption: { pt: 'Um passo a passo para a família se preparar antes de uma emergência.', en: 'A step-by-step guide for families to get ready before an emergency.', es: 'Un paso a paso para que la familia se prepare antes de una emergencia.' },
         alt: { pt: 'Tela Plano da minha família: aviso de que os dados ficam só no aparelho, barra de progresso e lista de itens de preparação, como guardar cópias dos documentos.', en: 'My family plan screen: a note that data stays on the device, a progress bar and a preparation checklist, such as keeping copies of documents.', es: 'Pantalla Plan de mi familia: aviso de que los datos quedan solo en el dispositivo, barra de progreso y lista de preparación, como guardar copias de los documentos.' }
       },
       {
         src: 'img/projects/simad-painel.webp',
         title: { pt: 'Painel do agente', en: 'Agent dashboard', es: 'Panel del agente' },
-        caption: { pt: 'Painel do agente. Mostra o que precisa de atenção agora e dá acesso rápido às ações do dia.', en: 'Agent dashboard. Shows what needs attention now and gives quick access to the day’s actions.', es: 'Panel del agente. Muestra lo que necesita atención ahora y da acceso rápido a las acciones del día.' },
+        caption: { pt: 'Mostra o que precisa de atenção agora e dá acesso rápido às ações do dia.', en: 'Shows what needs attention now and gives quick access to the day’s actions.', es: 'Muestra lo que necesita atención ahora y da acceso rápido a las acciones del día.' },
         alt: { pt: 'Painel do agente da Defesa Civil com o destaque Pede ação agora, filtro de período e indicadores de ocorrências.', en: 'Civil Defense agent dashboard with a Needs action now highlight, a period filter and report indicators.', es: 'Panel del agente de Defensa Civil con el destaque Requiere acción ahora, filtro de período e indicadores de ocurrencias.' }
       },
       {
         src: 'img/projects/simad-ocorrencias.webp',
         title: { pt: 'Ocorrências', en: 'Reports', es: 'Ocurrencias' },
-        caption: { pt: 'Ocorrências. A lista de casos recebidos, com busca e filtros para o agente organizar o atendimento. Dados desfocados.', en: 'Reports. The list of incoming cases, with search and filters so agents can organise the response. Data blurred.', es: 'Ocurrencias. La lista de casos recibidos, con búsqueda y filtros para organizar la atención. Datos difuminados.' },
+        caption: { pt: 'A lista de casos recebidos, com busca e filtros para o agente organizar o atendimento. Dados desfocados.', en: 'The list of incoming cases, with search and filters so agents can organise the response. Data blurred.', es: 'La lista de casos recibidos, con búsqueda y filtros para organizar la atención. Datos difuminados.' },
         alt: { pt: 'Lista de ocorrências com visões rápidas, busca, filtros de status e urgência e tabela com a prioridade de cada caso. Nomes e endereços estão desfocados.', en: 'Report list with quick views, search, status and urgency filters and a table with each case priority. Names and addresses are blurred.', es: 'Lista de ocurrencias con vistas rápidas, búsqueda, filtros de estado y urgencia y tabla con la prioridad de cada caso. Nombres y direcciones están difuminados.' }
       },
       {
         src: 'img/projects/simad-mapa.webp',
         title: { pt: 'Mapa de ocorrências', en: 'Report map', es: 'Mapa de ocurrencias' },
-        caption: { pt: 'Mapa. Mostra onde estão os casos na cidade e a urgência de cada um. Dados desfocados.', en: 'Map. Shows where cases are in the city and how urgent each one is. Data blurred.', es: 'Mapa. Muestra dónde están los casos en la ciudad y la urgencia de cada uno. Datos difuminados.' },
+        caption: { pt: 'Mostra onde estão os casos na cidade e a urgência de cada um. Dados desfocados.', en: 'Shows where cases are in the city and how urgent each one is. Data blurred.', es: 'Muestra dónde están los casos en la ciudad y la urgencia de cada uno. Datos difuminados.' },
         alt: { pt: 'Mapa de ocorrências com filtros de status, urgência e bairro e marcadores com formas diferentes por urgência. A lista lateral está desfocada.', en: 'Report map with status, urgency and neighbourhood filters and markers shaped by urgency. The side list is blurred.', es: 'Mapa de ocurrencias con filtros de estado, urgencia y barrio y marcadores con formas según la urgencia. La lista lateral está difuminada.' }
       }
     ],
@@ -82,7 +82,7 @@ export const projects: Localize<Project>[] = [
       {
         src: 'img/projects/read4you.webp',
         title: { pt: 'Identidade visual e prévia do README', en: 'Visual identity and README preview', es: 'Identidad visual y vista previa del README' },
-        caption: { pt: 'Guia de estilo. Cores, fontes e a prévia do README que a ferramenta gera.', en: 'Style guide. Colours, fonts and a preview of the README the tool generates.', es: 'Guía de estilo. Colores, fuentes y la vista previa del README que genera la herramienta.' },
+        caption: { pt: 'Cores, fontes e a prévia do README que a ferramenta gera.', en: 'Colours, fonts and a preview of the README the tool generates.', es: 'Colores, fuentes y la vista previa del README que genera la herramienta.' },
         alt: { pt: 'Página do READ4YOU.md com testes de fundo e fonte em verde e roxo e uma prévia em fundo escuro do README gerado.', en: 'READ4YOU.md page with background and font tests in green and purple and a dark preview of the generated README.', es: 'Página de READ4YOU.md con pruebas de fondo y fuente en verde y morado y una vista previa oscura del README generado.' }
       }
     ],
@@ -108,14 +108,14 @@ export const projects: Localize<Project>[] = [
     id: 'aurora',
     name: 'Aurora',
     year: '2025',
-    kind: { pt: 'arte generativa', en: 'generative art', es: 'arte generativo' },
+    kind: { pt: 'arte generativa', en: 'Generative art', es: 'Arte generativo' },
     areas: ['dev', 'design'],
     img: 'img/projects/aurora.webp',
     gallery: [
       {
         src: 'img/projects/aurora.webp',
         title: { pt: 'Escolha da emoção', en: 'Choosing an emotion', es: 'Elección de la emoción' },
-        caption: { pt: 'Tela principal. A pessoa escolhe a emoção do momento e a interface muda de cor e som.', en: 'Main screen. People pick how they feel and the interface changes colour and sound.', es: 'Pantalla principal. La persona elige la emoción del momento y la interfaz cambia de color y sonido.' },
+        caption: { pt: 'A pessoa escolhe a emoção do momento e a interface muda de cor e som.', en: 'People pick how they feel and the interface changes colour and sound.', es: 'La persona elige la emoción del momento y la interfaz cambia de color y sonido.' },
         alt: { pt: 'Tela do Aurora: cartão branco com o título Aurora, o texto “Escolha sua emoção do momento e se transforme.”, uma lista de emoções e o botão Transformar.', en: 'Aurora screen: white card with the title Aurora, the text “Choose your emotion and transform.”, an emotion list and the Transform button.', es: 'Pantalla de Aurora: tarjeta blanca con el título Aurora, el texto “Elige tu emoción del momento y transfórmate.”, una lista de emociones y el botón Transformar.' }
       }
     ],
@@ -149,7 +149,7 @@ export const projects: Localize<Project>[] = [
       {
         src: 'img/projects/suavemente.webp',
         title: { pt: 'Página inicial acolhedora', en: 'A welcoming home page', es: 'Página de inicio acogedora' },
-        caption: { pt: 'Página inicial. Apresenta o projeto com linguagem acolhedora e um convite para começar.', en: 'Home page. Introduces the project in a welcoming tone with an invitation to begin.', es: 'Página inicial. Presenta el proyecto con un lenguaje acogedor y una invitación para empezar.' },
+        caption: { pt: 'Apresenta o projeto com linguagem acolhedora e um convite para começar.', en: 'Introduces the project in a welcoming tone with an invitation to begin.', es: 'Presenta el proyecto con un lenguaje acogedor y una invitación para empezar.' },
         alt: { pt: 'Página inicial do Suave Mente com menu, o título “Seja bem-vindo!”, texto de boas-vindas, o botão Inicie a sua jornada e ilustrações de pessoas cuidando da mente.', en: 'Suave Mente home page with menu, the title “Welcome!”, a welcome text, the Start your journey button and illustrations of people caring for their minds.', es: 'Página de inicio de Suave Mente con menú, el título “¡Bienvenido!”, texto de bienvenida, el botón Inicia tu camino e ilustraciones de personas cuidando la mente.' }
       }
     ],
@@ -186,7 +186,7 @@ export const projects: Localize<Project>[] = [
       {
         src: 'img/projects/cardfolio.webp',
         title: { pt: 'Card de apresentação', en: 'Intro card', es: 'Tarjeta de presentación' },
-        caption: { pt: 'Cartão interativo. A pessoa escolhe uma área e vê as habilidades daquela área.', en: 'Interactive card. People pick an area and see the skills in it.', es: 'Tarjeta interactiva. La persona elige un área y ve las habilidades de esa área.' },
+        caption: { pt: 'A pessoa escolhe uma área e vê as habilidades daquela área.', en: 'People pick an area and see the skills in it.', es: 'La persona elige un área y ve las habilidades de esa área.' },
         alt: { pt: 'Cardfólio em fundo azul-escuro: abas Front-End, Design e Python, ícones de redes e um card com foto, nome Letícia Brondi e instruções de uso.', en: 'Cardfólio on a dark blue background: Front-End, Design and Python tabs, social icons and a card with photo, the name Letícia Brondi and usage hints.', es: 'Cardfólio en fondo azul oscuro: pestañas Front-End, Design y Python, íconos de redes y una tarjeta con foto, el nombre Letícia Brondi e instrucciones de uso.' }
       }
     ],
@@ -204,7 +204,7 @@ export const projects: Localize<Project>[] = [
     id: 'bookredesign',
     name: 'Book Redesign',
     year: '2024',
-    kind: { pt: 'design editorial', en: 'editorial design', es: 'diseño editorial' },
+    kind: { pt: 'design editorial', en: 'Editorial design', es: 'Diseño editorial' },
     areas: ['design'],
     img: 'img/projects/redesign.webp',
     gallery: [

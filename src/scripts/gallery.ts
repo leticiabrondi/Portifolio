@@ -18,6 +18,7 @@ export function initGallery() {
     i = Math.max(0, Math.min(items.length - 1, n));
     const it = items[i];
     img.src = it.src;
+    const full = dlg.querySelector<HTMLAnchorElement>('[data-lb-full]'); if (full) full.href = it.src;
     img.alt = it.alt;
     ttl.textContent = it.title;
     cap.textContent = it.caption || it.alt;
