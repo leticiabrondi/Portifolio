@@ -22,10 +22,12 @@ const simad = projects.find((p) => p.id === 'simad')!;
         </div>
         <h2 id="pesquisa-title">{research.title}</h2>
         <p class="question">{research.question}</p>
+        <!-- Celular e tablet: linhas simples (etiquetas e uma linha discreta), pois são informações de apoio. -->
+        <ul class="tags facts-lite" aria-label={t.areas}>{research.areas.map((a) => <li>{a}</li>)}</ul>
+        <p class="meta-line facts-lite">{t.advisor}: <strong>{research.advisor}</strong> · {research.institution}</p>
         </div>
-        <!-- Ficha ao lado do título no desktop (mesma linguagem do card "Resumo" do início); embaixo dele no celular. -->
-        <aside class="facts" aria-labelledby="facts-title">
-          <h3 id="facts-title">{t.researchFacts}</h3>
+        <!-- Desktop largo: as mesmas informações ao lado do título, aproveitando o espaço à direita. -->
+        <aside class="facts" aria-label={t.researchFacts}>
           <dl>
             <div><dt><svg class="i" aria-hidden="true"><use href="#i-message" /></svg>{t.advisor}</dt><dd>{research.advisor}</dd></div>
             <div><dt><svg class="i" aria-hidden="true"><use href="#i-cap" /></svg>{t.institution}</dt><dd>{research.institution}</dd></div>
@@ -141,7 +143,12 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .steps p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
   /* Ficha: fomento já está no selo "Bolsa CNPq"; aqui ficam orientação, instituição e áreas, com rótulo e valor bem distintos. */
   .facts { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
-  .facts h3 { font-size: 1rem; }
+  .meta-line { font-size: var(--t-sm); color: var(--ink-3); }
+  .meta-line strong { color: var(--ink-2); font-weight: 650; }
+  .facts dl > div:first-child { border-top: 0; padding-top: 0; }
+  .facts dl > div:last-child { padding-bottom: 0; }
+  @media (max-width: 1023.98px) { .facts { display: none; } }
+  @media (min-width: 1024px) { .facts-lite { display: none; } }
   .facts dl { display: grid; gap: 0; }
   .facts dl > div { display: grid; gap: 4px; padding: var(--s3) 0; border-top: var(--border-w) solid var(--border); }
   .facts dt { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
@@ -151,10 +158,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
   @media (min-width: 1024px) {
     .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
   }
-  @media (max-width: 599.98px) {
-    .facts { padding: var(--s4); }
-    .facts dl > div:not(.facts-areas) { grid-template-columns: 7.5rem 1fr; align-items: center; }
-  }
+
   .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
   .faq-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
   .faq-open > div { padding: var(--s4); border-radius: var(--r); border: var(--border-w) solid var(--border-2); }
@@ -189,8 +193,12 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .mp-summary { font-size: 1.0625rem; max-width: 68ch; }
   @media (min-width: 900px) {
     .steps { gap: var(--s5); }
-    .steps li:not(:last-child)::after { content: ""; position: absolute; top: 19px; left: 52px; right: calc(var(--s5) * -1 + 10px); height: 2px; background: color-mix(in srgb, var(--brand) 40%, transparent); }
-    .steps li:not(:last-child)::before { content: ""; position: absolute; top: 15px; right: calc(var(--s5) * -1 + 11px); width: 9px; height: 9px; border-top: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); border-right: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); transform: rotate(45deg); }
+    /* Etapas centralizadas: ícone no meio da coluna e a seta ligando o centro de um ícone ao próximo,
+       com a mesma folga dos dois lados; o conjunto fica simétrico, sem sobra à direita. */
+    .steps li { text-align: center; }
+    .steps .icon { margin-inline: auto; }
+    .steps li:not(:last-child)::after { content: ""; position: absolute; top: 19px; left: calc(50% + 32px); width: calc(100% + var(--s5) - 64px); height: 2px; background: color-mix(in srgb, var(--brand) 40%, transparent); }
+    .steps li:not(:last-child)::before { content: ""; position: absolute; top: 15px; left: calc(150% + var(--s5) - 32px - 9px); width: 9px; height: 9px; border-top: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); border-right: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); transform: rotate(45deg); }
     :global(:root[data-contrast="high"]) .steps li::after { background: var(--ink); }
     :global(:root[data-contrast="high"]) .steps li::before { border-color: var(--ink); }
   }

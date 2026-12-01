@@ -23,12 +23,12 @@ const filters: { id: 'todos' | Area; label: string }[] = [
 ---
 <section class="section" id="projetos" aria-labelledby="projetos-title">
   <div class="container">
-    <header class="section__head">
-      <div>
+    <!-- Descrição embaixo do título, à esquerda; "Ver tudo no GitHub" na altura do título, à direita. -->
+    <header class="proj-head">
       <p class="kicker">{t.navProjects}</p>
       <h2 id="projetos-title" class="section__title">{t.projTitle}</h2>
-      </div>
       <p class="section__lead">{t.projLead}</p>
+      <p class="all"><a href={profile.links.github} target="_blank" rel="noopener">{t.allOnGithub}<svg class="i" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a></p>
     </header>
 
     <div class="toolbar">
@@ -37,7 +37,6 @@ const filters: { id: 'todos' | Area; label: string }[] = [
         <span class="divider" aria-hidden="true"></span>
         {filters.map((f, i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.id}>{f.label}</button>)}
       </div>
-      <p class="all"><a href={profile.links.github} target="_blank" rel="noopener">{t.allOnGithub}<svg class="i" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a></p>
     </div>
     <p class="sr-only" aria-live="polite" id="projStatus"></p>
 
@@ -262,6 +261,12 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   :global(.pg[aria-current="page"]) { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
   :global(.pg:disabled) { opacity: .4; cursor: not-allowed; }
   .flip { transform: scaleX(-1); }
+  .proj-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "k k" "t a" "l l"; column-gap: var(--s5); }
+  .proj-head .kicker { grid-area: k; justify-self: start; }
+  .proj-head .section__title { grid-area: t; }
+  .proj-head .section__lead { grid-area: l; }
+  .proj-head .all { grid-area: a; align-self: end; }
+  @media (max-width: 599.98px) { .proj-head { grid-template-areas: "k k" "t t" "l l" "a a"; } .proj-head .all { justify-self: start; margin-top: var(--s2); } }
   .all a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--brand); font-weight: 650; }
 
   .sheet { border: 0; padding: 0; margin: auto; width: min(760px, calc(100% - 32px)); max-height: min(88dvh, 860px); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden; }
