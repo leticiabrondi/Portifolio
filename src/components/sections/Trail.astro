@@ -59,8 +59,19 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
     ))}
   </div>
 
-  <!-- Celular: linha do tempo por ano (mais recente primeiro), itens leves sem caixa, e as habilidades por área no fim. -->
+  <!-- Celular: linha do tempo por ano (mais recente primeiro), itens leves sem caixa, com as habilidades por área antes (visão geral primeiro, cursos depois). -->
   <div class="mtl">
+    <section class="m-skills" aria-labelledby="m-skills-title">
+      <h4 id="m-skills-title" class="m-sh">{t.skillsByArea}</h4>
+      <dl>
+        {areas.map((a) => (
+          <div data-mskill={a} style={`--c:var(--area-${a})`}>
+            <dt><span class="sw" aria-hidden="true"></span>{AREAS[a].label}</dt>
+            <dd>{skillsFor(a).join(' · ')}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
     {[...years].reverse().filter((y) => courses.some((c) => c.year === y)).map((y) => (
       <section class="m-group" data-mgroup aria-labelledby={`m-y-${y}`}>
         <h4 class="m-yh" id={`m-y-${y}`}><span class="m-y">{y}</span><span class="m-ms">{milestones[y]}</span></h4>
@@ -75,17 +86,6 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
         </ul>
       </section>
     ))}
-    <section class="m-skills" aria-labelledby="m-skills-title">
-      <h4 id="m-skills-title" class="m-sh">{t.skillsByArea}</h4>
-      <dl>
-        {areas.map((a) => (
-          <div data-mskill={a} style={`--c:var(--area-${a})`}>
-            <dt><span class="sw" aria-hidden="true"></span>{AREAS[a].label}</dt>
-            <dd>{skillsFor(a).join(' · ')}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
   </div>
 
 </div>
@@ -144,7 +144,7 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
 
 
   /* Celular: linha do tempo por ano. Itens sem caixa (menos peso visual e menos altura), ponto da cor da área
-     sobre um fio vertical; ano e marco do ano como cabeçalho; habilidades por área no fim (o desktop as mostra na linha). */
+     sobre um fio vertical; ano e marco do ano como cabeçalho; habilidades por área no topo (o desktop as mostra na linha). */
   .mtl { display: none; }
   @media (max-width: 899.98px) {
     .board { display: none; }
