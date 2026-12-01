@@ -169,9 +169,9 @@ export const ui = {
   // trilha
   trailTitle: { pt: 'Trilha de aprendizagem', en: 'Learning path', es: 'Ruta de aprendizaje' },
   trailSub: {
-    pt: 'De Python e desenvolvimento em 2024 para IA e Dados em 2026. Toque em um curso para ver os detalhes.',
-    en: 'From Python and development in 2024 to AI and Data in 2026. Tap a course to see the details.',
-    es: 'De Python y desarrollo en 2024 a IA y Datos en 2026. Toca un curso para ver los detalles.'
+    pt: 'De Python e desenvolvimento em 2024 para IA e Dados em 2026.',
+    en: 'From Python and development in 2024 to AI and Data in 2026.',
+    es: 'De Python y desarrollo en 2024 a IA y Datos en 2026.'
   },
   trailSummary: { pt: 'Resumo dos cursos', en: 'Course summary', es: 'Resumen de los cursos' },
   courses: { pt: 'cursos', en: 'courses', es: 'cursos' },

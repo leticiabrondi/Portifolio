@@ -14,7 +14,6 @@ const years = [2024, 2025, 2026];
 const areas = Object.keys(AREAS) as Area[];
 const milestones: Record<number, string> = { 2024: t.ms2024, 2025: t.ms2025, 2026: t.ms2026 };
 const sorted = [...courses].sort((a, b) => b.year - a.year);
-const first = sorted[0];
 const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((g) => g.skills);
 ---
 <div class="trail" data-tour="trilha">
@@ -51,10 +50,10 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
         {years.map((y) => (
           <div class="cell" role="cell">
             {courses.filter((c) => c.area === a && c.year === y).map((c) => (
-              <button type="button" class="course" aria-pressed={c.id === first.id ? 'true' : 'false'} aria-controls="trailDetail" data-course={c.id}>
+              <div class="course">
                 <span class="bubble" aria-hidden="true"></span>
-                <span class="cname">{c.name}</span>
-              </button>
+                <span class="ctext"><span class="cname">{c.name}</span><span class="cinfo">{c.issuer} · {c.topics}</span></span>
+              </div>
             ))}
           </div>
         ))}
@@ -73,24 +72,10 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
     ))}
   </ul>
 
-  <div class="detail" id="trailDetail" aria-live="polite">
-    {courses.map((c) => (
-      <article data-detail={c.id} hidden={c.id !== first.id} style={`--c:var(--area-${c.area})`}>
-        <p class="d-meta"><span class="sw" aria-hidden="true"></span>{AREAS[c.area].label} · {c.issuer} · {c.year}</p>
-        <h4>{c.name}</h4>
-        <p>{c.topics}</p>
-      </article>
-    ))}
-  </div>
 </div>
 
 <script>
   document.querySelectorAll<HTMLElement>('.trail').forEach((trail) => {
-    const courseBtns = [...trail.querySelectorAll<HTMLButtonElement>('[data-course]')];
-    courseBtns.forEach((b) => b.addEventListener('click', () => {
-      courseBtns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      trail.querySelectorAll<HTMLElement>('[data-detail]').forEach((d) => (d.hidden = d.dataset.detail !== b.dataset.course));
-    }));
     const chips = [...trail.querySelectorAll<HTMLButtonElement>('[data-area]')];
     chips.forEach((c) => c.addEventListener('click', () => {
       chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
@@ -128,21 +113,19 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
   .lane-skills li { display: inline; }
   .lane-skills li:not(:last-child)::after { content: " · "; }
   .cell { padding: var(--s2); border-left: var(--border-w) dashed var(--border); display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
-  .course { display: flex; align-items: center; gap: var(--s2); padding: 4px 8px 4px 4px; border-radius: var(--r); text-align: left; min-height: 36px; font-size: .9rem; border: var(--border-w) solid transparent; }
-  .course:hover { background: var(--surface-2); }
-  .course[aria-pressed="true"] { background: var(--surface-2); border-color: var(--c); }
+  /* A informação do curso fica na própria célula: sem clique, sem painel repetido embaixo. */
+  .course { display: flex; align-items: flex-start; gap: var(--s2); padding: 4px 4px 4px 2px; text-align: left; }
+  .course .bubble { margin-top: 3px; }
+  .ctext { display: grid; gap: 1px; }
+  .cinfo { font-size: .75rem; color: var(--ink-3); line-height: 1.35; }
   .bubble { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
   .cname { font-size: var(--t-sm); font-weight: 600; line-height: 1.3; }
 
-  .detail article { padding: var(--s4); border-radius: var(--r); background: var(--surface-2); border-left: 4px solid var(--c); }
-  .d-meta { display: flex; align-items: center; gap: var(--s2); font-size: var(--t-sm); color: var(--ink-3); }
-  .detail h4 { font-size: 1.05rem; margin: var(--s1) 0; }
-  .detail p:last-child { color: var(--ink-2); }
 
   /* No celular: a grade vira uma lista de cards, um por curso (área, ano, curso, instituição, uma linha de conteúdo) */
   .mlist { display: none; }
   @media (max-width: 899.98px) {
-    .board, .detail { display: none; }
+    .board { display: none; }
     .mlist { display: grid; gap: var(--s3); list-style: none; padding: 0; }
     .mcard { display: grid; gap: 2px; padding: var(--s4); border-radius: var(--r); background: var(--surface-2); border: var(--border-w) solid var(--border); border-left: 4px solid var(--c); }
     .mcard[hidden] { display: none; }

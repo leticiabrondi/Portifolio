@@ -71,6 +71,8 @@ const facts = [
 
 <style>
   .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(1.5rem, 5vw, 4rem) clamp(2.5rem, 5vw, 4rem); }
+  /* Desktop: o início ocupa a primeira tela inteira, então a Pesquisa só aparece depois de rolar. */
+  @media (min-width: 900px) and (min-height: 600px) { .hero { min-height: calc(100svh - var(--topbar-h)); display: grid; align-content: center; } }
   .hero__net {
     position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
     -webkit-mask-image: radial-gradient(110% 90% at 75% 30%, #000 30%, transparent 75%);

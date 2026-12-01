@@ -23,11 +23,16 @@ const items = [
   const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-snav]')];
   const sections = links.map((a) => document.getElementById(a.dataset.snav!)).filter(Boolean) as HTMLElement[];
   const setActive = (id: string) => links.forEach((a) => a.dataset.snav === id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  let atTop = false;
   // a seção atual é a que cruza a linha a 35% da altura da tela
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) setActive((e.target as HTMLElement).id); });
+    entries.forEach((e) => { if (e.isIntersecting && !atTop) setActive((e.target as HTMLElement).id); });
   }, { rootMargin: '-35% 0px -64% 0px' });
   sections.forEach((s) => io.observe(s));
+  // no topo da página, o item ativo é sempre o Início (evita marcar a seção seguinte antes da rolagem)
+  const checkTop = () => { const top = scrollY < 120; if (top) setActive(sections[0]?.id ?? ''); atTop = top; };
+  addEventListener('scroll', checkTop, { passive: true });
+  checkTop();
 </script>
 
 <style>
