@@ -9,6 +9,39 @@ export const projects: Localize<Project>[] = [
     year: { pt: 'desde 2025', en: 'since 2025', es: 'desde 2025' },
     kind: { pt: 'front-end · liderança', en: 'front-end · leadership', es: 'front-end · liderazgo' },
     areas: ['dev', 'design'],
+    img: 'img/projects/simad.webp',
+    gallery: [
+      {
+        src: 'img/projects/simad.webp',
+        alt: { pt: 'Página inicial do SIMAD: “Se algo estiver errado perto de você, avise a Defesa Civil.”, com o botão Avisar um problema e a ilustração de um farol.', en: 'SIMAD home page: “If something is wrong near you, tell Civil Defense.”, with the Report a problem button and a lighthouse illustration.', es: 'Página de inicio del SIMAD: “Si algo está mal cerca de ti, avisa a Defensa Civil.”, con el botón Avisar un problema y la ilustración de un faro.' },
+        caption: { pt: 'Página inicial: o morador entende o serviço e avisa um problema sem rodeios.', en: 'Home page: residents get the service at a glance and report a problem right away.', es: 'Página de inicio: el vecino entiende el servicio y avisa un problema sin rodeos.' }
+      },
+      {
+        src: 'img/projects/simad-avisar.webp',
+        alt: { pt: 'Tela Avisar um problema, etapa 1 de 3, com alerta para ligar 199 em risco à vida e botões grandes para alagamento, deslizamento, árvore caída, casa ou muro em risco, vento forte e outro problema.', en: 'Report a problem screen, step 1 of 3, with a call-199 warning for life-threatening risk and large buttons for flooding, landslide, fallen tree, house or wall at risk, strong wind and other.', es: 'Pantalla Avisar un problema, paso 1 de 3, con aviso para llamar al 199 en riesgo de vida y botones grandes para inundación, deslizamiento, árbol caído, casa o muro en riesgo, viento fuerte y otro problema.' },
+        caption: { pt: 'Avisar um problema: 3 passos curtos, com o 199 sempre à vista.', en: 'Report a problem: 3 short steps, with 199 always in sight.', es: 'Avisar un problema: 3 pasos cortos, con el 199 siempre a la vista.' }
+      },
+      {
+        src: 'img/projects/simad-plano.webp',
+        alt: { pt: 'Tela Plano da minha família: aviso de que os dados ficam só no aparelho, barra de progresso do plano e lista de itens de preparação, como guardar cópias dos documentos.', en: 'My family plan screen: a note that data stays on the device, a plan progress bar and a checklist of preparation items, such as keeping copies of documents.', es: 'Pantalla Plan de mi familia: aviso de que los datos quedan solo en el dispositivo, barra de progreso del plan y lista de preparación, como guardar copias de los documentos.' },
+        caption: { pt: 'Plano da família: preparação em pequenos passos, com os dados guardados só no aparelho.', en: 'Family plan: preparing in small steps, with data kept only on the device.', es: 'Plan de la familia: preparación en pequeños pasos, con los datos guardados solo en el dispositivo.' }
+      },
+      {
+        src: 'img/projects/simad-painel.webp',
+        alt: { pt: 'Painel do agente da Defesa Civil com o destaque Pede ação agora, filtro de período e indicadores de ocorrências aguardando análise, críticas em aberto e em atendimento.', en: 'Civil Defense agent dashboard with a Needs action now highlight, a period filter and indicators for reports awaiting review, open critical cases and cases in progress.', es: 'Panel del agente de Defensa Civil con el destaque Requiere acción ahora, filtro de período e indicadores de ocurrencias esperando análisis, críticas abiertas y en atención.' },
+        caption: { pt: 'Painel do agente: o que pede ação aparece primeiro.', en: 'Agent dashboard: what needs action comes first.', es: 'Panel del agente: lo que requiere acción aparece primero.' }
+      },
+      {
+        src: 'img/projects/simad-ocorrencias.webp',
+        alt: { pt: 'Lista de ocorrências com visões rápidas, busca, filtros de status e urgência e tabela com prioridade de cada caso. Nomes e endereços estão desfocados.', en: 'Report list with quick views, search, status and urgency filters and a table with each case priority. Names and addresses are blurred.', es: 'Lista de ocurrencias con vistas rápidas, búsqueda, filtros de estado y urgencia y tabla con la prioridad de cada caso. Nombres y direcciones están difuminados.' },
+        caption: { pt: 'Ocorrências: triagem por urgência e prioridade (dados pessoais desfocados).', en: 'Reports: triage by urgency and priority (personal data blurred).', es: 'Ocurrencias: triaje por urgencia y prioridad (datos personales difuminados).' }
+      },
+      {
+        src: 'img/projects/simad-mapa.webp',
+        alt: { pt: 'Mapa de ocorrências com filtros de status, urgência e bairro e marcadores com formas diferentes por urgência: losango, quadrado e círculos. A lista lateral está desfocada.', en: 'Report map with status, urgency and neighbourhood filters and markers shaped by urgency: diamond, square and circles. The side list is blurred.', es: 'Mapa de ocurrencias con filtros de estado, urgencia y barrio y marcadores con formas según la urgencia: rombo, cuadrado y círculos. La lista lateral está difuminada.' },
+        caption: { pt: 'Mapa: urgência indicada por forma, não só por cor (lista desfocada).', en: 'Map: urgency shown by shape, not just colour (list blurred).', es: 'Mapa: urgencia indicada por forma, no solo por color (lista difuminada).' }
+      }
+    ],
     featured: true,
     summary: {
       pt: 'Sistema de monitoramento e alerta de desastres feito no IFSP, que conecta a Defesa Civil e os moradores de Campo Limpo Paulista.',

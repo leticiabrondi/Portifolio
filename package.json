@@ -6,7 +6,8 @@
   "description": "Portfólio e currículo virtual de Letícia Brondi",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/build-cv.mjs",
+    "build": "node scripts/github-snapshot.mjs && astro build && node scripts/build-cv.mjs",
+    "github": "node scripts/github-snapshot.mjs",
     "build:site": "astro build",
     "preview": "astro preview",
     "check": "astro check",

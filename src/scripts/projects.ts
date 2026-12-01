@@ -1,5 +1,6 @@
 /* Filtros e diálogos (bottom sheet no celular) dos projetos. */
 import { tc } from './i18n';
+import { initGithub } from './github';
 const label = (f: string) => tc(f === 'todos' ? 'fall' : `f${f}`);
 
 export function initProjects() {
@@ -61,7 +62,33 @@ export function initProjects() {
   prev?.addEventListener('click', () => go(page - 1));
   next?.addEventListener('click', () => go(page + 1));
 
+  /* Modo "GitHub ao vivo": troca a lista pelo painel. Qualquer filtro de área volta para os projetos. */
+  const live = document.getElementById('ghLive');
+  const panel = document.getElementById('ghPanel');
+  const filtersBox = live?.parentElement;
+  const gh = initGithub();
+  let pagerWasHidden = true;
+  function setLive(on: boolean) {
+    if (!live || !panel) return;
+    live.setAttribute('aria-pressed', String(on));
+    filtersBox?.toggleAttribute('data-mode', on);
+    if (on) filtersBox?.setAttribute('data-mode', 'live');
+    panel.hidden = !on;
+    list!.hidden = on;
+    if (pager) { if (on) { pagerWasHidden = pager.hidden === true; pager.hidden = true; } else pager.hidden = pagerWasHidden; }
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(!on && c.dataset.filter === filter)));
+  }
+  live?.addEventListener('click', async () => {
+    const on = live.getAttribute('aria-pressed') !== 'true';
+    setLive(on);
+    if (!on) { render(tc('projCount', { n: items.filter(matches).length, f: label(filter) })); return; }
+    if (status) status.textContent = tc('ghLoading');
+    const msg = await gh.load();
+    if (status && live.getAttribute('aria-pressed') === 'true') status.textContent = msg;
+  });
+
   chips.forEach((chip) => chip.addEventListener('click', () => {
+    setLive(false);
     filter = chip.dataset.filter!;
     page = 1;
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));

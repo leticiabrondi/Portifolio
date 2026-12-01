@@ -45,6 +45,8 @@ export interface Project {
   kind: string;
   areas: Area[];
   img?: string;
+  /* telas extras no estudo de caso (a primeira é a img) */
+  gallery?: { src: string; alt: string; caption: string }[];
   featured?: boolean;
   summary: string;
   problem: string;

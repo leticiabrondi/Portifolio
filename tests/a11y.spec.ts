@@ -50,3 +50,18 @@ for (const path of ['./curriculo/', './en/curriculo/']) {
     await audit(page);
   });
 }
+
+for (const m of modes.slice(0, 2)) {
+  test(`GitHub ao vivo e galeria do SIMAD sem violações (${m.name})`, async ({ page }) => {
+    await page.addInitScript((p) => { localStorage.setItem('prefs', JSON.stringify(p)); localStorage.setItem('tour-seen', '1'); }, m.prefs);
+    await page.route('https://api.github.com/**', (r) => r.fulfill({ status: 403, body: '{}' }));
+    await page.goto('./');
+    await page.locator('#ghLive').click();
+    await expect(page.locator('#ghPanel [data-gh-list] li').first()).toBeVisible();
+    await audit(page);
+    await page.locator('#projetos [data-filter="todos"]').click();
+    await page.locator('#projList [data-open="dlg-simad"]').click();
+    await expect(page.locator('#dlg-simad .shots img').first()).toBeVisible();
+    await audit(page);
+  });
+}
