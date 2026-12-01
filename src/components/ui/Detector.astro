@@ -1,0 +1,83 @@
+---
+/* Mini detector de demonstração (dicionário simples no navegador). Não é o modelo da pesquisa. */
+import { lexicon } from '../../data/detector';
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const lex = lexicon[lang];
+---
+<section class="det" aria-labelledby="det-title" data-detector>
+  <script type="application/json" set:html={JSON.stringify(lex)} />
+  <div class="det-head">
+    <span class="det-icon" aria-hidden="true"><svg class="i"><use href="#i-sparkles" /></svg></span>
+    <div>
+      <h3 id="det-title">{t.detTitle}</h3>
+      <p>{t.detLead}</p>
+    </div>
+  </div>
+
+  <form class="det-form">
+    <label for="det-input" class="sr-only">{t.detLabel}</label>
+    <textarea id="det-input" rows="2" maxlength="280" spellcheck="false"></textarea>
+    <button type="submit" class="btn btn--primary btn--sm">{t.detRun}</button>
+  </form>
+  <div class="det-examples" role="group" aria-label={t.detExamples}>
+    {lex.examples.map((ex, i) => (
+      <button type="button" class="chip" data-example={ex}>{t.detExample} {i + 1}</button>
+    ))}
+  </div>
+
+  <div class="det-out">
+    <div>
+      <p class="det-label">{t.detResult}</p>
+      <p class="det-view" data-view></p>
+    </div>
+    <div>
+      <p class="det-label">{t.detStructured}</p>
+      <ul class="det-list" data-list></ul>
+      <p class="det-empty">{t.detEmpty}</p>
+    </div>
+  </div>
+  <p class="sr-only" role="status" data-status></p>
+  <p class="det-note">{t.detNote}</p>
+</section>
+
+<script>
+  import { initDetector } from '../../scripts/detector';
+  document.querySelectorAll<HTMLElement>('[data-detector]').forEach(initDetector);
+</script>
+
+<style>
+  .det { display: grid; gap: var(--s4); padding: clamp(1rem, 3vw, 1.5rem); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+  .det-head { display: flex; gap: var(--s3); align-items: flex-start; }
+  .det-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: var(--on-brand); flex: none; }
+  .det-head h3 { font-size: 1.1rem; margin-bottom: 2px; }
+  .det-head p { color: var(--ink-2); font-size: .95rem; }
+  .det-form { display: flex; gap: var(--s2); align-items: stretch; }
+  textarea {
+    flex: 1; min-height: 48px; resize: vertical; padding: var(--s3); border-radius: var(--r);
+    border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink); font: inherit; line-height: 1.4;
+  }
+  textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .det-form .btn { align-self: stretch; min-height: 48px; }
+  .det-examples { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .chip { min-height: 36px; padding: 0 var(--s3); border-radius: var(--r-pill); border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: var(--t-sm); }
+  .chip:hover { border-color: var(--brand); color: var(--brand); }
+  .det-out { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s4); }
+  .det-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s2); }
+  .det-view { padding: var(--s3) var(--s4); border-radius: var(--r); background: var(--surface); border: var(--border-w) solid var(--border); line-height: 2; min-height: 3rem; }
+  :global(.det-view mark) { padding: 2px 4px; border-radius: 6px; color: var(--ink); }
+  :global(.det-view mark.drug) { background: var(--brand-soft); box-shadow: inset 0 -2px 0 var(--brand); }
+  :global(.det-view mark.effect) { background: var(--highlight); }
+  :global(.det-view .tag) { font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); }
+  .det-list { display: grid; gap: var(--s2); list-style: none; padding: 0; font-family: var(--font-mono); font-size: var(--t-sm); }
+  :global(.det-list li) { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--surface); border: var(--border-w) solid var(--border); }
+  :global(.det-list .k) { color: var(--brand); font-weight: 600; }
+  :global(.det-list .v) { color: var(--ink); overflow-wrap: anywhere; }
+  .det-empty { display: none; color: var(--ink-3); font-size: var(--t-sm); }
+  :global([data-detector][data-empty]) .det-empty { display: block; }
+  .det-note { font-size: var(--t-sm); color: var(--ink-3); }
+  @media (max-width: 899.98px) { .det-out { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { .det-form { flex-direction: column; } :global(.det-list li) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+</style>

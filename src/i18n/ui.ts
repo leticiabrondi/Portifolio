@@ -87,9 +87,9 @@ export const ui = {
     es: 'Análisis y Desarrollo de Sistemas en el <strong>IFSP</strong>, termino en 2027'
   },
   coursesMini: {
-    pt: 'em IA, dados e desenvolvimento (USP, SENAI, Fundação Bradesco)',
-    en: 'in AI, data and development (USP, SENAI, Fundação Bradesco)',
-    es: 'en IA, datos y desarrollo (USP, SENAI, Fundação Bradesco)'
+    pt: '<strong>Aprendizado contínuo</strong> em IA, dados e desenvolvimento, com formação e cursos pelo <strong>IFSP</strong>, <strong>USP</strong> e <strong>SENAI</strong>.',
+    en: '<strong>Always learning</strong> in AI, data and development, with my degree and courses at <strong>IFSP</strong>, <strong>USP</strong> and <strong>SENAI</strong>.',
+    es: '<strong>Aprendizaje continuo</strong> en IA, datos y desarrollo, con formación y cursos en el <strong>IFSP</strong>, la <strong>USP</strong> y el <strong>SENAI</strong>.'
   },
   downloadCv: { pt: 'Baixar currículo (PDF)', en: 'Download résumé (PDF)', es: 'Descargar currículum (PDF)' },
   newTab: { pt: ' (abre em nova aba)', en: ' (opens in a new tab)', es: ' (se abre en una pestaña nueva)' },
@@ -115,11 +115,28 @@ export const ui = {
   },
 
   mainProject: { pt: 'Projeto de extensão', en: 'Extension project', es: 'Proyecto de extensión' },
-  deliverable: { pt: 'Entrega:', en: 'Deliverable:', es: 'Entrega:' },
+  detTitle: { pt: 'Teste a ideia: mini detector', en: 'Try the idea: mini detector', es: 'Prueba la idea: mini detector' },
+  detLead: {
+    pt: 'Escreva como alguém escreveria num post. O detector marca medicamentos e efeitos e mostra o termo médico padrão.',
+    en: 'Write the way someone would in a post. The detector marks drugs and effects and shows the standard medical term.',
+    es: 'Escribe como alguien lo haría en una publicación. El detector marca medicamentos y efectos y muestra el término médico estándar.'
+  },
+  detLabel: { pt: 'Frase para analisar', en: 'Sentence to analyse', es: 'Frase para analizar' },
+  detRun: { pt: 'Analisar', en: 'Analyse', es: 'Analizar' },
+  detExamples: { pt: 'Exemplos', en: 'Examples', es: 'Ejemplos' },
+  detExample: { pt: 'Exemplo', en: 'Example', es: 'Ejemplo' },
+  detResult: { pt: 'Resultado', en: 'Result', es: 'Resultado' },
+  detStructured: { pt: 'Dado estruturado', en: 'Structured data', es: 'Dato estructurado' },
+  detEmpty: { pt: 'Nada encontrado. Tente um dos exemplos.', en: 'Nothing found. Try one of the examples.', es: 'No se encontró nada. Prueba uno de los ejemplos.' },
+  detNote: {
+    pt: 'Demonstração simplificada, com um dicionário pequeno que roda no seu navegador. Não é o modelo da pesquisa.',
+    en: 'Simplified demo with a small dictionary that runs in your browser. It is not the research model.',
+    es: 'Demostración simplificada, con un diccionario pequeño que funciona en tu navegador. No es el modelo de la investigación.'
+  },
   simadPitch: {
-    pt: 'Enquanto a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o time e o front-end de um sistema real de alerta de desastres, com a Defesa Civil como parceira.',
-    en: 'While my research shows how I think about AI, SIMAD shows how I deliver: I lead the team and the front-end of a real disaster alert system, with Civil Defense as a partner.',
-    es: 'Si la investigación muestra cómo pienso la IA, SIMAD muestra cómo entrego: lidero el equipo y el front-end de un sistema real de alerta de desastres, con la Defensa Civil como aliada.'
+    pt: 'Enquanto a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o time e o front-end de um sistema real que liga a Defesa Civil aos moradores, nos dois sentidos.',
+    en: 'While my research shows how I think about AI, SIMAD shows how I deliver: I lead the team and the front-end of a real system that connects Civil Defense and residents, both ways.',
+    es: 'Si la investigación muestra cómo pienso la IA, SIMAD muestra cómo entrego: lidero el equipo y el front-end de un sistema real que conecta a la Defensa Civil con los vecinos, en ambos sentidos.'
   },
   // carreira
   careerTitle: { pt: 'Dados, produto e pessoas no meu dia a dia', en: 'Data, product and people, every day', es: 'Datos, producto y personas en mi día a día' },
@@ -218,6 +235,10 @@ export const clientUi = {
   finish: { pt: 'Concluir', en: 'Done', es: 'Terminar' },
   next: { pt: 'Próximo', en: 'Next', es: 'Siguiente' },
   projCount: { pt: '{n} projeto(s) em {f}', en: '{n} project(s) in {f}', es: '{n} proyecto(s) en {f}' },
+  detDrug: { pt: 'medicamento', en: 'drug', es: 'medicamento' },
+  detEffect: { pt: 'efeito', en: 'effect', es: 'efecto' },
+  detFound: { pt: '{n} item(ns) encontrado(s)', en: '{n} item(s) found', es: '{n} elemento(s) encontrado(s)' },
+  detNone: { pt: 'Nada encontrado', en: 'Nothing found', es: 'No se encontró nada' },
   pageOf: { pt: 'Página {i} de {n}', en: 'Page {i} of {n}', es: 'Página {i} de {n}' },
   fall: { pt: 'todos', en: 'all', es: 'todos' },
   fia: { pt: 'IA e Dados', en: 'AI and Data', es: 'IA y Datos' },

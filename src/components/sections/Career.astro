@@ -117,7 +117,7 @@ const tabs = [
   .org { color: var(--brand); font-weight: 650; font-size: .95rem; }
   .summary { color: var(--ink); }
   .points { display: grid; gap: var(--s1); padding-left: 1.2em; list-style: disc; color: var(--ink-2); font-size: .95rem; margin-bottom: var(--s2); }
-  .edu { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
+  .edu { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
   .edu-list { display: grid; gap: var(--s3); }
   .edu-item { position: relative; display: flex; gap: var(--s4); align-items: flex-start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface); border: var(--border-w) solid var(--border); }
   .edu-item.now {
@@ -132,7 +132,7 @@ const tabs = [
   .edu-item p { font-size: .95rem; color: var(--ink-2); }
   .edu-item .when { font-size: var(--t-sm); color: var(--ink-3); margin-top: 2px; }
   /* idiomas: visual próprio, em lista com medidor de nível */
-  .langs { padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) dashed var(--border-2); }
+  .langs { display: flex; flex-direction: column; justify-content: center; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) dashed var(--border-2); }
   .langs h4 { display: flex; align-items: center; gap: var(--s2); font-size: 1.05rem; margin-bottom: var(--s4); }
   .langs h4 .i { color: var(--brand); }
   .langs ul { list-style: none; padding: 0; display: grid; gap: var(--s4); }

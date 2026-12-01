@@ -20,8 +20,11 @@ const filters: { id: 'todos' | Area; label: string }[] = [
     <h2 id="projetos-title" class="section__title">{t.projTitle}</h2>
     <p class="section__lead">{t.projLead}</p>
 
-    <div class="filters" role="group" aria-label={t.filterProjects}>
-      {filters.map((f, i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.id}>{f.label}</button>)}
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label={t.filterProjects}>
+        {filters.map((f, i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.id}>{f.label}</button>)}
+      </div>
+      <p class="all"><a href={profile.links.github} target="_blank" rel="noopener">{t.allOnGithub}<svg class="i" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a></p>
     </div>
     <p class="sr-only" aria-live="polite" id="projStatus"></p>
 
@@ -51,9 +54,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
       <button type="button" class="pg pg--arrow" data-pg="next" aria-label={t.nextPage}><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></button>
     </nav>
 
-    <p class="all">
-      <a href={profile.links.github} target="_blank" rel="noopener">{t.allOnGithub}<svg class="i" aria-hidden="true"><use href="#i-external" /></svg><span class="sr-only">{t.newTab}</span></a>
-    </p>
+
   </div>
 
   {projects.map((p) => (
@@ -85,7 +86,8 @@ const filters: { id: 'todos' | Area; label: string }[] = [
 </script>
 
 <style>
-  .filters { display: flex; gap: var(--s2); margin: var(--s6) 0 var(--s5); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); margin: var(--s6) 0 var(--s5); }
+  .filters { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; max-width: 100%; }
   .chip { min-height: 40px; padding: 0 var(--s4); border-radius: var(--r-pill); border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: var(--t-sm); white-space: nowrap; }
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
@@ -113,7 +115,6 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   .name { font-size: var(--t-lg); font-weight: 750; }
   .summary { color: var(--ink-2); font-size: .95rem; }
   .more { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: var(--t-sm); color: var(--brand); margin-top: var(--s1); }
-  .all { margin-top: var(--s5); }
   .item[data-page-hidden] { display: none; }
   .pager { display: flex; align-items: center; justify-content: center; gap: var(--s2); margin-top: var(--s5); }
   .pager[hidden] { display: none; }
@@ -126,7 +127,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   :global(.pg[aria-current="page"]) { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
   :global(.pg:disabled) { opacity: .4; cursor: not-allowed; }
   .flip { transform: scaleX(-1); }
-  .all a { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); font-weight: 650; }
+  .all a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--brand); font-weight: 650; }
 
   .sheet { border: 0; padding: 0; margin: auto; width: min(760px, calc(100% - 32px)); max-height: min(88dvh, 860px); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden; }
   .sheet::backdrop { background: var(--scrim); }

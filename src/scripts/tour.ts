@@ -88,8 +88,12 @@ export function initTour() {
     open = false;
     root.hidden = true;
     document.body.style.overflow = '';
-    document.querySelector('main')?.removeAttribute('inert');
-    opener?.focus?.();
+    const main = document.querySelector<HTMLElement>('main');
+    main?.removeAttribute('inert');
+    // ao terminar (ou pular), a navegação sempre recomeça do topo da página
+    window.scrollTo({ top: 0, behavior: motionReduced() ? 'auto' : 'smooth' });
+    if (opener && opener.getClientRects().length && !opener.closest('[hidden]')) opener.focus({ preventScroll: true });
+    else main?.focus({ preventScroll: true });
   }
 
   document.querySelectorAll('[data-tour-start]').forEach((b) => b.addEventListener('click', start));

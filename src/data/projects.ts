@@ -11,14 +11,14 @@ export const projects: Localize<Project>[] = [
     areas: ['dev', 'design'],
     featured: true,
     summary: {
-      pt: 'Sistema de monitoramento e alerta de desastres feito no IFSP com a Defesa Civil de Campo Limpo Paulista.',
-      en: 'Disaster monitoring and alert system built at IFSP with the Civil Defense of Campo Limpo Paulista.',
-      es: 'Sistema de monitoreo y alerta de desastres hecho en el IFSP con la Defensa Civil de Campo Limpo Paulista.'
+      pt: 'Sistema de monitoramento e alerta de desastres feito no IFSP, que conecta a Defesa Civil e os moradores de Campo Limpo Paulista.',
+      en: 'Disaster monitoring and alert system built at IFSP that connects the Civil Defense and the residents of Campo Limpo Paulista.',
+      es: 'Sistema de monitoreo y alerta de desastres hecho en el IFSP, que conecta a la Defensa Civil con los vecinos de Campo Limpo Paulista.'
     },
     problem: {
-      pt: 'A Defesa Civil precisa acompanhar riscos e alertar a população de forma rápida e clara.',
-      en: 'Civil Defense needs to track risks and alert the population quickly and clearly.',
-      es: 'La Defensa Civil necesita seguir los riesgos y alertar a la población de forma rápida y clara.'
+      pt: 'Uma via de mão dupla com dois públicos: a Defesa Civil precisa de um sistema administrativo para acompanhar riscos e alertar a população, e o morador precisa de um canal direto para relatar problemas e receber alertas.',
+      en: 'A two-way street with two audiences: Civil Defense needs an admin system to track risks and alert the population, and residents need a direct channel to report problems and receive alerts.',
+      es: 'Una vía de doble sentido con dos públicos: la Defensa Civil necesita un sistema administrativo para seguir los riesgos y alertar a la población, y el vecino necesita un canal directo para reportar problemas y recibir alertas.'
     },
     role: {
       pt: 'Lidero o time e o front-end: organizo as entregas, desenho as telas e desenvolvo as interfaces com apoio de IA.',
@@ -26,9 +26,9 @@ export const projects: Localize<Project>[] = [
       es: 'Lidero el equipo y el front-end: organizo las entregas, diseño las pantallas y desarrollo las interfaces con apoyo de IA.'
     },
     how: {
-      pt: 'Interfaces pensadas para uso sob pressão: alertas claros, leitura rápida e foco no que a Defesa Civil precisa decidir.',
-      en: 'Interfaces designed for use under pressure: clear alerts, fast reading and focus on what Civil Defense needs to decide.',
-      es: 'Interfaces pensadas para usarse bajo presión: alertas claras, lectura rápida y foco en lo que la Defensa Civil necesita decidir.'
+      pt: 'Duas frentes pensadas para uso sob pressão: um painel administrativo para o agente e um canal simples para o morador relatar e receber alertas.',
+      en: 'Two fronts designed for use under pressure: an admin dashboard for agents and a simple channel for residents to report and receive alerts.',
+      es: 'Dos frentes pensados para usarse bajo presión: un panel administrativo para el agente y un canal simple para que el vecino reporte y reciba alertas.'
     },
     tags: [{ pt: 'Liderança de equipe', en: 'Team leadership', es: 'Liderazgo de equipo' }, 'Front-end', 'UX/UI', { pt: 'Desenvolvimento com IA', en: 'AI-assisted development', es: 'Desarrollo con IA' }]
   },

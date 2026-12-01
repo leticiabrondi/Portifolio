@@ -78,6 +78,8 @@ test('tour percorre os 4 passos e fecha', async ({ page }) => {
     await page.locator('#tourNext').click();
   }
   await expect(page.locator('#tour')).toBeHidden();
+  // terminou: volta para o topo
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
 });
 
 test('no celular a barra de abas aparece e a Carreira tem abas', async ({ page, isMobile }) => {
@@ -115,4 +117,15 @@ test('seletor de idioma leva para a versão em inglês', async ({ page, isMobile
   }
   await expect(page).toHaveURL(/\/en\/$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
+test('mini detector marca medicamento e efeito com o termo padrão', async ({ page }) => {
+  const box = page.getByRole('textbox', { name: 'Frase para analisar' });
+  await box.fill('tomei paracetamol e fiquei com dor de cabeça');
+  await page.getByRole('button', { name: 'Analisar' }).click();
+  const list = page.locator('[data-list] li');
+  await expect(list).toHaveCount(2);
+  await expect(list.nth(0)).toContainText('paracetamol');
+  await expect(list.nth(1)).toContainText('Cefaleia');
+  await expect(page.locator('[data-detector] [data-status]')).toHaveText('2 item(ns) encontrado(s)');
 });

@@ -4,7 +4,7 @@ import { useT, cvFile, BASE, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const { profile, courses } = content(lang);
+const { profile } = content(lang);
 const base = BASE;
 const facts = [
   { icon: 'briefcase', label: t.factNow, html: t.factNowHtml },
@@ -48,7 +48,7 @@ const facts = [
           </div>
         ))}
       </dl>
-      <p class="mini"><strong>{courses.length} {t.courses}</strong> {t.coursesMini}</p>
+      <p class="mini" set:html={t.coursesMini} />
       <div class="snap-actions">
         <a class="btn btn--accent btn--block" href={base + cvFile(lang)} download>
           <svg class="i" aria-hidden="true"><use href="#i-download" /></svg>{t.downloadCv}
