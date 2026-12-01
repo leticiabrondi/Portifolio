@@ -22,9 +22,16 @@ const simad = projects.find((p) => p.id === 'simad')!;
         </div>
         <h2 id="pesquisa-title">{research.title}</h2>
         <p class="question">{research.question}</p>
-        <ul class="tags" aria-label={t.areas}>{research.areas.map((a) => <li>{a}</li>)}</ul>
-        <p class="meta-line">{t.advisor}: <strong>{research.advisor}</strong> · {research.institution}</p>
         </div>
+        <!-- Ficha ao lado do título no desktop (mesma linguagem do card "Resumo" do início); embaixo dele no celular. -->
+        <aside class="facts" aria-labelledby="facts-title">
+          <h3 id="facts-title">{t.researchFacts}</h3>
+          <dl>
+            <div><dt><svg class="i" aria-hidden="true"><use href="#i-message" /></svg>{t.advisor}</dt><dd>{research.advisor}</dd></div>
+            <div><dt><svg class="i" aria-hidden="true"><use href="#i-cap" /></svg>{t.institution}</dt><dd>{research.institution}</dd></div>
+            <div class="facts-areas"><dt><svg class="i" aria-hidden="true"><use href="#i-network" /></svg>{t.areas}</dt><dd><ul class="tags">{research.areas.map((a) => <li>{a}</li>)}</ul></dd></div>
+          </dl>
+        </aside>
       </div>
 
       <!-- Desktop: as duas respostas já visíveis lado a lado (curtas, há espaço). Celular: sanfona, uma de cada vez. -->
@@ -132,9 +139,22 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .steps h3 { font-size: 1rem; margin-bottom: var(--s1); }
   .n { color: var(--ink-3); font-family: var(--font-mono); font-weight: 400; }
   .steps p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
-  /* Fomento já está no selo "Bolsa CNPq"; áreas viram etiquetas; orientação e instituição numa linha discreta. */
-  .meta-line { font-size: var(--t-sm); color: var(--ink-3); }
-  .meta-line strong { color: var(--ink-2); font-weight: 650; }
+  /* Ficha: fomento já está no selo "Bolsa CNPq"; aqui ficam orientação, instituição e áreas, com rótulo e valor bem distintos. */
+  .facts { display: grid; gap: var(--s3); align-content: start; padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+  .facts h3 { font-size: 1rem; }
+  .facts dl { display: grid; gap: 0; }
+  .facts dl > div { display: grid; gap: 4px; padding: var(--s3) 0; border-top: var(--border-w) solid var(--border); }
+  .facts dt { display: flex; align-items: center; gap: var(--s2); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .facts dt .i { width: 15px; height: 15px; color: var(--brand); }
+  .facts dd { font-weight: 600; color: var(--ink); }
+  .facts .tags { margin-top: 2px; }
+  @media (min-width: 1024px) {
+    .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+  }
+  @media (max-width: 599.98px) {
+    .facts { padding: var(--s4); }
+    .facts dl > div:not(.facts-areas) { grid-template-columns: 7.5rem 1fr; align-items: center; }
+  }
   .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
   .faq-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
   .faq-open > div { padding: var(--s4); border-radius: var(--r); border: var(--border-w) solid var(--border-2); }

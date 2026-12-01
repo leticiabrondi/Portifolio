@@ -68,6 +68,11 @@ main:focus, section:focus { outline: none; }
 .section { padding-block: clamp(3rem, 7vw, 5rem); }
 .section__title { font-size: var(--t-xl); font-weight: 700; letter-spacing: -.03em; max-width: 22ch; }
 .section__lead { margin-top: var(--s3); color: var(--ink-2); max-width: 62ch; font-size: 1.0625rem; }
+/* Desktop: título à esquerda e descrição à direita, alinhada pela base do título; ocupa a largura sem criar elemento novo. */
+@media (min-width: 900px) {
+  .section__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4) clamp(2rem, 5vw, 4rem); align-items: end; }
+  .section__head .section__lead { margin-top: 0; padding-bottom: 6px; }
+}
 
 /* ---------- Preferências do painel de acessibilidade ---------- */
 :root[data-links="underline"] a { text-decoration: underline !important; text-decoration-thickness: 2px !important; }
@@ -97,3 +102,8 @@ main:focus, section:focus { outline: none; }
 
 /* Seleção de texto na marca: fundo lima com texto escuro (contraste alto em todos os temas). */
 ::selection { background: var(--accent); color: var(--on-accent, #1d1529); }
+
+/* Texto alinhado à esquerda (sem justificar), com quebras mais equilibradas: evita palavra sozinha
+   na última linha e deixa a margem direita menos irregular, sem criar "rios" de espaço como o justificado. */
+p, li, dd, figcaption { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }

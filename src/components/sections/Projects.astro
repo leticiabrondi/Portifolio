@@ -23,9 +23,13 @@ const filters: { id: 'todos' | Area; label: string }[] = [
 ---
 <section class="section" id="projetos" aria-labelledby="projetos-title">
   <div class="container">
-    <p class="kicker">{t.navProjects}</p>
-    <h2 id="projetos-title" class="section__title">{t.projTitle}</h2>
-    <p class="section__lead">{t.projLead}</p>
+    <header class="section__head">
+      <div>
+      <p class="kicker">{t.navProjects}</p>
+      <h2 id="projetos-title" class="section__title">{t.projTitle}</h2>
+      </div>
+      <p class="section__lead">{t.projLead}</p>
+    </header>
 
     <div class="toolbar">
       <div class="filters" role="group" aria-label={t.filterProjects}>

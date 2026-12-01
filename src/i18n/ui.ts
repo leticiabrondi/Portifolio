@@ -103,6 +103,7 @@ export const ui = {
   institution: { pt: 'Instituição', en: 'Institution', es: 'Institución' },
   funding: { pt: 'Fomento', en: 'Funding', es: 'Financiación' },
   areas: { pt: 'Áreas', en: 'Fields', es: 'Áreas' },
+  researchFacts: { pt: 'Ficha da pesquisa', en: 'Research at a glance', es: 'Ficha de la investigación' },
   whatIsPv: { pt: 'O que é farmacovigilância?', en: 'What is pharmacovigilance?', es: '¿Qué es la farmacovigilancia?' },
   whatIsUnder: { pt: 'O que é subnotificação?', en: 'What is under-reporting?', es: '¿Qué es la subnotificación?' },
   whatIsUnderText: {
@@ -162,6 +163,7 @@ export const ui = {
   nextStep: { pt: 'Próxima etapa', en: 'Next stage', es: 'Siguiente etapa' },
   jobMore: { pt: 'Ver atividades e ferramentas', en: 'See activities and tools', es: 'Ver actividades y herramientas' },
   currentJob: { pt: 'Atual', en: 'Current', es: 'Actual' },
+  pastJob: { pt: 'Anterior', en: 'Previous', es: 'Anterior' },
   toolsSkills: { pt: 'Ferramentas e competências', en: 'Tools and skills', es: 'Herramientas y competencias' },
   languages: { pt: 'Idiomas', en: 'Languages', es: 'Idiomas' },
   studying: { pt: 'Cursando', en: 'In progress', es: 'Cursando' },

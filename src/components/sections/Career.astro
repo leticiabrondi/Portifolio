@@ -15,9 +15,13 @@ const tabs = [
 ---
 <section class="section" id="carreira" aria-labelledby="carreira-title" data-tour="carreira">
   <div class="container">
-    <p class="kicker">{t.navCareer}</p>
-    <h2 id="carreira-title" class="section__title">{t.careerTitle}</h2>
-    <p class="section__lead">{t.careerLead}</p>
+    <header class="section__head">
+      <div>
+      <p class="kicker">{t.navCareer}</p>
+      <h2 id="carreira-title" class="section__title">{t.careerTitle}</h2>
+      </div>
+      <p class="section__lead">{t.careerLead}</p>
+    </header>
 
     <div class="tabs" role="tablist" aria-label={t.careerParts}>
       {tabs.map((t, i) => (
@@ -31,11 +35,11 @@ const tabs = [
         <ol class="timeline">
           {experience.map((e) => (
             <li class:list={['job', { now: !e.end }]}>
-              {!e.end && <span class="now-badge"><span class="pulse" aria-hidden="true"></span>{t.currentJob}</span>}
-              <div class="job-head">
-                <h4>{e.role}</h4>
+              <div class="job-top">
+                {e.end ? <span class="now-badge now-badge--past">{t.pastJob}</span> : <span class="now-badge"><span class="pulse" aria-hidden="true"></span>{t.currentJob}</span>}
                 <span class="when">{fmt(e.start)} – {e.end ? fmt(e.end) : t.present}</span>
               </div>
+              <h4 class="role">{e.role}</h4>
               <p class="org">{e.org}{e.team ? ` · ${e.team}` : ''}</p>
               <p class="summary">{e.summary}</p>
               {e.end && <button class="more-btn" type="button" aria-expanded="false" aria-controls={`job-more-${e.id}`} data-job-more><span>{t.jobMore}</span><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></button>}
@@ -122,8 +126,17 @@ const tabs = [
   @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
   :global(:root[data-motion="reduce"]) .pulse { animation: none; }
   :global(:root[data-contrast="high"]) .job.now { background: var(--surface); border-width: 3px; border-color: var(--ink); }
-  .job-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); align-items: baseline; }
-  .job-head h4 { font-size: 1.12rem; }
+  .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s1) var(--s3); align-items: center; }
+  .role { font-size: 1.12rem; }
+  .now-badge--past { background: var(--surface-2); color: var(--ink-2); border: var(--border-w) solid var(--border-2); padding-inline: 10px; }
+  /* Desktop: os dois cards dividem as mesmas linhas (subgrid). Selo e datas, cargo, empresa, resumo e atividades
+     começam na mesma altura nos dois, e as ferramentas ficam presas no rodapé do card. */
+  @media (min-width: 900px) {
+    .timeline { row-gap: var(--s2); }
+    .job { grid-row: span 6; grid-template-rows: subgrid; row-gap: var(--s2); }
+    .job-more { display: contents; }
+    .job .tags { align-self: end; }
+  }
   .when { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-3); white-space: nowrap; }
   .org { color: var(--brand); font-weight: 650; font-size: .95rem; }
   .summary { color: var(--ink); }

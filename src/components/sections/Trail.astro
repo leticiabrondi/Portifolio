@@ -22,11 +22,10 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
       <h3 class="title" id="trail-title">{t.trailTitle}</h3>
       <p class="sub">{t.trailSub}</p>
     </div>
-  </div>
-
-  <div class="filters" role="group" aria-label={t.filterTrail}>
+    <div class="filters" role="group" aria-label={t.filterTrail}>
     <button type="button" class="chip" aria-pressed="true" data-area="todas">{t.all}</button>
     {areas.map((a) => <button type="button" class="chip" aria-pressed="false" data-area={a}><span class="sw" style={`background:var(--area-${a})`} aria-hidden="true"></span>{AREAS[a].label}</button>)}
+    </div>
   </div>
 
   <div class="board" role="table" aria-labelledby="trail-title">
@@ -89,9 +88,12 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
 <style>
   .trail { display: grid; gap: var(--s4); padding: clamp(1rem, 3vw, 1.75rem); border-radius: var(--r-lg); background: var(--surface); border: var(--border-w) solid var(--border); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s4); align-items: flex-end; }
+  .trail > * { min-width: 0; }
+  .head > div:first-child { flex: 1 1 18rem; min-width: 0; }
+  .head .filters { flex: 0 1 auto; }
   .title { font-size: var(--t-lg); }
   .sub { color: var(--ink-2); max-width: 56ch; margin-top: var(--s1); }
-  .filters { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .filters { display: flex; min-width: 0; max-width: 100%; gap: var(--s2); overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
   .chip {
     display: inline-flex; align-items: center; gap: var(--s2); min-height: 40px; padding: 0 var(--s4); border-radius: var(--r-pill);
     border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: var(--t-sm); white-space: nowrap;
