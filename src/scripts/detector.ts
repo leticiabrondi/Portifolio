@@ -30,13 +30,12 @@ function detect(text: string, lex: Lexicon): Hit[] {
 
 export function initDetector(root: HTMLElement) {
   const lex: Lexicon = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent || '{}');
-  const input = root.querySelector<HTMLTextAreaElement>('textarea')!;
+  const radios = [...root.querySelectorAll<HTMLInputElement>('input[type="radio"]')];
   const view = root.querySelector<HTMLElement>('[data-view]')!;
   const list = root.querySelector<HTMLElement>('[data-list]')!;
   const status = root.querySelector<HTMLElement>('[data-status]')!;
 
-  function run() {
-    const text = input.value.trim();
+  function run(text: string) {
     const hits = detect(text, lex);
     view.replaceChildren();
     let pos = 0;
@@ -62,15 +61,10 @@ export function initDetector(root: HTMLElement) {
       li.append(k, v);
       return li;
     }));
-    root.toggleAttribute('data-empty', !hits.length);
-    status.textContent = hits.length ? tc('detFound', { n: hits.length }) : tc('detNone');
+    status.textContent = tc('detFound', { n: hits.length });
   }
 
-  root.querySelector('form')!.addEventListener('submit', (e) => { e.preventDefault(); run(); });
-  root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((b) =>
-    b.addEventListener('click', () => { input.value = b.dataset.example!; run(); })
-  );
-  input.value = lex.examples[0];
-  run();
+  radios.forEach((r) => r.addEventListener('change', () => r.checked && run(r.value)));
+  run((radios.find((r) => r.checked) ?? radios[0]).value);
   status.textContent = '';
 }

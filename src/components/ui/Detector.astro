@@ -17,16 +17,16 @@ const lex = lexicon[lang];
     </div>
   </div>
 
-  <form class="det-form">
-    <label for="det-input" class="sr-only">{t.detLabel}</label>
-    <textarea id="det-input" rows="2" maxlength="280" spellcheck="false"></textarea>
-    <button type="submit" class="btn btn--primary btn--sm">{t.detRun}</button>
-  </form>
-  <div class="det-examples" role="group" aria-label={t.detExamples}>
+  <fieldset class="det-pick">
+    <legend class="det-label">{t.detPick}</legend>
     {lex.examples.map((ex, i) => (
-      <button type="button" class="chip" data-example={ex}>{t.detExample} {i + 1}</button>
+      <label class="det-opt">
+        <input type="radio" name="det-ex" value={ex} checked={i === 0} />
+        <span class="det-num" aria-hidden="true">{i + 1}</span>
+        <span class="det-say">“{ex}”</span>
+      </label>
     ))}
-  </div>
+  </fieldset>
 
   <div class="det-out">
     <div>
@@ -36,7 +36,6 @@ const lex = lexicon[lang];
     <div>
       <p class="det-label">{t.detStructured}</p>
       <ul class="det-list" data-list></ul>
-      <p class="det-empty">{t.detEmpty}</p>
     </div>
   </div>
   <p class="sr-only" role="status" data-status></p>
@@ -54,16 +53,19 @@ const lex = lexicon[lang];
   .det-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: var(--on-brand); flex: none; }
   .det-head h3 { font-size: 1.1rem; margin-bottom: 2px; }
   .det-head p { color: var(--ink-2); font-size: .95rem; }
-  .det-form { display: flex; gap: var(--s2); align-items: stretch; }
-  textarea {
-    flex: 1; min-height: 48px; resize: vertical; padding: var(--s3); border-radius: var(--r);
-    border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink); font: inherit; line-height: 1.4;
+  .det-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); border: 0; padding: 0; margin: 0; min-width: 0; }
+  .det-pick legend { padding: 0; }
+  .det-opt {
+    position: relative; display: flex; gap: var(--s2); align-items: flex-start; padding: var(--s3); min-height: 48px; cursor: pointer;
+    border-radius: var(--r); border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-size: var(--t-sm); line-height: 1.4;
+    transition: border-color .15s, background-color .15s;
   }
-  textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .det-form .btn { align-self: stretch; min-height: 48px; }
-  .det-examples { display: flex; flex-wrap: wrap; gap: var(--s2); }
-  .chip { min-height: 36px; padding: 0 var(--s3); border-radius: var(--r-pill); border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-weight: 600; font-size: var(--t-sm); }
-  .chip:hover { border-color: var(--brand); color: var(--brand); }
+  .det-opt:hover { border-color: var(--brand); }
+  .det-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .det-opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .det-opt:has(input:checked) { border-color: var(--brand); background: var(--brand-soft); color: var(--ink); box-shadow: inset 0 0 0 1px var(--brand); }
+  .det-num { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%; font-family: var(--font-mono); font-size: .75rem; font-weight: 700; border: var(--border-w) solid var(--border-2); }
+  .det-opt:has(input:checked) .det-num { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
   .det-out { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s4); }
   .det-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--s2); }
   .det-view { padding: var(--s3) var(--s4); border-radius: var(--r); background: var(--surface); border: var(--border-w) solid var(--border); line-height: 2; min-height: 3rem; }
@@ -75,9 +77,7 @@ const lex = lexicon[lang];
   :global(.det-list li) { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--r-sm); background: var(--surface); border: var(--border-w) solid var(--border); }
   :global(.det-list .k) { color: var(--brand); font-weight: 600; }
   :global(.det-list .v) { color: var(--ink); overflow-wrap: anywhere; }
-  .det-empty { display: none; color: var(--ink-3); font-size: var(--t-sm); }
-  :global([data-detector][data-empty]) .det-empty { display: block; }
   .det-note { font-size: var(--t-sm); color: var(--ink-3); }
-  @media (max-width: 899.98px) { .det-out { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 480px) { .det-form { flex-direction: column; } :global(.det-list li) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+  @media (max-width: 899.98px) { .det-out, .det-pick { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 480px) { :global(.det-list li) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 </style>

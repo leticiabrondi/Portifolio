@@ -117,21 +117,17 @@ export const ui = {
   mainProject: { pt: 'Projeto de extensão', en: 'Extension project', es: 'Proyecto de extensión' },
   detTitle: { pt: 'Teste a ideia: mini detector', en: 'Try the idea: mini detector', es: 'Prueba la idea: mini detector' },
   detLead: {
-    pt: 'Escreva como alguém escreveria num post. O detector marca medicamentos e efeitos e mostra o termo médico padrão.',
-    en: 'Write the way someone would in a post. The detector marks drugs and effects and shows the standard medical term.',
-    es: 'Escribe como alguien lo haría en una publicación. El detector marca medicamentos y efectos y muestra el término médico estándar.'
+    pt: 'Escolha um dos relatos abaixo, escritos como alguém escreveria num post. O detector marca o medicamento e o efeito e mostra o termo médico padrão.',
+    en: 'Pick one of the posts below, written the way people really write. The detector marks the drug and the effect and shows the standard medical term.',
+    es: 'Elige uno de los relatos de abajo, escritos como alguien lo haría en una publicación. El detector marca el medicamento y el efecto y muestra el término médico estándar.'
   },
-  detLabel: { pt: 'Frase para analisar', en: 'Sentence to analyse', es: 'Frase para analizar' },
-  detRun: { pt: 'Analisar', en: 'Analyse', es: 'Analizar' },
-  detExamples: { pt: 'Exemplos', en: 'Examples', es: 'Ejemplos' },
-  detExample: { pt: 'Exemplo', en: 'Example', es: 'Ejemplo' },
+  detPick: { pt: 'Escolha um relato', en: 'Pick a post', es: 'Elige un relato' },
   detResult: { pt: 'Resultado', en: 'Result', es: 'Resultado' },
   detStructured: { pt: 'Dado estruturado', en: 'Structured data', es: 'Dato estructurado' },
-  detEmpty: { pt: 'Nada encontrado. Tente um dos exemplos.', en: 'Nothing found. Try one of the examples.', es: 'No se encontró nada. Prueba uno de los ejemplos.' },
   detNote: {
-    pt: 'Demonstração simplificada, com um dicionário pequeno que roda no seu navegador. Não é o modelo da pesquisa.',
-    en: 'Simplified demo with a small dictionary that runs in your browser. It is not the research model.',
-    es: 'Demostración simplificada, con un diccionario pequeño que funciona en tu navegador. No es el modelo de la investigación.'
+    pt: 'Demonstração simplificada, feita só para estes três relatos e rodando no seu navegador. Não é o modelo da pesquisa.',
+    en: 'Simplified demo, built only for these three posts and running in your browser. It is not the research model.',
+    es: 'Demostración simplificada, hecha solo para estos tres relatos y funcionando en tu navegador. No es el modelo de la investigación.'
   },
   simadPitch: {
     pt: 'Enquanto a pesquisa mostra como penso IA, o SIMAD mostra como entrego: lidero o time e o front-end de um sistema real que liga a Defesa Civil aos moradores, nos dois sentidos.',
@@ -239,7 +235,6 @@ export const clientUi = {
   detDrug: { pt: 'medicamento', en: 'drug', es: 'medicamento' },
   detEffect: { pt: 'efeito', en: 'effect', es: 'efecto' },
   detFound: { pt: '{n} item(ns) encontrado(s)', en: '{n} item(s) found', es: '{n} elemento(s) encontrado(s)' },
-  detNone: { pt: 'Nada encontrado', en: 'Nothing found', es: 'No se encontró nada' },
   pageOf: { pt: 'Página {i} de {n}', en: 'Page {i} of {n}', es: 'Página {i} de {n}' },
   fall: { pt: 'todos', en: 'all', es: 'todos' },
   fia: { pt: 'IA e Dados', en: 'AI and Data', es: 'IA y Datos' },

@@ -120,12 +120,13 @@ test('seletor de idioma leva para a versão em inglês', async ({ page, isMobile
 });
 
 test('mini detector marca medicamento e efeito com o termo padrão', async ({ page }) => {
-  const box = page.getByRole('textbox', { name: 'Frase para analisar' });
-  await box.fill('tomei paracetamol e fiquei com dor de cabeça');
-  await page.getByRole('button', { name: 'Analisar' }).click();
+  await expect(page.locator('[data-detector] textarea')).toHaveCount(0);
   const list = page.locator('[data-list] li');
-  await expect(list).toHaveCount(2);
-  await expect(list.nth(0)).toContainText('paracetamol');
-  await expect(list.nth(1)).toContainText('Cefaleia');
-  await expect(page.locator('[data-detector] [data-status]')).toHaveText('2 item(ns) encontrado(s)');
+  await expect(list.nth(0)).toContainText('dipirona');
+  await expect(list.nth(1)).toContainText('Náusea');
+  await page.getByRole('group', { name: 'Escolha um relato' }).getByRole('radio').nth(2).check();
+  await expect(list).toHaveCount(3);
+  await expect(list.nth(0)).toContainText('amoxicilina');
+  await expect(list.nth(2)).toContainText('Prurido');
+  await expect(page.locator('[data-detector] [data-status]')).toHaveText('3 item(ns) encontrado(s)');
 });
