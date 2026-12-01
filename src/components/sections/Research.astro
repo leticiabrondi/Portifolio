@@ -22,13 +22,9 @@ const simad = projects.find((p) => p.id === 'simad')!;
         </div>
         <h2 id="pesquisa-title">{research.title}</h2>
         <p class="question">{research.question}</p>
+        <ul class="tags" aria-label={t.areas}>{research.areas.map((a) => <li>{a}</li>)}</ul>
+        <p class="meta-line">{t.advisor}: <strong>{research.advisor}</strong> · {research.institution}</p>
         </div>
-        <dl class="meta">
-          <div><dt>{t.advisor}</dt><dd>{research.advisor}</dd></div>
-          <div><dt>{t.institution}</dt><dd>{research.institution}</dd></div>
-          <div><dt>{t.funding}</dt><dd>{research.funding}</dd></div>
-          <div><dt>{t.areas}</dt><dd>{research.areas.join(' · ')}</dd></div>
-        </dl>
       </div>
 
       <!-- Desktop: as duas respostas já visíveis lado a lado (curtas, há espaço). Celular: sanfona, uma de cada vez. -->
@@ -128,7 +124,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .badge--accent { background: var(--accent); color: var(--on-accent); border-color: transparent; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
   h2 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; max-width: 30ch; overflow-wrap: break-word; hyphens: manual; }
-  .question { font-size: 1.0625rem; color: var(--ink-2); max-width: 68ch; }
+  .question { font-size: 1.0625rem; color: var(--ink-2); max-width: 75ch; }
   .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); }
   /* Etapas sem caixa: texto solto e setas entre elas, para ler como fluxo e contrastar com os blocos acima e abaixo. */
   .steps li { position: relative; }
@@ -136,9 +132,9 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .steps h3 { font-size: 1rem; margin-bottom: var(--s1); }
   .n { color: var(--ink-3); font-family: var(--font-mono); font-weight: 400; }
   .steps p { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; }
-  .meta { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); }
-  .meta dt { font-size: var(--t-sm); color: var(--ink-3); }
-  .meta dd { font-weight: 650; }
+  /* Fomento já está no selo "Bolsa CNPq"; áreas viram etiquetas; orientação e instituição numa linha discreta. */
+  .meta-line { font-size: var(--t-sm); color: var(--ink-3); }
+  .meta-line strong { color: var(--ink-2); font-weight: 650; }
   .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
   .faq-open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
   .faq-open > div { padding: var(--s4); border-radius: var(--r); border: var(--border-w) solid var(--border-2); }
@@ -163,12 +159,6 @@ const simad = projects.find((p) => p.id === 'simad')!;
   /* Desktop: texto à esquerda, telas na lateral direita; o card fica com a altura do texto. */
   @media (min-width: 1024px) {
     .main-project { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: var(--s6, 2.5rem); align-items: center; }
-  }
-  @media (min-width: 1024px) {
-    .intro { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s7); align-items: stretch; }
-    .intro-text { align-content: start; }
-    .intro-text .question { max-width: none; }
-    .meta { display: grid; align-content: space-between; gap: var(--s3); padding: var(--s4) var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
   }
   .main-project::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--accent); }
   :global(:root[data-contrast="high"]) .main-project::before { background: var(--ink); }
