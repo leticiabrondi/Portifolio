@@ -104,11 +104,11 @@ export const ui = {
   funding: { pt: 'Fomento', en: 'Funding', es: 'Financiación' },
   areas: { pt: 'Áreas', en: 'Fields', es: 'Áreas' },
   whatIsPv: { pt: 'O que é farmacovigilância?', en: 'What is pharmacovigilance?', es: '¿Qué es la farmacovigilancia?' },
-  whatIsUnder: { pt: 'Por que tantas reações não chegam às autoridades?', en: 'Why do so many reactions never reach the authorities?', es: '¿Por qué tantas reacciones no llegan a las autoridades?' },
+  whatIsUnder: { pt: 'O que é subnotificação?', en: 'What is under-reporting?', es: '¿Qué es la subnotificación?' },
   whatIsUnderText: {
-    pt: 'É a subnotificação: a maior parte das reações adversas nunca é notificada aos canais oficiais. Muitas pessoas não sabem que podem notificar, acham que o efeito é normal ou só comentam com amigos e nas redes. Isso deixa a vigilância sem enxergar parte dos riscos, e é essa lacuna que a pesquisa quer ajudar a reduzir.',
-    en: 'It’s called under-reporting: most adverse reactions are never reported through official channels. Many people don’t know they can report, think the effect is normal or only mention it to friends and on social media. That leaves surveillance blind to part of the risks, and this is the gap the research aims to help close.',
-    es: 'Es la subnotificación: la mayoría de las reacciones adversas nunca se notifica a los canales oficiales. Muchas personas no saben que pueden notificar, creen que el efecto es normal o solo lo comentan con amigos y en las redes. Eso deja a la vigilancia sin ver parte de los riesgos, y es esa brecha la que la investigación quiere ayudar a reducir.'
+    pt: 'É quando uma reação adversa acontece, mas não chega aos canais oficiais. Muita gente não sabe que pode notificar ou só comenta nas redes. Assim, a vigilância deixa de enxergar riscos, e é essa lacuna que a pesquisa quer ajudar a reduzir.',
+    en: 'It is when an adverse reaction happens but never reaches official channels. Many people don’t know they can report it or only mention it on social media. Surveillance then misses risks, and that is the gap the research aims to help close.',
+    es: 'Es cuando una reacción adversa ocurre, pero no llega a los canales oficiales. Mucha gente no sabe que puede notificar o solo lo comenta en las redes. Así, la vigilancia deja de ver riesgos, y es esa brecha la que la investigación quiere ayudar a reducir.'
   },
   whatIsPvText: {
     pt: 'É a área que acompanha a segurança dos medicamentos depois que eles chegam ao mercado: detecta, avalia e ajuda a prevenir efeitos adversos. É graças a ela que um remédio ganha um alerta novo na bula ou até sai de circulação.',
