@@ -192,7 +192,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   .gh-chart-head .gh-label { margin: 0; }
   .gh-range { display: inline-flex; border: var(--border-w) solid var(--border-2); border-radius: var(--r-pill); padding: 3px; margin: 0; }
   .gh-range label { position: relative; }
-  .gh-range input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .gh-range input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: var(--cursor-hand); }
   .gh-range span { display: grid; place-items: center; min-height: 34px; padding: 0 var(--s3); border-radius: var(--r-pill); font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
   .gh-range input:checked + span { background: var(--ink); color: var(--bg); }
   .gh-range input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -209,7 +209,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   .gh-tip[hidden] { display: none; }
   .gh-empty-chart { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); text-align: center; }
   .gh-empty-chart[hidden] { display: none; }
-  .gh-table summary { cursor: pointer; font-size: var(--t-sm); font-weight: 600; color: var(--brand); min-height: 32px; display: flex; align-items: center; }
+  .gh-table summary { cursor: var(--cursor-hand); font-size: var(--t-sm); font-weight: 600; color: var(--brand); min-height: 32px; display: flex; align-items: center; }
   .gh-table table { width: 100%; max-width: 24rem; border-collapse: collapse; font-size: var(--t-sm); margin-top: var(--s2); }
   .gh-table th, .gh-table td { text-align: left; padding: 4px 8px; border-bottom: var(--border-w) solid var(--border); }
   .gh-table td:last-child, .gh-table th:last-child { text-align: right; font-family: var(--font-mono); }

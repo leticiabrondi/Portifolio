@@ -14,7 +14,7 @@ body {
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 button, input, select { font: inherit; color: inherit; }
-button { cursor: pointer; background: none; border: 0; padding: 0; }
+button { cursor: var(--cursor-hand); background: none; border: 0; padding: 0; }
 a { color: inherit; text-underline-offset: 3px; }
 ul[class], ol[class] { list-style: none; padding: 0; }
 strong { font-weight: 650; color: var(--ink); }
@@ -107,3 +107,12 @@ main:focus, section:focus { outline: none; }
    na última linha e deixa a margem direita menos irregular, sem criar "rios" de espaço como o justificado. */
 p, li, dd, figcaption { text-wrap: pretty; }
 h1, h2, h3, h4 { text-wrap: balance; }
+
+/* Cursor: a seta do sistema fica como está; só a "mãozinha" de links e botões ganha o violeta da marca,
+   com contorno branco (legível em fundo claro e escuro), no tamanho do sistema e sem animação.
+   No alto contraste e com cores forçadas do sistema, volta o cursor padrão. */
+:root { --cursor-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='-1 -1 26 26' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg id='h'%3E%3Cpath d='M18 11v-1a2 2 0 0 0-4 0M14 10V9a2 2 0 0 0-4 0v1M10 9.5V4a2 2 0 0 0-4 0v10'/%3E%3Cpath d='M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/g%3E%3Cpath fill='#fff' d='M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z'/%3E%3Cuse href='#h' stroke='#fff' stroke-width='3.2'/%3E%3Cpath fill='#fff' d='M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82z'/%3E%3Cuse href='#h' stroke='#5b2bc4' stroke-width='1.7'/%3E%3C/svg%3E") 11 3, pointer; }
+a[href], summary, label[for], select, [role="tab"] { cursor: var(--cursor-hand); }
+button:disabled { cursor: not-allowed; }
+:root[data-contrast="high"] { --cursor-hand: pointer; }
+@media (forced-colors: active) { :root { --cursor-hand: pointer; } }

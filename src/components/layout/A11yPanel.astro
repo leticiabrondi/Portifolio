@@ -91,7 +91,7 @@ const toggles = [
   output { min-width: 4ch; text-align: center; font-family: var(--font-mono); font-size: var(--t-lg); }
   .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-2); border: var(--border-w) solid var(--border); }
   .seg label { position: relative; }
-  .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; inset: 0; cursor: var(--cursor-hand); }
   .seg span { display: grid; place-items: center; min-height: 40px; border-radius: var(--r-pill); font-weight: 600; font-size: var(--t-sm); }
   .seg input:checked + span { background: var(--brand); color: var(--on-brand); }
   .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
