@@ -8,7 +8,10 @@ export const githubAccounts = [
 
 /* "dono/repositório". Para incluir outro, é só acrescentar aqui. */
 export const githubRepos: string[] = [
-  'leticiabrondi/Portifolio'
+  'leticiabrondi/Portifolio',
+  'leticiabrondi/RunSemestre',
+  'leticiabrondi/Spotify-Americas-Data-Analysis',
+  'brondileticia/devweb-servidor-flask'
 ];
 
 export interface GhCommit { repo: string; login: string; msg: string; date: string; url: string }
