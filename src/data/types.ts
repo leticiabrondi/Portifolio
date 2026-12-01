@@ -46,7 +46,7 @@ export interface Project {
   areas: Area[];
   img?: string;
   /* telas extras no estudo de caso (a primeira é a img) */
-  gallery?: { src: string; alt: string; caption: string }[];
+  gallery?: { src: string; title: string; caption: string; alt: string }[];
   featured?: boolean;
   /* 'pesquisa': aparece só na seção de pesquisa (fora da grade de projetos) */
   placement?: 'pesquisa';

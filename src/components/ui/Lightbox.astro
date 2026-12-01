@@ -11,8 +11,8 @@ const t = useT(Astro.props.lang);
       <button class="icon-btn lb-close" type="button" data-lb-close aria-label={t.closeImage}><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
     </div>
     <figure class="lb-fig">
-      <img data-lb-img alt="" />
-      <figcaption id="lb-caption" data-lb-caption></figcaption>
+      <div class="lb-stage"><img data-lb-img alt="" /></div>
+      <figcaption id="lb-caption" tabindex="0"><strong data-lb-title></strong><span data-lb-caption></span></figcaption>
     </figure>
     <div class="lb-nav">
       <button class="icon-btn" type="button" data-lb-prev aria-label={t.prevImage}><svg class="i flip" aria-hidden="true"><use href="#i-arrow" /></svg></button>
@@ -27,16 +27,21 @@ const t = useT(Astro.props.lang);
 </script>
 
 <style>
-  .lightbox { border: 0; padding: 0; margin: auto; width: min(1200px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden; }
+  /* Tamanho fixo pela tela: a imagem se ajusta dentro do palco, então setas e texto nunca mudam de lugar */
+  .lightbox { border: 0; padding: 0; margin: auto; width: min(1200px, calc(100vw - 32px)); height: min(880px, calc(100dvh - 32px)); max-height: none; border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden; }
   .lightbox::backdrop { background: color-mix(in srgb, #0b0710 82%, transparent); }
-  .lb-inner { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(100dvh - 32px); }
+  .lb-inner { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
   .lb-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s3) var(--s3) var(--s5); border-bottom: var(--border-w) solid var(--border); }
   .lb-count { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-2); }
-  .lb-fig { display: grid; gap: var(--s3); padding: var(--s4) var(--s5); min-height: 0; overflow: auto; }
-  .lb-fig img { width: 100%; height: auto; max-height: calc(100dvh - 240px); object-fit: contain; border-radius: var(--r); background: var(--surface-2); }
-  .lb-fig figcaption { color: var(--ink-2); max-width: 75ch; }
-  .lb-nav { display: flex; justify-content: center; gap: var(--s3); padding: 0 var(--s5) var(--s4); }
+  .lb-fig { display: grid; grid-template-rows: minmax(0, 1fr) 6.5rem; gap: var(--s3); padding: var(--s4) var(--s5) 0; min-height: 0; margin: 0; }
+  .lb-stage { min-height: 0; display: grid; place-items: center; border-radius: var(--r); background: var(--surface-2); overflow: hidden; }
+  .lb-stage img { width: 100%; height: 100%; object-fit: contain; }
+  .lb-fig figcaption { display: grid; gap: 4px; align-content: start; overflow-y: auto; color: var(--ink-2); max-width: 80ch; }
+  .lb-fig figcaption strong { color: var(--ink); font-size: 1.05rem; }
+  .lb-nav { display: flex; justify-content: center; gap: var(--s3); padding: var(--s3) var(--s5) var(--s4); }
   .lb-nav .icon-btn, .lb-close { border: var(--border-w) solid var(--border-2); }
   .lb-nav .icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .lb-nav .icon-btn[hidden] { display: inline-grid; visibility: hidden; }
   .flip { transform: scaleX(-1); }
+  @media (max-width: 599.98px) { .lb-fig { grid-template-rows: minmax(0, 1fr) 9rem; padding: var(--s3) var(--s3) 0; } }
 </style>

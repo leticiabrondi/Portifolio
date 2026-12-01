@@ -1,13 +1,14 @@
 /* Galerias dos estudos de caso + foto ampliada (lightbox). */
 import { tc } from './i18n';
 
-type Item = { src: string; alt: string; caption: string };
+type Item = { src: string; title: string; alt: string; caption: string };
 
 export function initGallery() {
   const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
   if (!dlg) return;
   const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
   const cap = dlg.querySelector<HTMLElement>('[data-lb-caption]')!;
+  const ttl = dlg.querySelector<HTMLElement>('[data-lb-title]')!;
   const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
   const prev = dlg.querySelector<HTMLButtonElement>('[data-lb-prev]')!;
   const next = dlg.querySelector<HTMLButtonElement>('[data-lb-next]')!;
@@ -18,6 +19,7 @@ export function initGallery() {
     const it = items[i];
     img.src = it.src;
     img.alt = it.alt;
+    ttl.textContent = it.title;
     cap.textContent = it.caption || it.alt;
     count.textContent = tc('imageOf', { name, i: i + 1, n: items.length });
     prev.disabled = i === 0;

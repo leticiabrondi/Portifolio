@@ -22,10 +22,6 @@ const simad = projects.find((p) => p.id === 'simad')!;
         </div>
         <h2 id="pesquisa-title">{research.title}</h2>
         <p class="question">{research.question}</p>
-        <details>
-          <summary>{t.whatIsPv}</summary>
-          <p>{t.whatIsPvText}</p>
-        </details>
         </div>
         <dl class="meta">
           <div><dt>{t.advisor}</dt><dd>{research.advisor}</dd></div>
@@ -33,6 +29,17 @@ const simad = projects.find((p) => p.id === 'simad')!;
           <div><dt>{t.funding}</dt><dd>{research.funding}</dd></div>
           <div><dt>{t.areas}</dt><dd>{research.areas.join(' · ')}</dd></div>
         </dl>
+      </div>
+
+      <div class="faq">
+        <details>
+          <summary>{t.whatIsPv}</summary>
+          <p>{t.whatIsPvText}</p>
+        </details>
+        <details>
+          <summary>{t.whatIsUnder}</summary>
+          <p>{t.whatIsUnderText}</p>
+        </details>
       </div>
 
       <ol class="steps" aria-label={t.researchSteps}>
@@ -94,7 +101,9 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .meta { display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); }
   .meta dt { font-size: var(--t-sm); color: var(--ink-3); }
   .meta dd { font-weight: 650; }
-  details { border-radius: var(--r); border: var(--border-w) solid var(--border-2); max-width: 68ch; }
+  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); align-items: start; }
+  details { border-radius: var(--r); border: var(--border-w) solid var(--border-2); }
+  @media (max-width: 899.98px) { .faq { grid-template-columns: minmax(0, 1fr); } }
   summary { cursor: pointer; padding: var(--s3) var(--s4); font-weight: 650; min-height: 48px; display: flex; align-items: center; }
   details p { padding: 0 var(--s4) var(--s4); color: var(--ink-2); }
   .note { font-size: var(--t-sm); color: var(--ink-3); }
@@ -108,10 +117,10 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .intro-text { display: grid; gap: var(--s5); align-content: start; min-width: 0; }
   .mp-text { display: grid; gap: var(--s3); justify-items: start; min-width: 0; }
   @media (min-width: 1024px) {
-    .intro { grid-template-columns: minmax(0, 1fr) 17rem; gap: var(--s7); align-items: stretch; }
+    .intro { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s7); align-items: stretch; }
     .intro-text { align-content: start; }
-    .intro-text .question, .intro-text details { max-width: none; }
-    .meta { display: grid; align-content: start; gap: var(--s4); padding: var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+    .intro-text .question { max-width: none; }
+    .meta { display: grid; align-content: space-between; gap: var(--s3); padding: var(--s4) var(--s5); border-radius: var(--r-lg); background: var(--surface-2); border: var(--border-w) solid var(--border); }
   }
   .main-project::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--accent); }
   :global(:root[data-contrast="high"]) .main-project::before { background: var(--ink); }

@@ -23,7 +23,7 @@ export const experience: Localize<Experience>[] = [
       { pt: 'Análise de negócios', en: 'Business analysis', es: 'Análisis de negocios' },
       { pt: 'Requisitos', en: 'Requirements', es: 'Requisitos' },
       { pt: 'Análise de dados', en: 'Data analysis', es: 'Análisis de datos' },
-      'Power BI', 'SharePoint Online', 'SharePoint On-Premises', 'Power Automate', 'Azure', 'Scrum'
+      'Power BI', 'SharePoint Online', 'SharePoint On-Premises', 'Scrum'
     ]
   },
   {

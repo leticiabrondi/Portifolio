@@ -13,33 +13,39 @@ export const projects: Localize<Project>[] = [
     gallery: [
       {
         src: 'img/projects/simad.webp',
-        alt: { pt: 'Página inicial do SIMAD: “Se algo estiver errado perto de você, avise a Defesa Civil.”, com o botão Avisar um problema e a ilustração de um farol.', en: 'SIMAD home page: “If something is wrong near you, tell Civil Defense.”, with the Report a problem button and a lighthouse illustration.', es: 'Página de inicio del SIMAD: “Si algo está mal cerca de ti, avisa a Defensa Civil.”, con el botón Avisar un problema y la ilustración de un faro.' },
-        caption: { pt: 'Página inicial: o morador entende o serviço e avisa um problema sem rodeios.', en: 'Home page: residents get the service at a glance and report a problem right away.', es: 'Página de inicio: el vecino entiende el servicio y avisa un problema sin rodeos.' }
+        title: { pt: 'Página inicial', en: 'Home page', es: 'Página de inicio' },
+        caption: { pt: 'A primeira tela responde em uma frase o que o SIMAD faz e para quem. O botão Avisar um problema vem em destaque e o 199 fica sempre visível, porque quem chega aqui pode estar com pressa ou assustado.', en: 'The first screen says in one sentence what SIMAD does and who it is for. Report a problem stands out and 199 is always visible, because people may arrive in a hurry or scared.', es: 'La primera pantalla dice en una frase qué hace el SIMAD y para quién. Avisar un problema está destacado y el 199 siempre visible, porque quien llega puede tener prisa o miedo.' },
+        alt: { pt: 'Página inicial do SIMAD: “Se algo estiver errado perto de você, avise a Defesa Civil.”, com o botão Avisar um problema e a ilustração de um farol.', en: 'SIMAD home page: “If something is wrong near you, tell Civil Defense.”, with the Report a problem button and a lighthouse illustration.', es: 'Página de inicio del SIMAD: “Si algo está mal cerca de ti, avisa a Defensa Civil.”, con el botón Avisar un problema y la ilustración de un faro.' }
       },
       {
         src: 'img/projects/simad-avisar.webp',
-        alt: { pt: 'Tela Avisar um problema, etapa 1 de 3, com alerta para ligar 199 em risco à vida e botões grandes para alagamento, deslizamento, árvore caída, casa ou muro em risco, vento forte e outro problema.', en: 'Report a problem screen, step 1 of 3, with a call-199 warning for life-threatening risk and large buttons for flooding, landslide, fallen tree, house or wall at risk, strong wind and other.', es: 'Pantalla Avisar un problema, paso 1 de 3, con aviso para llamar al 199 en riesgo de vida y botones grandes para inundación, deslizamiento, árbol caído, casa o muro en riesgo, viento fuerte y otro problema.' },
-        caption: { pt: 'Avisar um problema: 3 passos curtos, com o 199 sempre à vista.', en: 'Report a problem: 3 short steps, with 199 always in sight.', es: 'Avisar un problema: 3 pasos cortos, con el 199 siempre a la vista.' }
+        title: { pt: 'Avisar um problema', en: 'Report a problem', es: 'Avisar un problema' },
+        caption: { pt: 'O relato é dividido em 3 passos curtos, com barra de progresso. Os tipos de problema viram botões grandes com ícone, que funcionam bem no celular e para quem lê com dificuldade. Antes de tudo, um aviso lembra de ligar 199 se houver risco à vida.', en: 'The report is split into 3 short steps with a progress bar. Problem types are large icon buttons that work well on phones and for people who struggle to read. First of all, a notice reminds people to call 199 if a life is at risk.', es: 'El relato se divide en 3 pasos cortos con barra de progreso. Los tipos de problema son botones grandes con ícono, cómodos en el celular y para quien lee con dificultad. Antes de todo, un aviso recuerda llamar al 199 si hay riesgo de vida.' },
+        alt: { pt: 'Tela Avisar um problema, etapa 1 de 3, com alerta para ligar 199 e botões grandes para alagamento, deslizamento, árvore caída, casa ou muro em risco, vento forte e outro problema.', en: 'Report a problem screen, step 1 of 3, with a call-199 warning and large buttons for flooding, landslide, fallen tree, house or wall at risk, strong wind and other.', es: 'Pantalla Avisar un problema, paso 1 de 3, con aviso para llamar al 199 y botones grandes para inundación, deslizamiento, árbol caído, casa o muro en riesgo, viento fuerte y otro.' }
       },
       {
         src: 'img/projects/simad-plano.webp',
-        alt: { pt: 'Tela Plano da minha família: aviso de que os dados ficam só no aparelho, barra de progresso do plano e lista de itens de preparação, como guardar cópias dos documentos.', en: 'My family plan screen: a note that data stays on the device, a plan progress bar and a checklist of preparation items, such as keeping copies of documents.', es: 'Pantalla Plan de mi familia: aviso de que los datos quedan solo en el dispositivo, barra de progreso del plan y lista de preparación, como guardar copias de los documentos.' },
-        caption: { pt: 'Plano da família: preparação em pequenos passos, com os dados guardados só no aparelho.', en: 'Family plan: preparing in small steps, with data kept only on the device.', es: 'Plan de la familia: preparación en pequeños pasos, con los datos guardados solo en el dispositivo.' }
+        title: { pt: 'Plano da família', en: 'Family plan', es: 'Plan de la familia' },
+        caption: { pt: 'Prevenção também é parte do produto. O plano mostra o progresso e sugere sempre o próximo passo, para não assustar. Os dados ficam só no aparelho, e a tela avisa isso logo no topo.', en: 'Prevention is part of the product too. The plan shows progress and always suggests the next step, so it never feels overwhelming. Data stays on the device, and the screen says so right at the top.', es: 'La prevención también es parte del producto. El plan muestra el progreso y siempre sugiere el próximo paso, para no abrumar. Los datos quedan solo en el dispositivo, y la pantalla lo dice arriba.' },
+        alt: { pt: 'Tela Plano da minha família: aviso de que os dados ficam só no aparelho, barra de progresso e lista de itens de preparação, como guardar cópias dos documentos.', en: 'My family plan screen: a note that data stays on the device, a progress bar and a preparation checklist, such as keeping copies of documents.', es: 'Pantalla Plan de mi familia: aviso de que los datos quedan solo en el dispositivo, barra de progreso y lista de preparación, como guardar copias de los documentos.' }
       },
       {
         src: 'img/projects/simad-painel.webp',
-        alt: { pt: 'Painel do agente da Defesa Civil com o destaque Pede ação agora, filtro de período e indicadores de ocorrências aguardando análise, críticas em aberto e em atendimento.', en: 'Civil Defense agent dashboard with a Needs action now highlight, a period filter and indicators for reports awaiting review, open critical cases and cases in progress.', es: 'Panel del agente de Defensa Civil con el destaque Requiere acción ahora, filtro de período e indicadores de ocurrencias esperando análisis, críticas abiertas y en atención.' },
-        caption: { pt: 'Painel do agente: o que pede ação aparece primeiro.', en: 'Agent dashboard: what needs action comes first.', es: 'Panel del agente: lo que requiere acción aparece primero.' }
+        title: { pt: 'Painel do agente', en: 'Agent dashboard', es: 'Panel del agente' },
+        caption: { pt: 'Do outro lado, o agente vê primeiro o que pede ação agora, com o tempo de espera. Os indicadores vêm depois, e os atalhos para triar a fila, registrar ocorrência e emitir alerta ficam no topo.', en: 'On the other side, the agent first sees what needs action now, with waiting time. Indicators come after, and shortcuts to triage the queue, log a report and send an alert sit at the top.', es: 'Del otro lado, el agente ve primero lo que requiere acción ahora, con el tiempo de espera. Los indicadores vienen después, y los atajos para triar la cola, registrar ocurrencias y emitir alertas están arriba.' },
+        alt: { pt: 'Painel do agente da Defesa Civil com o destaque Pede ação agora, filtro de período e indicadores de ocorrências.', en: 'Civil Defense agent dashboard with a Needs action now highlight, a period filter and report indicators.', es: 'Panel del agente de Defensa Civil con el destaque Requiere acción ahora, filtro de período e indicadores de ocurrencias.' }
       },
       {
         src: 'img/projects/simad-ocorrencias.webp',
-        alt: { pt: 'Lista de ocorrências com visões rápidas, busca, filtros de status e urgência e tabela com prioridade de cada caso. Nomes e endereços estão desfocados.', en: 'Report list with quick views, search, status and urgency filters and a table with each case priority. Names and addresses are blurred.', es: 'Lista de ocurrencias con vistas rápidas, búsqueda, filtros de estado y urgencia y tabla con la prioridad de cada caso. Nombres y direcciones están difuminados.' },
-        caption: { pt: 'Ocorrências: triagem por urgência e prioridade (dados pessoais desfocados).', en: 'Reports: triage by urgency and priority (personal data blurred).', es: 'Ocurrencias: triaje por urgencia y prioridad (datos personales difuminados).' }
+        title: { pt: 'Ocorrências', en: 'Reports', es: 'Ocurrencias' },
+        caption: { pt: 'A lista junta visões rápidas, como críticas abertas e sem responsável, com busca e filtros. Cada caso mostra urgência, status e por que está naquela prioridade. Nomes e endereços estão desfocados nesta imagem.', en: 'The list combines quick views, such as open critical cases and unassigned ones, with search and filters. Each case shows urgency, status and why it has that priority. Names and addresses are blurred in this image.', es: 'La lista une vistas rápidas, como críticas abiertas y sin responsable, con búsqueda y filtros. Cada caso muestra urgencia, estado y por qué tiene esa prioridad. Nombres y direcciones están difuminados en esta imagen.' },
+        alt: { pt: 'Lista de ocorrências com visões rápidas, busca, filtros de status e urgência e tabela com a prioridade de cada caso. Nomes e endereços estão desfocados.', en: 'Report list with quick views, search, status and urgency filters and a table with each case priority. Names and addresses are blurred.', es: 'Lista de ocurrencias con vistas rápidas, búsqueda, filtros de estado y urgencia y tabla con la prioridad de cada caso. Nombres y direcciones están difuminados.' }
       },
       {
         src: 'img/projects/simad-mapa.webp',
-        alt: { pt: 'Mapa de ocorrências com filtros de status, urgência e bairro e marcadores com formas diferentes por urgência: losango, quadrado e círculos. A lista lateral está desfocada.', en: 'Report map with status, urgency and neighbourhood filters and markers shaped by urgency: diamond, square and circles. The side list is blurred.', es: 'Mapa de ocurrencias con filtros de estado, urgencia y barrio y marcadores con formas según la urgencia: rombo, cuadrado y círculos. La lista lateral está difuminada.' },
-        caption: { pt: 'Mapa: urgência indicada por forma, não só por cor (lista desfocada).', en: 'Map: urgency shown by shape, not just colour (list blurred).', es: 'Mapa: urgencia indicada por forma, no solo por color (lista difuminada).' }
+        title: { pt: 'Mapa de ocorrências', en: 'Report map', es: 'Mapa de ocurrencias' },
+        caption: { pt: 'O mapa mostra onde os casos se concentram. A urgência aparece pela forma do marcador (losango, quadrado, círculo), e não só pela cor, para quem não distingue cores. A lista ao lado está desfocada nesta imagem.', en: 'The map shows where cases cluster. Urgency is shown by marker shape (diamond, square, circle), not just colour, for people who can’t tell colours apart. The side list is blurred in this image.', es: 'El mapa muestra dónde se concentran los casos. La urgencia se indica por la forma del marcador (rombo, cuadrado, círculo), no solo por el color, para quien no distingue colores. La lista lateral está difuminada en esta imagen.' },
+        alt: { pt: 'Mapa de ocorrências com filtros de status, urgência e bairro e marcadores com formas diferentes por urgência. A lista lateral está desfocada.', en: 'Report map with status, urgency and neighbourhood filters and markers shaped by urgency. The side list is blurred.', es: 'Mapa de ocurrencias con filtros de estado, urgencia y barrio y marcadores con formas según la urgencia. La lista lateral está difuminada.' }
       }
     ],
     placement: 'pesquisa',
@@ -72,6 +78,14 @@ export const projects: Localize<Project>[] = [
     kind: { pt: 'IA · automação', en: 'AI · automation', es: 'IA · automatización' },
     areas: ['ia', 'dev'],
     img: 'img/projects/read4you.webp',
+    gallery: [
+      {
+        src: 'img/projects/read4you.webp',
+        title: { pt: 'Identidade visual e prévia do README', en: 'Visual identity and README preview', es: 'Identidad visual y vista previa del README' },
+        caption: { pt: 'Antes do código, testei cores e fontes pensando em quem lê documentação técnica: mono para código, contraste alto e uma prévia do README gerado, para a pessoa ver o resultado antes de usar.', en: 'Before coding, I tested colours and fonts with documentation readers in mind: mono for code, high contrast and a preview of the generated README, so people see the result before using it.', es: 'Antes del código, probé colores y fuentes pensando en quien lee documentación técnica: mono para código, alto contraste y una vista previa del README generado, para ver el resultado antes de usarlo.' },
+        alt: { pt: 'Página do READ4YOU.md com testes de fundo e fonte em verde e roxo e uma prévia em fundo escuro do README gerado.', en: 'READ4YOU.md page with background and font tests in green and purple and a dark preview of the generated README.', es: 'Página de READ4YOU.md con pruebas de fondo y fuente en verde y morado y una vista previa oscura del README generado.' }
+      }
+    ],
     summary: {
       pt: 'Gera arquivos README.md automaticamente com IA a partir de repositórios do GitHub.',
       en: 'Automatically writes README.md files with AI from GitHub repositories.',
@@ -97,6 +111,14 @@ export const projects: Localize<Project>[] = [
     kind: { pt: 'arte generativa', en: 'generative art', es: 'arte generativo' },
     areas: ['dev', 'design'],
     img: 'img/projects/aurora.webp',
+    gallery: [
+      {
+        src: 'img/projects/aurora.webp',
+        title: { pt: 'Escolha da emoção', en: 'Choosing an emotion', es: 'Elección de la emoción' },
+        caption: { pt: 'Uma tela só, com uma pergunta e uma ação. Tons suaves e poucos elementos deixam a pessoa à vontade para escolher a emoção do momento e ver a interface se transformar em cores e sons.', en: 'A single screen with one question and one action. Soft tones and few elements let people comfortably pick their current emotion and watch the interface turn into colours and sounds.', es: 'Una sola pantalla, con una pregunta y una acción. Tonos suaves y pocos elementos dejan a la persona cómoda para elegir la emoción del momento y ver la interfaz transformarse en colores y sonidos.' },
+        alt: { pt: 'Tela do Aurora: cartão branco com o título Aurora, o texto “Escolha sua emoção do momento e se transforme.”, uma lista de emoções e o botão Transformar.', en: 'Aurora screen: white card with the title Aurora, the text “Choose your emotion and transform.”, an emotion list and the Transform button.', es: 'Pantalla de Aurora: tarjeta blanca con el título Aurora, el texto “Elige tu emoción del momento y transfórmate.”, una lista de emociones y el botón Transformar.' }
+      }
+    ],
     summary: {
       pt: 'Experiência sensorial que transforma emoções em cores e sons, em JavaScript puro.',
       en: 'A sensory experience that turns emotions into colours and sounds, in plain JavaScript.',
@@ -123,6 +145,14 @@ export const projects: Localize<Project>[] = [
     kind: 'front-end · UX',
     areas: ['dev', 'design'],
     img: 'img/projects/suavemente.webp',
+    gallery: [
+      {
+        src: 'img/projects/suavemente.webp',
+        title: { pt: 'Página inicial acolhedora', en: 'A welcoming home page', es: 'Página de inicio acogedora' },
+        caption: { pt: 'Para um tema sensível como saúde mental, a página recebe a pessoa com linguagem calma, ilustrações e verde suave. Há um único convite claro, Inicie a sua jornada, para não sobrecarregar quem chega fragilizado.', en: 'For a sensitive topic like mental health, the page welcomes people with calm language, illustrations and soft green. There is one clear invitation, Start your journey, so people who arrive vulnerable aren’t overwhelmed.', es: 'Para un tema sensible como la salud mental, la página recibe a la persona con lenguaje tranquilo, ilustraciones y verde suave. Hay una sola invitación clara, Inicia tu camino, para no abrumar a quien llega frágil.' },
+        alt: { pt: 'Página inicial do Suave Mente com menu, o título “Seja bem-vindo!”, texto de boas-vindas, o botão Inicie a sua jornada e ilustrações de pessoas cuidando da mente.', en: 'Suave Mente home page with menu, the title “Welcome!”, a welcome text, the Start your journey button and illustrations of people caring for their minds.', es: 'Página de inicio de Suave Mente con menú, el título “¡Bienvenido!”, texto de bienvenida, el botón Inicia tu camino e ilustraciones de personas cuidando la mente.' }
+      }
+    ],
     summary: {
       pt: 'Plataforma de apoio socioemocional com foco em acolhimento e acessibilidade.',
       en: 'Social-emotional support platform focused on care and accessibility.',
@@ -152,6 +182,14 @@ export const projects: Localize<Project>[] = [
     kind: 'front-end · design',
     areas: ['dev', 'design'],
     img: 'img/projects/cardfolio.webp',
+    gallery: [
+      {
+        src: 'img/projects/cardfolio.webp',
+        title: { pt: 'Card de apresentação', en: 'Intro card', es: 'Tarjeta de presentación' },
+        caption: { pt: 'Em vez de uma lista de habilidades, um card que a pessoa explora: escolhe uma área no topo e passa o mouse para ver os detalhes. A interação faz a apresentação ser lembrada.', en: 'Instead of a skills list, a card people explore: pick an area at the top and hover to see the details. The interaction makes the introduction memorable.', es: 'En lugar de una lista de habilidades, una tarjeta para explorar: se elige un área arriba y se pasa el mouse para ver los detalles. La interacción hace que la presentación se recuerde.' },
+        alt: { pt: 'Cardfólio em fundo azul-escuro: abas Front-End, Design e Python, ícones de redes e um card com foto, nome Letícia Brondi e instruções de uso.', en: 'Cardfólio on a dark blue background: Front-End, Design and Python tabs, social icons and a card with photo, the name Letícia Brondi and usage hints.', es: 'Cardfólio en fondo azul oscuro: pestañas Front-End, Design y Python, íconos de redes y una tarjeta con foto, el nombre Letícia Brondi e instrucciones de uso.' }
+      }
+    ],
     summary: {
       pt: 'Apresentação pessoal reimaginada em cards interativos e animados.',
       en: 'A personal introduction reimagined as interactive, animated cards.',
@@ -169,6 +207,14 @@ export const projects: Localize<Project>[] = [
     kind: { pt: 'design editorial', en: 'editorial design', es: 'diseño editorial' },
     areas: ['design'],
     img: 'img/projects/redesign.webp',
+    gallery: [
+      {
+        src: 'img/projects/redesign.webp',
+        title: { pt: 'Capa, lombada e contracapa', en: 'Front cover, spine and back cover', es: 'Portada, lomo y contraportada' },
+        caption: { pt: 'A capa traduz o clima do livro em textura, tipografia desenhada à mão e tons de vermelho escuro. A contracapa repete o padrão de dentes em segundo plano para manter a leitura confortável.', en: 'The cover turns the book’s mood into texture, hand-drawn type and dark red tones. The back repeats the teeth pattern in the background to keep the text comfortable to read.', es: 'La portada traduce el clima del libro en textura, tipografía dibujada a mano y tonos de rojo oscuro. La contraportada repite el patrón de dientes en segundo plano para mantener la lectura cómoda.' },
+        alt: { pt: 'Mockup do livro O Dragão Vermelho aberto, com capa vermelho-escura, título desenhado à mão, lombada e contracapa com sinopse sobre um padrão de dentes.', en: 'Mockup of the open book Red Dragon, with a dark red cover, hand-drawn title, spine and back cover with a synopsis over a teeth pattern.', es: 'Mockup del libro abierto El Dragón Rojo, con portada rojo oscuro, título dibujado a mano, lomo y contraportada con sinopsis sobre un patrón de dientes.' }
+      }
+    ],
     summary: {
       pt: 'Redesign editorial completo de "O Dragão Vermelho", de Thomas Harris.',
       en: 'Complete editorial redesign of Thomas Harris’s "Red Dragon".',

@@ -104,11 +104,18 @@ export const ui = {
   funding: { pt: 'Fomento', en: 'Funding', es: 'Financiación' },
   areas: { pt: 'Áreas', en: 'Fields', es: 'Áreas' },
   whatIsPv: { pt: 'O que é farmacovigilância?', en: 'What is pharmacovigilance?', es: '¿Qué es la farmacovigilancia?' },
-  whatIsPvText: {
-    pt: 'É a área que monitora a segurança dos medicamentos depois que chegam ao mercado. Boa parte dos efeitos adversos nunca é notificada oficialmente, e é aí que a IA entra: ler grandes volumes de texto informal e encontrar o que fica de fora.',
-    en: 'It is the field that monitors the safety of medicines once they reach the market. Many adverse effects are never officially reported, and that is where AI comes in: reading large volumes of informal text and finding what gets left out.',
-    es: 'Es el área que vigila la seguridad de los medicamentos una vez que llegan al mercado. Muchos efectos adversos nunca se notifican oficialmente, y ahí entra la IA: leer grandes volúmenes de texto informal y encontrar lo que queda fuera.'
+  whatIsUnder: { pt: 'Por que tantas reações não chegam às autoridades?', en: 'Why do so many reactions never reach the authorities?', es: '¿Por qué tantas reacciones no llegan a las autoridades?' },
+  whatIsUnderText: {
+    pt: 'É a subnotificação: a maior parte das reações adversas nunca é notificada aos canais oficiais. Muitas pessoas não sabem que podem notificar, acham que o efeito é normal ou só comentam com amigos e nas redes. Isso deixa a vigilância sem enxergar parte dos riscos, e é essa lacuna que a pesquisa quer ajudar a reduzir.',
+    en: 'It’s called under-reporting: most adverse reactions are never reported through official channels. Many people don’t know they can report, think the effect is normal or only mention it to friends and on social media. That leaves surveillance blind to part of the risks, and this is the gap the research aims to help close.',
+    es: 'Es la subnotificación: la mayoría de las reacciones adversas nunca se notifica a los canales oficiales. Muchas personas no saben que pueden notificar, creen que el efecto es normal o solo lo comentan con amigos y en las redes. Eso deja a la vigilancia sin ver parte de los riesgos, y es esa brecha la que la investigación quiere ayudar a reducir.'
   },
+  whatIsPvText: {
+    pt: 'É a área que acompanha a segurança dos medicamentos depois que eles chegam ao mercado: detecta, avalia e ajuda a prevenir efeitos adversos. É graças a ela que um remédio ganha um alerta novo na bula ou até sai de circulação.',
+    en: 'It is the field that tracks the safety of medicines after they reach the market: it detects, assesses and helps prevent adverse effects. It is why a medicine can get a new warning on its label or even be withdrawn.',
+    es: 'Es el área que sigue la seguridad de los medicamentos después de que llegan al mercado: detecta, evalúa y ayuda a prevenir efectos adversos. Gracias a ella un medicamento recibe una nueva advertencia en el prospecto o incluso se retira.'
+  },
+
   researchNote: {
     pt: 'Os resultados serão divulgados após a publicação.',
     en: 'Results will be shared after publication.',
