@@ -17,9 +17,10 @@ const get = async (path) => {
 };
 
 try {
+  const since = new Date(Date.now() - 365 * 86400000).toISOString();
   const commits = [], bytes = {};
   for (const repo of repos) {
-    const list = await get(`repos/${repo}/commits?per_page=30`);
+    const list = await get(`repos/${repo}/commits?per_page=100&since=${since}`);
     for (const c of list) {
       const login = c.author?.login;
       if (!logins.some((l) => l.toLowerCase() === login?.toLowerCase())) continue;
@@ -28,9 +29,10 @@ try {
     for (const [lang, n] of Object.entries(await get(`repos/${repo}/languages`))) bytes[lang] = (bytes[lang] || 0) + n;
   }
   commits.sort((a, b) => b.date.localeCompare(a.date));
-  const languages = Object.entries(bytes).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([l]) => l);
-  writeFileSync(out, JSON.stringify({ updated: new Date().toISOString(), commits: commits.slice(0, 10), languages }, null, 2) + '\n');
-  console.log(`Atividade do GitHub salva: ${commits.length} commit(s) de ${repos.length} repositório(s).`);
+  const languages = Object.entries(bytes).sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, bytes: n }));
+  const snap = { updated: new Date().toISOString(), dates: commits.map((c) => c.date), recent: commits.slice(0, 3), languages };
+  writeFileSync(out, JSON.stringify(snap, null, 2) + '\n');
+  console.log(`Atividade do GitHub salva: ${commits.length} commit(s) em 12 meses, ${repos.length} repositório(s).`);
 } catch (e) {
   console.warn(`Não deu para atualizar a atividade do GitHub (${e.message}). Mantendo a cópia anterior.`);
 }

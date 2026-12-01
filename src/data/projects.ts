@@ -42,7 +42,7 @@ export const projects: Localize<Project>[] = [
         caption: { pt: 'Mapa: urgência indicada por forma, não só por cor (lista desfocada).', en: 'Map: urgency shown by shape, not just colour (list blurred).', es: 'Mapa: urgencia indicada por forma, no solo por color (lista difuminada).' }
       }
     ],
-    featured: true,
+    placement: 'pesquisa',
     summary: {
       pt: 'Sistema de monitoramento e alerta de desastres feito no IFSP, que conecta a Defesa Civil e os moradores de Campo Limpo Paulista.',
       en: 'Disaster monitoring and alert system built at IFSP that connects the Civil Defense and the residents of Campo Limpo Paulista.',
@@ -117,6 +117,7 @@ export const projects: Localize<Project>[] = [
   },
   {
     id: 'suavemente',
+    featured: true,
     name: 'Suave Mente',
     year: '2024',
     kind: 'front-end · UX',

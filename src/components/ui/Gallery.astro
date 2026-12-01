@@ -1,0 +1,45 @@
+---
+/* Galeria padrão dos estudos de caso: miniaturas do mesmo tamanho; clicar abre a foto ampliada (Lightbox). */
+import { useT, BASE, type Lang } from '../../i18n';
+interface Item { src: string; alt: string; caption: string }
+interface Props { lang: Lang; id: string; name: string; items: Item[]; max?: number; compact?: boolean }
+const { lang, id, name, items, max = items.length, compact = false } = Astro.props;
+const t = useT(lang);
+const shown = items.slice(0, max);
+const rest = items.length - shown.length;
+const data = items.map((g) => ({ src: BASE + g.src, alt: g.alt, caption: g.caption }));
+---
+{items.length > 0 && (
+  <div class:list={['gallery', { 'gallery--compact': compact }]} data-gallery={id}>
+    <script type="application/json" set:html={JSON.stringify({ name, items: data })} />
+    <h4 class="g-title">{t.screens} <span class="g-count">· {items.length}</span></h4>
+    <ul class="g-grid">
+      {shown.map((g, i) => (
+        <li>
+          <button type="button" class="g-thumb" data-index={i} aria-haspopup="dialog">
+            <img src={BASE + g.src} alt="" loading="lazy" decoding="async" />
+            <span class="sr-only">{t.enlarge}: {g.caption || g.alt}</span>
+            {i === shown.length - 1 && rest > 0 && <span class="g-more">+{rest}</span>}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+<style>
+  .gallery { display: grid; gap: var(--s3); min-width: 0; width: 100%; }
+  .g-title { font-family: var(--font-mono); font-size: .75rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .g-count { color: var(--ink-3); }
+  .g-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); list-style: none; padding: 0; }
+  .gallery--compact .g-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g-thumb {
+    position: relative; display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; overflow: hidden; cursor: zoom-in;
+    border-radius: var(--r); border: var(--border-w) solid var(--border-2); background: var(--surface-2);
+    transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s;
+  }
+  .g-thumb:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--brand); }
+  .g-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .g-more { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 62%, transparent); color: var(--bg); font-family: var(--font-display, inherit); font-weight: 800; font-size: 1.5rem; }
+  @media (max-width: 599.98px) { .g-grid, .gallery--compact .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -16,7 +16,7 @@ export const experience: Localize<Experience>[] = [
     points: [
       { pt: 'Levanto requisitos e acompanho as entregas da squad, com Scrum no modelo de tribos, clusters e squads.', en: 'I gather requirements and follow the squad’s deliveries, using Scrum in a tribes, clusters and squads model.', es: 'Levanto requisitos y acompaño las entregas de la squad, con Scrum en el modelo de tribus, clusters y squads.' },
       { pt: 'Modelo e analiso dados para embasar decisões de produto e medir a performance do canal.', en: 'I model and analyse data to inform product decisions and measure channel performance.', es: 'Modelo y analizo datos para respaldar decisiones de producto y medir el rendimiento del canal.' },
-      { pt: 'Trabalho no ecossistema Microsoft: SharePoint Online e On-Premises, Power Automate e ambiente Azure.', en: 'I work across the Microsoft stack: SharePoint Online and On-Premises, Power Automate and Azure.', es: 'Trabajo en el ecosistema Microsoft: SharePoint Online y On-Premises, Power Automate y entorno Azure.' },
+      { pt: 'Trabalho no ecossistema Microsoft, principalmente com SharePoint Online e On-Premises.', en: 'I work in the Microsoft ecosystem, mainly with SharePoint Online and On-Premises.', es: 'Trabajo en el ecosistema Microsoft, principalmente con SharePoint Online y On-Premises.' },
       { pt: 'Treino usuários e apoio a validação das entregas, junto aos times de CX, UX, Research e Analytics.', en: 'I train users and help validate deliveries, alongside the CX, UX, Research and Analytics teams.', es: 'Capacito a usuarios y apoyo la validación de las entregas, junto a los equipos de CX, UX, Research y Analytics.' }
     ],
     tags: [

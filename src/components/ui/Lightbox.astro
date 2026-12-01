@@ -1,0 +1,42 @@
+---
+/* Foto ampliada da galeria: uma só para a página. Setas e teclado trocam de foto; Esc fecha. */
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const t = useT(Astro.props.lang);
+---
+<dialog class="lightbox" id="lightbox" aria-labelledby="lb-caption">
+  <div class="lb-inner">
+    <div class="lb-bar">
+      <p class="lb-count" data-lb-count aria-live="polite"></p>
+      <button class="icon-btn lb-close" type="button" data-lb-close aria-label={t.closeImage}><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
+    </div>
+    <figure class="lb-fig">
+      <img data-lb-img alt="" />
+      <figcaption id="lb-caption" data-lb-caption></figcaption>
+    </figure>
+    <div class="lb-nav">
+      <button class="icon-btn" type="button" data-lb-prev aria-label={t.prevImage}><svg class="i flip" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+      <button class="icon-btn" type="button" data-lb-next aria-label={t.nextImage}><svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import { initGallery } from '../../scripts/gallery';
+  initGallery();
+</script>
+
+<style>
+  .lightbox { border: 0; padding: 0; margin: auto; width: min(1200px, calc(100% - 32px)); max-height: calc(100dvh - 32px); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden; }
+  .lightbox::backdrop { background: color-mix(in srgb, #0b0710 82%, transparent); }
+  .lb-inner { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; max-height: calc(100dvh - 32px); }
+  .lb-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s3) var(--s3) var(--s5); border-bottom: var(--border-w) solid var(--border); }
+  .lb-count { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-2); }
+  .lb-fig { display: grid; gap: var(--s3); padding: var(--s4) var(--s5); min-height: 0; overflow: auto; }
+  .lb-fig img { width: 100%; height: auto; max-height: calc(100dvh - 240px); object-fit: contain; border-radius: var(--r); background: var(--surface-2); }
+  .lb-fig figcaption { color: var(--ink-2); max-width: 75ch; }
+  .lb-nav { display: flex; justify-content: center; gap: var(--s3); padding: 0 var(--s5) var(--s4); }
+  .lb-nav .icon-btn, .lb-close { border: var(--border-w) solid var(--border-2); }
+  .lb-nav .icon-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .flip { transform: scaleX(-1); }
+</style>

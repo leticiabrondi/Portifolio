@@ -48,6 +48,8 @@ export interface Project {
   /* telas extras no estudo de caso (a primeira é a img) */
   gallery?: { src: string; alt: string; caption: string }[];
   featured?: boolean;
+  /* 'pesquisa': aparece só na seção de pesquisa (fora da grade de projetos) */
+  placement?: 'pesquisa';
   summary: string;
   problem: string;
   role: string;
@@ -55,6 +57,8 @@ export interface Project {
   result?: string;
   tags: string[];
   links?: { label: string; href: string }[];
+  /* repositório do projeto; sem ele, o botão aponta para o perfil do GitHub */
+  github?: string;
 }
 
 export interface Education {

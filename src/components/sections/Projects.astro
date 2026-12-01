@@ -5,11 +5,14 @@ import type { Area } from '../../data/types';
 import { githubAccounts, githubRepos } from '../../data/github';
 import snapshot from '../../data/github-snapshot.json';
 import { loc } from '../../i18n';
+import Gallery from '../ui/Gallery.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const ghConfig = { accounts: githubAccounts.map((a) => ({ login: a.login, tag: loc(a.tag, lang) })), snapshot, lang };
 const t = useT(lang);
 const { projects, profile } = content(lang);
+/* SIMAD fica só na Pesquisa; o projeto em destaque vem primeiro na grade */
+const gridProjects = projects.filter((p) => p.placement !== 'pesquisa').sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 const base = BASE;
 const filters: { id: 'todos' | Area; label: string }[] = [
   { id: 'todos', label: t.fAll },
@@ -35,7 +38,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
     <p class="sr-only" aria-live="polite" id="projStatus"></p>
 
     <ul class="grid" id="projList">
-      {projects.map((p) => (
+      {gridProjects.map((p) => (
         <li class:list={['item', { featured: p.featured }]} data-areas={p.areas.join(' ')}>
           <button type="button" class="card" aria-haspopup="dialog" data-open={`dlg-${p.id}`}>
             <span class="media" aria-hidden="true">
@@ -57,18 +60,38 @@ const filters: { id: 'todos' | Area; label: string }[] = [
     <section class="gh" id="ghPanel" aria-labelledby="gh-title" data-repos={githubRepos.join(' ')} hidden>
       <script type="application/json" id="ghData" set:html={JSON.stringify(ghConfig)} />
       <div class="gh-head">
-        <div>
-          <h3 id="gh-title">{t.ghTitle}</h3>
-          <p class="gh-last" data-gh-last></p>
-        </div>
+        <h3 id="gh-title">{t.ghTitle}</h3>
         <p class="gh-state" data-gh-state><span class="live-dot" aria-hidden="true"></span><span data-gh-state-text></span></p>
       </div>
-      <h4 class="gh-label">{t.ghCommits}</h4>
-      <ol class="gh-commits" data-gh-list></ol>
+      <div class="gh-kpis" data-gh-kpis></div>
+      <div class="gh-chart-wrap">
+        <div class="gh-chart-head">
+          <h4 class="gh-label" id="gh-chart-title" data-gh-chart-title>{t.ghChart}</h4>
+          <fieldset class="gh-range">
+            <legend class="sr-only">{t.ghRange}</legend>
+            <label><input type="radio" name="gh-range" value="d30" /><span>{t.ghR30}</span></label>
+            <label><input type="radio" name="gh-range" value="w12" checked /><span>{t.ghR12w}</span></label>
+            <label><input type="radio" name="gh-range" value="m12" /><span>{t.ghR12m}</span></label>
+          </fieldset>
+        </div>
+        <div class="gh-chart" data-gh-chart>
+          <svg role="img" aria-label={t.ghChart} data-gh-svg preserveAspectRatio="none"></svg>
+          <div class="gh-tip" data-gh-tip hidden></div>
+          <p class="gh-empty-chart" data-gh-empty hidden></p>
+        </div>
+        <details class="gh-table">
+          <summary>{t.ghTable}</summary>
+          <table><thead><tr><th scope="col">{t.ghPeriod}</th><th scope="col">Commits</th></tr></thead><tbody data-gh-tbody></tbody></table>
+        </details>
+      </div>
       <div class="gh-foot">
         <div>
           <h4 class="gh-label">{t.ghLangs}</h4>
           <ul class="gh-langs" data-gh-langs></ul>
+        </div>
+        <div>
+          <h4 class="gh-label">{t.ghCommits}</h4>
+          <ol class="gh-commits" data-gh-list></ol>
         </div>
         <div>
           <h4 class="gh-label">{t.ghProfiles}</h4>
@@ -95,11 +118,6 @@ const filters: { id: 'todos' | Area; label: string }[] = [
       <div class="sheet__inner">
         <div class="grab" aria-hidden="true"></div>
         <button class="icon-btn close" type="button" data-close aria-label={t.closeDetails}><svg class="i" aria-hidden="true"><use href="#i-close" /></svg></button>
-        {p.gallery?.length
-          ? <ul class="shots" tabindex="0" aria-label={`${t.screenOf} ${p.name}`}>
-              {p.gallery.map((g) => <li><figure><img src={base + g.src} alt={g.alt} loading="lazy" decoding="async" /><figcaption>{g.caption}</figcaption></figure></li>)}
-            </ul>
-          : p.img && <img class="sheet__img" src={base + p.img} alt={`${t.screenOf} ${p.name}`} width="1200" height="700" loading="lazy" />}
         <div class="sheet__body">
           <p class="meta">{p.year} · {p.kind}</p>
           <h2 id={`dlg-${p.id}-t`}>{p.name}</h2>
@@ -110,7 +128,11 @@ const filters: { id: 'todos' | Area; label: string }[] = [
             {p.result && <div><dt>{t.result}</dt><dd>{p.result}</dd></div>}
           </dl>
           <ul class="tags" aria-label={t.tech}>{p.tags.map((t) => <li>{t}</li>)}</ul>
-          {p.links && <p class="links">{p.links.map((l) => <a class="btn btn--ghost btn--sm" href={l.href} target="_blank" rel="noopener">{l.label}</a>)}</p>}
+          <p class="links">
+            <a class="btn btn--ghost btn--sm" href={p.github ?? profile.links.github} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github" /></svg>{t.projectOnGithub}<span class="sr-only">{t.newTab}</span></a>
+            {p.links?.map((l) => <a class="btn btn--ghost btn--sm" href={l.href} target="_blank" rel="noopener">{l.label}<span class="sr-only">{t.newTab}</span></a>)}
+          </p>
+          <Gallery lang={lang} id={`gal-${p.id}`} name={p.name} items={p.gallery ?? (p.img ? [{ src: p.img, alt: `${t.screenOf} ${p.name}`, caption: '' }] : [])} />
         </div>
       </div>
     </dialog>
@@ -157,13 +179,47 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   :global(.gh-commits .repo) { grid-column: 1 / -1; font-family: var(--font-mono); font-size: .8rem; color: var(--brand); }
   :global(.gh-tag) { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: var(--r-pill); background: var(--brand-soft); color: var(--brand); font-family: var(--font-mono); font-size: .7rem; vertical-align: 1px; }
   :global(.gh-empty) { color: var(--ink-3); }
-  .gh-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s5); margin-top: var(--s3); }
-  .gh-langs { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; padding: 0; }
-  :global(.gh-langs li) { padding: 4px var(--s3); border-radius: var(--r-pill); background: var(--highlight); color: var(--ink); font-size: var(--t-sm); font-weight: 600; }
+  .gh-foot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: var(--s6); margin-top: var(--s3); }
+  .gh-kpis { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  :global(.gh-kpi) { flex: 1 1 8rem; max-width: 16rem; padding: var(--s3) var(--s4); border-radius: var(--r); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+  :global(.gh-kpi dt) { font-size: var(--t-sm); color: var(--ink-3); }
+  :global(.gh-kpi dd) { font-weight: 700; font-size: 1.05rem; }
+  .gh-chart-wrap { display: grid; gap: var(--s3); padding: var(--s4) var(--s5); border-radius: var(--r-lg); border: var(--border-w) solid var(--border); }
+  .gh-chart-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+  .gh-chart-head .gh-label { margin: 0; }
+  .gh-range { display: inline-flex; border: var(--border-w) solid var(--border-2); border-radius: var(--r-pill); padding: 3px; margin: 0; }
+  .gh-range label { position: relative; }
+  .gh-range input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .gh-range span { display: grid; place-items: center; min-height: 34px; padding: 0 var(--s3); border-radius: var(--r-pill); font-size: var(--t-sm); font-weight: 600; color: var(--ink-2); }
+  .gh-range input:checked + span { background: var(--ink); color: var(--bg); }
+  .gh-range input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .gh-chart { position: relative; height: 180px; }
+  .gh-chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  :global(.gh-chart .bar) { fill: var(--brand); }
+  :global(.gh-chart .hit:hover + .bar), :global(.gh-chart .bar.is-on) { fill: var(--ink); }
+  :global(.gh-chart .hit) { fill: transparent; }
+  :global(.gh-chart .grid) { stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  :global(.gh-chart .base) { stroke: var(--border-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  :global(.gh-axis) { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-3); }
+  :global(.gh-ymax) { position: absolute; top: -2px; left: 0; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-3); background: var(--surface); padding-right: 6px; }
+  .gh-tip { position: absolute; z-index: 2; pointer-events: none; padding: 6px 10px; border-radius: var(--r-sm); background: var(--ink); color: var(--bg); font-size: var(--t-sm); white-space: nowrap; transform: translate(-50%, calc(-100% - 8px)); }
+  .gh-tip[hidden] { display: none; }
+  .gh-empty-chart { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink-3); text-align: center; }
+  .gh-empty-chart[hidden] { display: none; }
+  .gh-table summary { cursor: pointer; font-size: var(--t-sm); font-weight: 600; color: var(--brand); min-height: 32px; display: flex; align-items: center; }
+  .gh-table table { width: 100%; max-width: 24rem; border-collapse: collapse; font-size: var(--t-sm); margin-top: var(--s2); }
+  .gh-table th, .gh-table td { text-align: left; padding: 4px 8px; border-bottom: var(--border-w) solid var(--border); }
+  .gh-table td:last-child, .gh-table th:last-child { text-align: right; font-family: var(--font-mono); }
+  :global(.gh-langs li) { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) 3rem; align-items: center; gap: var(--s2); font-size: var(--t-sm); }
+  :global(.gh-langs .track) { height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+  :global(.gh-langs .fill) { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
+  :global(.gh-langs .pct) { font-family: var(--font-mono); color: var(--ink-2); text-align: right; }
+  .gh-langs { display: grid; gap: var(--s2); list-style: none; padding: 0; }
   .gh-profiles { list-style: none; padding: 0; display: grid; gap: var(--s1); }
   .gh-profiles a { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: var(--ink); font-weight: 600; }
   .gh-profiles a:hover { color: var(--brand); }
-  @media (max-width: 599.98px) { .gh-foot { grid-template-columns: minmax(0, 1fr); } :global(.gh-commits a) { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 1023.98px) { .gh-foot { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 599.98px) { .gh-chart-wrap { padding: var(--s3); } :global(.gh-commits a) { grid-template-columns: minmax(0, 1fr); } }
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
   .grid[hidden] { display: none; }
   .item { display: flex; }
@@ -176,7 +232,7 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   }
   .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border-2); }
   .media { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); }
-  .media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
   .featured .media { aspect-ratio: auto; height: 100%; min-height: 12rem; }
   .featured .card { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
   .placeholder {
@@ -209,11 +265,6 @@ const filters: { id: 'todos' | Area; label: string }[] = [
   .sheet__inner { position: relative; max-height: inherit; overflow-y: auto; overscroll-behavior: contain; }
   .grab { display: none; }
   .close { position: absolute; top: 12px; right: 12px; z-index: 2; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); }
-  .shots { display: flex; gap: var(--s3); overflow-x: auto; scroll-snap-type: x mandatory; list-style: none; padding: var(--s5) clamp(1.25rem, 4vw, 2.25rem) var(--s2); background: var(--surface-2); }
-  .shots li { flex: 0 0 88%; scroll-snap-align: center; }
-  .shots { align-items: flex-start; }
-  .shots img { width: 100%; height: auto; border-radius: var(--r); border: var(--border-w) solid var(--border); }
-  .shots figcaption { margin-top: var(--s2); font-size: var(--t-sm); color: var(--ink-2); }
   .sheet__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .sheet__body { padding: var(--s6) clamp(1.25rem, 4vw, 2.25rem) var(--s6); display: grid; gap: var(--s4); }
   .sheet__body h2 { font-size: var(--t-xl); }

@@ -60,8 +60,11 @@ for (const m of modes.slice(0, 2)) {
     await expect(page.locator('#ghPanel [data-gh-list] li').first()).toBeVisible();
     await audit(page);
     await page.locator('#projetos [data-filter="todos"]').click();
-    await page.locator('#projList [data-open="dlg-simad"]').click();
-    await expect(page.locator('#dlg-simad .shots img').first()).toBeVisible();
+    await page.locator('#pesquisa [data-open="dlg-simad"]').click();
+    await expect(page.locator('#dlg-simad .g-thumb').first()).toBeVisible();
+    await audit(page);
+    await page.locator('#dlg-simad .g-thumb').nth(1).click();
+    await expect(page.locator('#lightbox')).toBeVisible();
     await audit(page);
   });
 }

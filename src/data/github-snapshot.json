@@ -1,80 +1,19 @@
 {
-  "updated": "2026-12-01T00:43:21.864Z",
-  "commits": [
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "atualização nas certificações",
-      "date": "2025-05-18T17:21:47Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/4b1af68733e29d519ad15cffa8c9b09c328cb10f"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "correção nos caminhos das imagens dos projetos",
-      "date": "2025-05-15T17:47:43Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/7dfd9538f445ce22d90284b6410082bd50ac9240"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "correção das fotos dos projetos",
-      "date": "2025-05-14T00:43:21Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/cabeadacb76a1807125b918aa567b2273e846bc2"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "correção das fotos dos projetos",
-      "date": "2025-05-14T00:41:07Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/f066446829b2d0a470f71dcde4f0b4aac7d02faf"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "correção das fotos dos projetos",
-      "date": "2025-05-14T00:36:33Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/dea061ebac6ff65cfa309628e59fa815dba03948"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "alterações para a publicação",
-      "date": "2025-05-13T14:32:01Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/175967bbebd096946f068a1803f525ad194de415"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "atualização das páginas e links",
-      "date": "2025-05-13T13:35:14Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/7472d397645931e3b49f4263918143a7da49f501"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "atualização das páginas e links",
-      "date": "2025-05-13T13:33:52Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/0d07064346113fd913fc52b1474166cadc289819"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "atualização das páginas e links",
-      "date": "2025-05-13T13:32:29Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/5f2aa0326ee34bfc83a7c58ef7b63c973be9a3f5"
-    },
-    {
-      "repo": "leticiabrondi/Portifolio",
-      "login": "leticiabrondi",
-      "msg": "termino da adição de projetos",
-      "date": "2025-05-13T13:22:25Z",
-      "url": "https://github.com/leticiabrondi/Portifolio/commit/d5bd10d805ee6ca87251bfe5a70c06fc841f4b18"
-    }
-  ],
+  "updated": "2026-12-01T00:57:33.654Z",
+  "dates": [],
+  "recent": [],
   "languages": [
-    "HTML",
-    "CSS",
-    "JavaScript"
+    {
+      "name": "HTML",
+      "bytes": 20378
+    },
+    {
+      "name": "CSS",
+      "bytes": 15084
+    },
+    {
+      "name": "JavaScript",
+      "bytes": 8659
+    }
   ]
 }

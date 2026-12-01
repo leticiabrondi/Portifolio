@@ -1,0 +1,48 @@
+---
+/* Navegação lateral por seções (só no desktop largo): 5 linhas, a seção atual fica marcada. */
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const t = useT(Astro.props.lang);
+const items = [
+  { id: 'inicio', label: t.navHome },
+  { id: 'pesquisa', label: t.navResearch },
+  { id: 'carreira', label: t.navCareer },
+  { id: 'projetos', label: t.navProjects },
+  { id: 'contato', label: t.navContact }
+];
+---
+<nav class="snav" aria-label={t.sectionNav}>
+  <ol>
+    {items.map((it, i) => (
+      <li><a href={`#${it.id}`} data-snav={it.id} aria-current={i === 0 ? 'location' : undefined}><span class="lbl">{it.label}</span><span class="line" aria-hidden="true"></span></a></li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-snav]')];
+  const sections = links.map((a) => document.getElementById(a.dataset.snav!)).filter(Boolean) as HTMLElement[];
+  const setActive = (id: string) => links.forEach((a) => a.dataset.snav === id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'));
+  // a seção atual é a que cruza a linha a 35% da altura da tela
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) setActive((e.target as HTMLElement).id); });
+  }, { rootMargin: '-35% 0px -64% 0px' });
+  sections.forEach((s) => io.observe(s));
+</script>
+
+<style>
+  .snav { display: none; }
+  @media (min-width: 1240px) {
+    .snav { display: block; position: fixed; right: 20px; top: 50%; transform: translateY(-50%); z-index: 40; }
+    ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+    a { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-height: 32px; padding: 0 4px; color: var(--ink-3); text-decoration: none; border-radius: var(--r-sm); }
+    .line { width: 18px; height: 3px; border-radius: 2px; background: currentColor; transition: width .25s var(--ease), background-color .25s; }
+    .lbl { font-size: var(--t-sm); font-weight: 650; padding: 2px 8px; border-radius: var(--r-pill); background: var(--surface); box-shadow: var(--shadow); color: var(--ink);
+      opacity: 0; transform: translateX(6px); transition: opacity .2s, transform .2s var(--ease); pointer-events: none; }
+    a:hover .lbl, a:focus-visible .lbl, .snav:hover a[aria-current] .lbl { opacity: 1; transform: none; }
+    a:hover, a:focus-visible { color: var(--brand); }
+    a[aria-current] { color: var(--brand); }
+    a[aria-current] .line { width: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .line, .lbl { transition: none; } }
+</style>

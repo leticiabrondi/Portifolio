@@ -12,4 +12,5 @@ export const githubRepos: string[] = [
 ];
 
 export interface GhCommit { repo: string; login: string; msg: string; date: string; url: string }
-export interface GhSnapshot { updated: string; commits: GhCommit[]; languages: string[] }
+/* dates: datas dos commits dela nos últimos 12 meses (para o gráfico); recent: os mais recentes, com mensagem */
+export interface GhSnapshot { updated: string; dates: string[]; recent: GhCommit[]; languages: { name: string; bytes: number }[] }

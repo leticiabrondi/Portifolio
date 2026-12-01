@@ -42,33 +42,32 @@ test('Esc fecha o painel e devolve o foco ao botão', async ({ page }) => {
   await expect(opener).toBeFocused();
 });
 
-for (const where of ['#projetos', '#pesquisa']) {
-  test(`estudo de caso do SIMAD abre de ${where} e devolve o foco`, async ({ page }) => {
-    const card = page.locator(`${where} [data-open="dlg-simad"]`);
-    await card.click();
-    const dlg = page.getByRole('dialog', { name: 'SIMAD' });
-    await expect(dlg).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(dlg).toBeHidden();
-    await expect(card).toBeFocused();
-  });
-}
+test('SIMAD fica só na pesquisa, abre o projeto e devolve o foco', async ({ page }) => {
+  await expect(page.locator('#projList [data-open="dlg-simad"]')).toHaveCount(0);
+  await expect(page.locator('#projList .item').first()).toContainText('Suave Mente');
+  const card = page.locator('#pesquisa [data-open="dlg-simad"]');
+  await card.click();
+  const dlg = page.getByRole('dialog', { name: 'SIMAD' });
+  await expect(dlg).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dlg).toBeHidden();
+  await expect(card).toBeFocused();
+});
 
 test('filtro de projetos mostra só a área escolhida', async ({ page }) => {
   await page.getByRole('button', { name: 'Design', exact: true }).click();
-  await expect(page.locator('#projList .item:not([hidden])')).toHaveCount(5);
+  const shown = page.locator('#projList .item:not([hidden])');
+  await expect(shown.first()).toBeVisible();
+  for (const areas of await shown.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.areas!))) expect(areas).toContain('design');
 });
 
-test('projetos mostram 5 por página e a paginação leva ao restante', async ({ page }) => {
+test('projetos mostram até 5 por página; com 5 ou menos, a paginação some', async ({ page }) => {
   const visible = page.locator('#projList .item:not([hidden]):not([data-page-hidden])');
-  await expect(visible).toHaveCount(5);
+  const total = await page.locator('#projList .item').count();
+  await expect(visible).toHaveCount(Math.min(total, 5));
   const pager = page.getByRole('navigation', { name: 'Páginas de projetos' });
-  await pager.getByRole('button', { name: 'Página 2' }).click();
-  await expect(visible).toHaveCount(1);
-  await expect(pager.getByRole('button', { name: 'Página 2' })).toHaveAttribute('aria-current', 'page');
-  await page.getByRole('button', { name: 'Design', exact: true }).click();
-  await expect(visible).toHaveCount(5);
-  await expect(pager).toBeHidden();
+  if (total <= 5) await expect(pager).toBeHidden();
+  else await expect(pager).toBeVisible();
 });
 
 test('tour percorre os 4 passos e fecha', async ({ page }) => {
@@ -155,5 +154,30 @@ test('GitHub ao vivo mostra commits buscados na hora', async ({ page }) => {
   await expect(page.locator('[data-gh-state]')).toHaveAttribute('data-mode', 'live');
   await expect(page.locator('#ghPanel')).toContainText('novo portfólio em Astro');
   await expect(page.locator('#ghPanel')).not.toContainText('commit de outra pessoa');
-  await expect(page.locator('[data-gh-last]')).toContainText('Último commit');
+  await expect(page.locator('[data-gh-kpis]')).toContainText('Último commit');
+  await expect(page.locator('[data-gh-svg] rect.bar[height]:not([height="0"])')).toHaveCount(1);
+  await page.locator('#ghPanel label').filter({ hasText: '30 dias' }).click();
+  await expect(page.locator('[data-gh-chart-title]')).toHaveText('Commits por dia, últimos 30 dias');
+});
+
+test('galeria do projeto abre a foto ampliada e navega pelas telas', async ({ page }) => {
+  await page.locator('#pesquisa [data-open="dlg-simad"]').click();
+  await page.locator('#dlg-simad .g-thumb').first().click();
+  const lb = page.locator('#lightbox');
+  await expect(lb).toBeVisible();
+  await expect(lb.locator('[data-lb-count]')).toHaveText('SIMAD · 1 de 6');
+  await page.keyboard.press('ArrowRight');
+  await expect(lb.locator('[data-lb-count]')).toHaveText('SIMAD · 2 de 6');
+  await page.keyboard.press('Escape');
+  await expect(lb).toBeHidden();
+  await expect(page.locator('#dlg-simad .g-thumb').first()).toBeFocused();
+  await expect(page.locator('#dlg-simad a', { hasText: 'Ver no GitHub' })).toHaveAttribute('href', 'https://github.com/leticiabrondi');
+});
+
+test('navegação lateral por seções marca a seção atual (desktop largo)', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const nav = page.getByRole('navigation', { name: 'Ir para a seção' });
+  await expect(nav).toBeVisible();
+  await nav.getByRole('link', { name: 'Projetos' }).click();
+  await expect(nav.getByRole('link', { name: 'Projetos' })).toHaveAttribute('aria-current', 'location');
 });
