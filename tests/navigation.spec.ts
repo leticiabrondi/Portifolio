@@ -102,10 +102,10 @@ test('versões em inglês e espanhol têm idioma e textos próprios', async ({ p
   await page.goto('./en/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Letícia Brondi');
-  await expect(page.getByText('Open to internships and junior roles')).toBeVisible();
+  await expect(page.getByText('Open to junior roles', { exact: true })).toBeVisible();
   await page.goto('./es/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
-  await expect(page.getByText('Abierta a pasantías y puestos junior')).toBeVisible();
+  await expect(page.getByText('Abierta a puestos junior', { exact: true })).toBeVisible();
 });
 
 test('seletor de idioma leva para a versão em inglês', async ({ page, isMobile }) => {
@@ -122,7 +122,7 @@ test('seletor de idioma leva para a versão em inglês', async ({ page, isMobile
 test('mini detector marca medicamento e efeito com o termo padrão', async ({ page }) => {
   await expect(page.locator('[data-detector] textarea')).toHaveCount(0);
   const toggle = page.locator('[data-det-toggle]');
-  if (await toggle.isVisible()) { // celular: começa recolhido e abre pelo botão
+  { // começa recolhido e abre pelo botão
     await expect(page.locator('#det-body')).toBeHidden();
     await toggle.click();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');

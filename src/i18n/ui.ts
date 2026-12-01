@@ -229,9 +229,9 @@ export const ui = {
   // contato
   contactTitle: { pt: 'Vamos conversar?', en: 'Let’s talk?', es: '¿Hablamos?' },
   contactLead: {
-    pt: 'Estou aberta a vagas júnior e de estágio em IA, Dados e Desenvolvimento, e a colaborações em pesquisa.',
-    en: 'I’m open to junior and internship roles in AI, Data and Development, and to research collaborations.',
-    es: 'Estoy abierta a puestos junior y de prácticas en IA, Datos y Desarrollo, y a colaboraciones de investigación.'
+    pt: 'Estou aberta a vagas júnior em IA, Dados e Desenvolvimento, e a colaborações em pesquisa.',
+    en: 'I’m open to junior roles in AI, Data and Development, and to research collaborations.',
+    es: 'Estoy abierta a puestos junior en IA, Datos y Desarrollo, y a colaboraciones de investigación.'
   },
   writeEmail: { pt: 'Escrever um e-mail', en: 'Write me an e-mail', es: 'Escribir un e-mail' },
   orWriteTo: { pt: 'ou use o endereço', en: 'or use the address', es: 'o usa la dirección' },

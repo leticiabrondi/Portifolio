@@ -14,10 +14,9 @@ export const experience: Localize<Experience>[] = [
       es: 'Hago de puente entre las áreas de negocio y el equipo técnico del portal corporativo, la intranet que usan los empleados del banco.'
     },
     points: [
-      { pt: 'Levanto requisitos e acompanho as entregas da squad, com Scrum no modelo de tribos, clusters e squads.', en: 'I gather requirements and follow the squad’s deliveries, using Scrum in a tribes, clusters and squads model.', es: 'Levanto requisitos y acompaño las entregas de la squad, con Scrum en el modelo de tribus, clusters y squads.' },
+      { pt: 'Levanto requisitos e acompanho as entregas da squad, em Scrum.', en: 'I gather requirements and follow the squad’s deliveries, using Scrum.', es: 'Levanto requisitos y acompaño las entregas de la squad, con Scrum.' },
       { pt: 'Modelo e analiso dados para embasar decisões de produto e medir a performance do canal.', en: 'I model and analyse data to inform product decisions and measure channel performance.', es: 'Modelo y analizo datos para respaldar decisiones de producto y medir el rendimiento del canal.' },
-      { pt: 'Trabalho no ecossistema Microsoft, principalmente com SharePoint Online e On-Premises.', en: 'I work in the Microsoft ecosystem, mainly with SharePoint Online and On-Premises.', es: 'Trabajo en el ecosistema Microsoft, principalmente con SharePoint Online y On-Premises.' },
-      { pt: 'Treino usuários e apoio a validação das entregas, junto aos times de CX, UX, Research e Analytics.', en: 'I train users and help validate deliveries, alongside the CX, UX, Research and Analytics teams.', es: 'Capacito a usuarios y apoyo la validación de las entregas, junto a los equipos de CX, UX, Research y Analytics.' }
+      { pt: 'Atuo com SharePoint Online e On-Premises e apoio a validação e o treinamento com CX, UX, Research e Analytics.', en: 'I work with SharePoint Online and On-Premises and support validation and training with CX, UX, Research and Analytics.', es: 'Trabajo con SharePoint Online y On-Premises y apoyo la validación y la capacitación con CX, UX, Research y Analytics.' }
     ],
     tags: [
       { pt: 'Análise de negócios', en: 'Business analysis', es: 'Análisis de negocios' },
@@ -38,10 +37,9 @@ export const experience: Localize<Experience>[] = [
       es: 'Soporte técnico de primer nivel: la base que me enseñó a escuchar al usuario antes de resolver.'
     },
     points: [
-      { pt: 'Atendi usuários em problemas de hardware, software e redes, com comunicação direta e clara.', en: 'Helped users with hardware, software and network issues, with clear, direct communication.', es: 'Atendí a usuarios en problemas de hardware, software y redes, con comunicación directa y clara.' },
-      { pt: 'Diagnostiquei e resolvi incidentes, documentando os chamados para garantir agilidade e rastreabilidade.', en: 'Diagnosed and solved incidents, documenting tickets for speed and traceability.', es: 'Diagnostiqué y resolví incidentes, documentando los tickets para garantizar agilidad y trazabilidad.' },
-      { pt: 'Fiz manutenção preventiva e corretiva e configurações básicas de rede.', en: 'Did preventive and corrective maintenance and basic network setup.', es: 'Hice mantenimiento preventivo y correctivo y configuraciones básicas de red.' },
-      { pt: 'Usei lógica e análise técnica para resolver problemas em equipe, em ambiente corporativo.', en: 'Applied logic and technical analysis to solve problems as a team in a corporate setting.', es: 'Apliqué lógica y análisis técnico para resolver problemas en equipo, en un entorno corporativo.' }
+      { pt: 'Atendi usuários em problemas de hardware, software e redes.', en: 'Helped users with hardware, software and network issues.', es: 'Atendí a usuarios en problemas de hardware, software y redes.' },
+      { pt: 'Diagnostiquei e resolvi incidentes, documentando os chamados para dar rastreabilidade.', en: 'Diagnosed and solved incidents, documenting tickets for traceability.', es: 'Diagnostiqué y resolví incidentes, documentando los tickets para dar trazabilidad.' },
+      { pt: 'Fiz manutenção preventiva e corretiva e configurações básicas de rede.', en: 'Did preventive and corrective maintenance and basic network setup.', es: 'Hice mantenimiento preventivo y correctivo y configuraciones básicas de red.' }
     ],
     tags: [
       { pt: 'Suporte N1', en: 'L1 support', es: 'Soporte N1' },

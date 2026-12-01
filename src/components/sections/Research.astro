@@ -82,7 +82,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
         {t.caseStudy}<svg class="i" aria-hidden="true"><use href="#i-arrow" /></svg>
       </button>
       </div>
-      <Gallery lang={lang} id="gal-simad-research" name={simad.name} items={simad.gallery ?? []} max={4} compact />
+      <Gallery lang={lang} id="gal-simad-research" name={simad.name} items={simad.gallery ?? []} side />
     </article>
   </div>
 </section>
@@ -160,6 +160,10 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .intro { display: grid; gap: var(--s5); }
   .intro-text { display: grid; gap: var(--s5); align-content: start; min-width: 0; }
   .mp-text { display: grid; gap: var(--s3); justify-items: start; min-width: 0; }
+  /* Desktop: texto à esquerda, telas na lateral direita; o card fica com a altura do texto. */
+  @media (min-width: 1024px) {
+    .main-project { grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: var(--s6, 2.5rem); align-items: center; }
+  }
   @media (min-width: 1024px) {
     .intro { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s7); align-items: stretch; }
     .intro-text { align-content: start; }

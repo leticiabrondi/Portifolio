@@ -2,22 +2,22 @@
 /* Galeria padrão dos estudos de caso: miniaturas do mesmo tamanho; clicar abre a foto ampliada (Lightbox). */
 import { useT, BASE, type Lang } from '../../i18n';
 interface Item { src: string; title?: string; alt: string; caption: string }
-interface Props { lang: Lang; id: string; name: string; items: Item[]; max?: number; compact?: boolean }
-const { lang, id, name, items, max = items.length, compact = false } = Astro.props;
+interface Props { lang: Lang; id: string; name: string; items: Item[]; max?: number; compact?: boolean; side?: boolean }
+const { lang, id, name, items, max = items.length, compact = false, side = false } = Astro.props;
 const t = useT(lang);
 const shown = items.slice(0, max);
 const rest = items.length - shown.length;
 const data = items.map((g) => ({ src: BASE + g.src, title: g.title ?? '', alt: g.alt, caption: g.caption }));
 ---
 {items.length > 0 && (
-  <div class:list={['gallery', { 'gallery--compact': compact }]} data-gallery={id}>
+  <div class:list={['gallery', { 'gallery--compact': compact, 'gallery--side': side }]} data-gallery={id}>
     <script type="application/json" set:html={JSON.stringify({ name, items: data })} />
     <h4 class="g-title">{t.screens} <span class="g-count">· {items.length}</span></h4>
     <ul class="g-grid">
       {shown.map((g, i) => (
         <li>
           <button type="button" class="g-thumb" data-index={i} aria-haspopup="dialog">
-            <span class="g-img"><img src={BASE + g.src} alt="" loading="lazy" decoding="async" />{i === shown.length - 1 && rest > 0 && <span class="g-more">+{rest}</span>}</span>
+            <span class="g-img"><img src={BASE + g.src} alt="" loading="lazy" decoding="async" />{i === shown.length - 1 && rest > 0 && <span class="g-more">+{rest}</span>}{side && i === 3 && items.length > 4 && <span class="g-more g-more--m" aria-hidden="true">+{items.length - 4}</span>}</span>
             <span class="g-name"><span class="sr-only">{t.enlarge}: </span>{g.title || g.alt}</span>
           </button>
         </li>
@@ -43,5 +43,13 @@ const data = items.map((g) => ({ src: BASE + g.src, title: g.title ?? '', alt: g
   .g-img img { width: 100%; height: 100%; object-fit: contain; background: var(--surface-2); }
   .g-name { font-size: var(--t-sm); font-weight: 600; line-height: 1.3; }
   .g-more { position: absolute; inset: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--ink) 62%, transparent); color: var(--bg); font-family: var(--font-display, inherit); font-weight: 800; font-size: 1.5rem; }
+  /* Lateral do card (SIMAD no desktop): 3 x 2, todas as telas, sem "+N". No celular mostra 4 e "+N" na quarta. */
+  .gallery--side .g-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3) var(--s2); }
+  .gallery--side .g-name { font-size: .8rem; }
+  .g-more--m { display: none; }
+  @media (max-width: 599.98px) {
+    .gallery--side li:nth-child(n+5) { display: none; }
+    .gallery--side .g-more--m { display: grid; }
+  }
   @media (max-width: 599.98px) { .g-grid, .gallery--compact .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
