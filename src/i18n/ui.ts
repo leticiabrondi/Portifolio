@@ -226,6 +226,10 @@ export const ui = {
     en: 'I’m open to junior and internship roles in AI, Data and Development, and to research collaborations.',
     es: 'Estoy abierta a puestos junior y de prácticas en IA, Datos y Desarrollo, y a colaboraciones de investigación.'
   },
+  writeEmail: { pt: 'Escrever um e-mail', en: 'Write me an e-mail', es: 'Escribir un e-mail' },
+  orWriteTo: { pt: 'ou use o endereço', en: 'or use the address', es: 'o usa la dirección' },
+  mailSubject: { pt: 'Contato pelo seu portfólio', en: 'Reaching out via your portfolio', es: 'Contacto desde tu portafolio' },
+  mailBody: { pt: 'Olá, Letícia! Vi seu portfólio e gostaria de conversar sobre ', en: 'Hi Letícia! I saw your portfolio and would like to talk about ', es: '¡Hola, Letícia! Vi tu portafolio y me gustaría hablar sobre ' },
   copyEmail: { pt: 'Copiar e-mail', en: 'Copy e-mail', es: 'Copiar e-mail' },
   lattes: { pt: 'Currículo Lattes', en: 'Lattes CV', es: 'Currículum Lattes' },
   cvPdf: { pt: 'Currículo PDF', en: 'Résumé PDF', es: 'Currículum PDF' },

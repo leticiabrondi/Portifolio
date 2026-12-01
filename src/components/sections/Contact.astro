@@ -6,10 +6,11 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const { profile } = content(lang);
 const base = BASE;
+/* mailto já abre o app de e-mail com destinatário, assunto e saudação: a pessoa só escreve a mensagem */
+const mailto = `mailto:${profile.email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(t.mailBody)}`;
 const socials = [
   { href: profile.links.linkedin, label: 'LinkedIn', icon: 'linkedin' },
   { href: profile.links.github, label: 'GitHub', icon: 'github' },
-  { href: profile.links.behance, label: 'Behance', icon: 'behance' },
   ...(profile.links.lattes ? [{ href: profile.links.lattes, label: t.lattes, icon: 'cap' }] : [])
 ];
 ---
@@ -23,8 +24,11 @@ const socials = [
       </div>
       <div class="actions">
       <div class="email">
-        <a class="btn btn--primary" href={`mailto:${profile.email}`}><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>{profile.email}</a>
-        <button class="btn btn--ghost" type="button" data-copy={profile.email}><svg class="i" aria-hidden="true"><use href="#i-copy" /></svg>{t.copyEmail}</button>
+        <a class="btn btn--primary btn--write" href={mailto}><svg class="i" aria-hidden="true"><use href="#i-mail" /></svg>{t.writeEmail}</a>
+        <p class="addr">
+          <span>{t.orWriteTo} <strong>{profile.email}</strong></span>
+          <button class="copy" type="button" data-copy={profile.email}><svg class="i" aria-hidden="true"><use href="#i-copy" /></svg>{t.copyEmail}</button>
+        </p>
       </div>
       <ul class="socials">
         {socials.map((s) => (
@@ -49,9 +53,14 @@ const socials = [
   .box .kicker { color: var(--on-brand); opacity: .85; }
   h2 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; letter-spacing: -.03em; }
   .lead { max-width: 55ch; font-size: 1.0625rem; opacity: .92; }
-  .email { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s2); }
+  .email { display: grid; gap: var(--s3); margin-top: var(--s2); }
+  .btn--write { justify-content: center; min-height: 52px; font-size: 1.02rem; }
+  .addr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s3); font-size: var(--t-sm); color: var(--on-brand); }
+  .addr strong { color: inherit; font-weight: 650; overflow-wrap: anywhere; user-select: all; }
+  .copy { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 var(--s3); border-radius: var(--r-pill); background: transparent; color: var(--on-brand); border: var(--border-w) solid color-mix(in srgb, var(--on-brand) 45%, transparent); font-weight: 600; font-size: var(--t-sm); }
+  .copy:hover { background: color-mix(in srgb, var(--on-brand) 12%, transparent); }
+  .copy .i { width: 16px; height: 16px; }
   .email .btn--primary { background: var(--on-brand); color: var(--brand); }
-  .email .btn--ghost { background: transparent; color: var(--on-brand); border-color: currentColor; }
   .socials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
   .socials li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .socials a { width: 100%; display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border-radius: var(--r-pill); text-decoration: none; color: var(--on-brand); border: var(--border-w) solid color-mix(in srgb, var(--on-brand) 35%, transparent); font-weight: 550; }
@@ -61,10 +70,9 @@ const socials = [
   :global(.toast.is-on) { opacity: 1; transform: translate(-50%, 0); }
   @media (max-width: 899.98px) { .toast { bottom: calc(var(--tabbar-h) + 28px + env(safe-area-inset-bottom)); } }
   @media (max-width: 479.98px) { .socials { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 599.98px) { .email, .email .btn { width: 100%; } .email .btn { font-size: .92rem; } }
+  @media (max-width: 599.98px) { .email .btn { width: 100%; } }
   @media (min-width: 1024px) {
     .box { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s7); justify-items: stretch; }
     .email { margin-top: 0; }
-    .email .btn--primary { flex: 1; justify-content: center; }
   }
 </style>
