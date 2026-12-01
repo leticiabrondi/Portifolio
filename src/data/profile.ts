@@ -8,7 +8,7 @@ export const profile: Localize<Profile> = {
   tagline: { pt: 'Dados com contexto, IA com propósito.', en: 'Data with context, AI with purpose.', es: 'Datos con contexto, IA con propósito.' },
   intro: {
     pt: 'Pesquiso IA generativa com bolsa CNPq, trabalho com dados e requisitos no Bradesco e lidero o front-end de um projeto de extensão no IFSP. Em tudo, começo por quem vai usar: transformo informação desorganizada em decisões claras e experiências simples.',
-    en: 'I research generative AI on a CNPq scholarship, work with data and requirements at Bradesco and lead the front-end of an extension project at IFSP. In all of it, I start with the people who will use it: I turn messy information into clear decisions and simple experiences.',
+    en: 'I research generative AI on a CNPq scholarship, work with data and requirements at Bradesco and lead the front-end of an extension project at IFSP. In everything I do, I start with the people who will use it: I turn messy information into clear decisions and simple experiences.',
     es: 'Investigo IA generativa con beca CNPq, trabajo con datos y requisitos en Bradesco y lidero el front-end de un proyecto de extensión en el IFSP. En todo, empiezo por quien lo va a usar: convierto información desordenada en decisiones claras y experiencias simples.'
   },
 
