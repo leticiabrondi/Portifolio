@@ -49,6 +49,7 @@ export const projects: Localize<Project>[] = [
       }
     ],
     placement: 'pesquisa',
+    closedSource: true,
     summary: {
       pt: 'Sistema de monitoramento e alerta de desastres feito no IFSP, que conecta a Defesa Civil e os moradores de Campo Limpo Paulista.',
       en: 'Disaster monitoring and alert system built at IFSP that connects Civil Defense with the residents of Campo Limpo Paulista.',

@@ -98,6 +98,7 @@ export const ui = {
   // pesquisa
   ic: { pt: 'Iniciação científica', en: 'Undergraduate research', es: 'Iniciación científica' },
   scholarship: { pt: 'Bolsa', en: 'Scholarship', es: 'Beca' },
+  fundingBadge: { pt: 'Bolsa CNPq', en: 'CNPq scholarship', es: 'Beca CNPq' },
   researchSteps: { pt: 'Etapas da pesquisa', en: 'Research stages', es: 'Etapas de la investigación' },
   advisor: { pt: 'Orientador', en: 'Advisor', es: 'Director' },
   institution: { pt: 'Instituição', en: 'Institution', es: 'Institución' },

@@ -176,7 +176,8 @@ test('galeria do projeto abre a foto ampliada e navega pelas telas', async ({ pa
   await page.keyboard.press('Escape');
   await expect(lb).toBeHidden();
   await expect(page.locator('#dlg-simad .g-thumb').first()).toBeFocused();
-  await expect(page.locator('#dlg-simad a', { hasText: 'Ver no GitHub' })).toHaveAttribute('href', 'https://github.com/leticiabrondi');
+  // SIMAD tem código fechado: sem link para o GitHub
+  await expect(page.locator('#dlg-simad a', { hasText: 'Ver no GitHub' })).toHaveCount(0);
 });
 
 test('navegação lateral por seções marca a seção atual (desktop largo)', async ({ page }) => {

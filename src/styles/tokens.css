@@ -3,6 +3,8 @@
    Violeta (criatividade, imaginação, tech com personalidade) é a cor da marca;
    lima é a faísca de energia e destaque. Sem o azul padrão de currículo.
    Modos: tema (claro/escuro/sistema) × contraste (normal/alto). Todos os pares de texto ≥ 4,5:1.
+   Escuro: texto principal levemente abaixo do branco puro e lima menos saturado, para evitar brilho
+   excessivo e vibração em fundo escuro (orientação de temas escuros do Material Design).
    ============================================================ */
 :root {
   --font-sans: 'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -51,29 +53,29 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #110d18; --surface: #1a1424; --surface-2: #241c31;
-    --ink: #f3effa; --ink-2: #c9c0d8; --ink-3: #a499b5;
+    --ink: #ebe6f3; --ink-2: #c9c0d8; --ink-3: #a499b5;
     --border: rgba(255, 255, 255, .09); --border-2: rgba(255, 255, 255, .18);
     --brand: #b89cff; --on-brand: #1a0b3d; --brand-soft: rgba(184, 156, 255, .13);
-    --accent: #d4f75c; --on-accent: #1a1a08; --highlight: rgba(212, 247, 92, .26); --live: #a8e85a;
+    --accent: #c9e86a; --on-accent: #1a1a08; --highlight: rgba(201, 232, 106, .24); --live: #a8e85a;
     --bar-bg: rgba(17, 13, 24, .84);
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
     --shadow-lg: 0 24px 60px rgba(0, 0, 0, .6); --scrim: rgba(0, 0, 0, .7);
     --net: 184, 156, 255;
-    --net-node: 212, 247, 92;
+    --net-node: 201, 232, 106;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #110d18; --surface: #1a1424; --surface-2: #241c31;
-  --ink: #f3effa; --ink-2: #c9c0d8; --ink-3: #a499b5;
+  --ink: #ebe6f3; --ink-2: #c9c0d8; --ink-3: #a499b5;
   --border: rgba(255, 255, 255, .09); --border-2: rgba(255, 255, 255, .18);
   --brand: #b89cff; --on-brand: #1a0b3d; --brand-soft: rgba(184, 156, 255, .13);
-  --accent: #d4f75c; --on-accent: #1a1a08; --highlight: rgba(212, 247, 92, .26); --live: #a8e85a;
+  --accent: #c9e86a; --on-accent: #1a1a08; --highlight: rgba(201, 232, 106, .24); --live: #a8e85a;
   --bar-bg: rgba(17, 13, 24, .84);
   --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 30px rgba(0, 0, 0, .3);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, .6); --scrim: rgba(0, 0, 0, .7);
   --net: 184, 156, 255;
-  --net-node: 212, 247, 92;
+  --net-node: 201, 232, 106;
   color-scheme: dark;
 }
 

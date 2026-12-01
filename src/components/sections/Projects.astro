@@ -127,10 +127,10 @@ const filters: { id: 'todos' | Area; label: string }[] = [
             {p.result && <div><dt>{t.result}</dt><dd>{p.result}</dd></div>}
           </dl>
           <ul class="tags" aria-label={t.tech}>{p.tags.map((t) => <li>{t}</li>)}</ul>
-          <p class="links">
-            <a class="btn btn--ghost btn--sm" href={p.github ?? profile.links.github} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github" /></svg>{t.projectOnGithub}<span class="sr-only">{t.newTab}</span></a>
+          {(!p.closedSource || p.links?.length) && <p class="links">
+            {!p.closedSource && <a class="btn btn--ghost btn--sm" href={p.github ?? profile.links.github} target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github" /></svg>{t.projectOnGithub}<span class="sr-only">{t.newTab}</span></a>}
             {p.links?.map((l) => <a class="btn btn--ghost btn--sm" href={l.href} target="_blank" rel="noopener">{l.label}<span class="sr-only">{t.newTab}</span></a>)}
-          </p>
+          </p>}
           <Gallery lang={lang} id={`gal-${p.id}`} name={p.name} items={p.gallery ?? (p.img ? [{ src: p.img, alt: `${t.screenOf} ${p.name}`, caption: '' }] : [])} />
         </div>
       </div>

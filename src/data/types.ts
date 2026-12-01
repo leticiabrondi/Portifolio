@@ -59,6 +59,8 @@ export interface Project {
   links?: { label: string; href: string }[];
   /* repositório do projeto; sem ele, o botão aponta para o perfil do GitHub */
   github?: string;
+  /** Código fechado (ex.: SIMAD, que pode virar empresa): não mostra link do GitHub. */
+  closedSource?: boolean;
 }
 
 export interface Education {
