@@ -39,7 +39,9 @@ export function initTour() {
   function place(target: HTMLElement) {
     const r = target.getBoundingClientRect(), pad = 8;
     const top = Math.max(r.top - pad, 8);
-    const bottom = Math.min(r.bottom + pad, window.innerHeight - 8);
+    // no celular o destaque para acima da gaveta do tour, para os dois nunca se sobreporem
+    const floor = isMobile() ? window.innerHeight - pop.offsetHeight - 10 : window.innerHeight - 8;
+    const bottom = Math.min(r.bottom + pad, floor);
     Object.assign(spot.style, {
       top: `${top}px`, left: `${Math.max(r.left - pad, 6)}px`,
       width: `${Math.min(r.width + pad * 2, window.innerWidth - 12)}px`, height: `${Math.max(bottom - top, 40)}px`

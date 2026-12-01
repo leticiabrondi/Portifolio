@@ -40,15 +40,29 @@ const t = useT(lang);
     box-shadow: 0 0 0 4px var(--accent), 0 0 0 200vmax var(--scrim);
     transition: all .45s var(--ease);
   }
+  /* Superfície invertida (figura e fundo): o balão é escuro com texto claro, o oposto da página,
+     então nunca se confunde com o conteúdo atrás. O lima liga o balão ao anel de destaque. */
   .tour__pop {
+    --tp-bg: #1d1529; --tp-ink: #ffffff; --tp-ink-2: #ddd5ec; --tp-line: rgba(255, 255, 255, .28);
     position: fixed; z-index: 91; width: min(360px, calc(100% - 32px)); padding: var(--s5);
-    border-radius: var(--r-lg); background: var(--surface); color: var(--ink);
-    border: var(--border-w) solid var(--border-2); box-shadow: var(--shadow-lg);
+    border-radius: var(--r-lg); background: var(--tp-bg); color: var(--tp-ink);
+    border: var(--border-w) solid var(--tp-line); border-top: 4px solid var(--accent);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, .45);
     transition: top .45s var(--ease), left .45s var(--ease);
   }
-  .tour__step { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--brand); }
-  .tour__title { font-size: var(--t-lg); margin: var(--s1) 0 var(--s2); }
-  .tour__text { color: var(--ink-2); }
+  /* No tema escuro a inversão vira um balão claro sobre a página escura */
+  :global(:root[data-theme="dark"]) .tour__pop { --tp-bg: #f4f0fa; --tp-ink: #1d1529; --tp-ink-2: #463b58; --tp-line: rgba(29, 21, 41, .28); --tp-step: #5b2bc4; }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .tour__pop { --tp-bg: #f4f0fa; --tp-ink: #1d1529; --tp-ink-2: #463b58; --tp-line: rgba(29, 21, 41, .28); --tp-step: #5b2bc4; }
+  }
+  .tour__pop .btn--ghost:hover { border-color: var(--tp-step, var(--accent)); color: var(--tp-step, var(--accent)); }
+  :global(:root[data-contrast="high"]) .tour__pop { --tp-bg: #000000; --tp-ink: #ffffff; --tp-ink-2: #ffffff; --tp-line: #ffffff; --tp-step: var(--accent); }
+  .tour__step { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--tp-step, var(--accent)); }
+  .tour__title { font-size: var(--t-lg); margin: var(--s1) 0 var(--s2); color: var(--tp-ink); }
+  .tour__text { color: var(--tp-ink-2); line-height: 1.55; }
+  .tour__pop .btn--ghost { background: transparent; color: var(--tp-ink); border-color: var(--tp-line); }
+  .tour__pop .btn--primary { background: var(--accent); color: var(--on-accent); }
+  .tour__pop :focus-visible { outline-color: var(--accent); }
   .tour__actions { display: flex; gap: var(--s2); margin-top: var(--s4); align-items: center; }
   .spacer { flex: 1; }
   .invite {
