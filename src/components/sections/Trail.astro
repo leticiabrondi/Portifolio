@@ -115,18 +115,20 @@ const skillsFor = (a: Area) => skillGroups.filter((g) => g.area === a).flatMap((
   .sw { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
 
   .board { display: grid; border-top: var(--border-w) solid var(--border); }
-  .row { display: grid; grid-template-columns: minmax(10rem, 1.1fr) repeat(3, minmax(0, 1fr)); border-bottom: var(--border-w) solid var(--border); transition: opacity .3s; }
+  .row { display: grid; grid-template-columns: minmax(12rem, 1.3fr) repeat(3, minmax(0, 1fr)); border-bottom: var(--border-w) solid var(--border); transition: opacity .3s; }
   .row.is-dim { opacity: .28; }
-  .year { padding: var(--s3) var(--s3); border-left: var(--border-w) dashed var(--border); display: grid; }
+  .year { padding: var(--s2) var(--s3); border-left: var(--border-w) dashed var(--border); display: grid; }
   .y { font-family: var(--font-mono); font-weight: 600; }
   .milestone { font-size: var(--t-sm); color: var(--ink-3); line-height: 1.35; }
-  .lane-label { padding: var(--s3) var(--s3) var(--s3) 0; display: grid; gap: var(--s2); align-content: start; }
+  .lane-label { padding: var(--s2) var(--s3) var(--s2) 0; display: grid; gap: 2px; align-content: start; }
   .lane-name { font-weight: 700; display: flex; align-items: center; gap: var(--s2); }
   .lane-name::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--c); }
-  .lane-skills { display: flex; flex-wrap: wrap; gap: 4px; }
-  .lane-skills li { font-size: .75rem; color: var(--ink-3); padding: 1px 7px; border-radius: var(--r-pill); border: var(--border-w) solid var(--border); }
-  .cell { padding: var(--s3); border-left: var(--border-w) dashed var(--border); display: flex; flex-direction: column; gap: var(--s2); align-items: flex-start; }
-  .course { display: flex; align-items: center; gap: var(--s2); padding: 6px 10px 6px 6px; border-radius: var(--r); text-align: left; min-height: 44px; border: var(--border-w) solid transparent; }
+  /* Quadro compacto: habilidades como uma linha de texto (sem pílulas) e linhas mais baixas. */
+  .lane-skills { display: block; font-size: .78rem; line-height: 1.45; color: var(--ink-3); }
+  .lane-skills li { display: inline; }
+  .lane-skills li:not(:last-child)::after { content: " · "; }
+  .cell { padding: var(--s2); border-left: var(--border-w) dashed var(--border); display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+  .course { display: flex; align-items: center; gap: var(--s2); padding: 4px 8px 4px 4px; border-radius: var(--r); text-align: left; min-height: 36px; font-size: .9rem; border: var(--border-w) solid transparent; }
   .course:hover { background: var(--surface-2); }
   .course[aria-pressed="true"] { background: var(--surface-2); border-color: var(--c); }
   .bubble { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }

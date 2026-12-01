@@ -130,7 +130,8 @@ const simad = projects.find((p) => p.id === 'simad')!;
   h2 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; max-width: 30ch; overflow-wrap: break-word; hyphens: manual; }
   .question { font-size: 1.0625rem; color: var(--ink-2); max-width: 68ch; }
   .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s3); }
-  .steps li { padding: var(--s4); border-radius: var(--r); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+  /* Etapas sem caixa: texto solto e setas entre elas, para ler como fluxo e contrastar com os blocos acima e abaixo. */
+  .steps li { position: relative; }
   .icon { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-soft); color: var(--brand); margin-bottom: var(--s3); }
   .steps h3 { font-size: 1rem; margin-bottom: var(--s1); }
   .n { color: var(--ink-3); font-family: var(--font-mono); font-weight: 400; }
@@ -172,10 +173,15 @@ const simad = projects.find((p) => p.id === 'simad')!;
   .mp-meta { font-family: var(--font-mono); font-size: var(--t-sm); color: var(--ink-3); }
   .main-project h3 { font-size: var(--t-xl); font-weight: 750; letter-spacing: -.03em; }
   .mp-summary { font-size: 1.0625rem; max-width: 68ch; }
-  @media (max-width: 1100px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 899.98px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* Celular: etapas viram uma linha do tempo compacta (ícone à esquerda, sem caixa), o que corta a rolagem sem esconder conteúdo. */
-  @media (max-width: 599.98px) {
+  @media (min-width: 900px) {
+    .steps { gap: var(--s5); }
+    .steps li:not(:last-child)::after { content: ""; position: absolute; top: 19px; left: 52px; right: calc(var(--s5) * -1 + 10px); height: 2px; background: color-mix(in srgb, var(--brand) 40%, transparent); }
+    .steps li:not(:last-child)::before { content: ""; position: absolute; top: 15px; right: calc(var(--s5) * -1 + 11px); width: 9px; height: 9px; border-top: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); border-right: 2px solid color-mix(in srgb, var(--brand) 40%, transparent); transform: rotate(45deg); }
+    :global(:root[data-contrast="high"]) .steps li::after { background: var(--ink); }
+    :global(:root[data-contrast="high"]) .steps li::before { border-color: var(--ink); }
+  }
+  /* Tablet e celular: linha do tempo vertical compacta (ícone à esquerda, sem caixa). */
+  @media (max-width: 899.98px) {
     .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: var(--s3); padding: 0 0 var(--s4); background: none; border: 0; border-radius: 0; position: relative; }
     .steps li:not(:last-child)::before { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--border-2); }
@@ -187,7 +193,7 @@ const simad = projects.find((p) => p.id === 'simad')!;
   @media (max-width: 599.98px) {
     .steps.js-stepper li:not(.is-current) { display: none; }
     .steps.js-stepper li::before { display: none; }
-    .steps.js-stepper li { padding: var(--s4); min-height: 9rem; border-radius: var(--r); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+    .steps.js-stepper li { min-height: 8rem; padding-bottom: var(--s2); }
     .st-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
     .st-dots { display: flex; gap: 6px; }
     .st-dot { width: 40px; height: 40px; border-radius: 50%; border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink-2); font-family: var(--font-mono); font-weight: 600; }
