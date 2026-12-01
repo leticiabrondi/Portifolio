@@ -4,63 +4,85 @@ import { useT, type Lang } from '../../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useT(lang);
-const toggles = [
-  { key: 'contrast', on: 'high', label: t.contrast, hint: t.contrastHint },
-  { key: 'font', on: 'legible', label: t.legible, hint: t.legibleHint },
-  { key: 'spacing', on: 'wide', label: t.spacing, hint: t.spacingHint },
-  { key: 'links', on: 'underline', label: t.links, hint: t.linksHint },
-  { key: 'motion', on: 'reduce', label: t.motion, hint: t.motionHint }
-];
+const sw = (key: string, on: string, label: string, hint: string) => ({ key, on, label, hint });
+const textToggles = [sw('font', 'legible', t.legible, t.legibleHint), sw('spacing', 'wide', t.spacing, t.spacingHint), sw('links', 'underline', t.links, t.linksHint)];
+const colorToggles = [sw('contrast', 'high', t.contrast, t.contrastHint)];
+const motionToggles = [sw('motion', 'reduce', t.motion, t.motionHint)];
 ---
-<dialog class="panel" id="a11yPanel" aria-labelledby="a11yTitle">
+<dialog class="panel" id="a11yPanel" aria-labelledby="a11yTitle" aria-describedby="a11ySub">
   <div class="panel__inner">
     <header class="panel__head">
-      <h2 id="a11yTitle">{t.a11y}</h2>
+      <span class="handle" aria-hidden="true"></span>
+      <span class="head-icon" aria-hidden="true"><svg class="i"><use href="#i-access" /></svg></span>
+      <div class="head-text">
+        <h2 id="a11yTitle">{t.a11y}</h2>
+        <p id="a11ySub">{t.a11ySub}</p>
+      </div>
       <button class="icon-btn" type="button" data-close aria-label={t.a11yClose}>
         <svg class="i" aria-hidden="true"><use href="#i-close" /></svg>
       </button>
     </header>
 
-    <div class="group">
-      <p class="label" id="sizeLabel">{t.textSize}</p>
-      <div class="stepper" role="group" aria-labelledby="sizeLabel">
-        <button type="button" class="step" data-scale="-1" aria-label={t.textSmaller}>
-          <svg class="i" aria-hidden="true"><use href="#i-minus" /></svg>
-        </button>
-        <output id="scaleValue" aria-live="polite">100%</output>
-        <button type="button" class="step" data-scale="1" aria-label={t.textBigger}>
-          <svg class="i" aria-hidden="true"><use href="#i-plus" /></svg>
-        </button>
-      </div>
+    <div class="panel__body">
+      <section class="block" aria-labelledby="grp-text">
+        <h3 class="block__title" id="grp-text">{t.grpText}</h3>
+        <div class="row">
+          <p class="row__label" id="sizeLabel">{t.textSize}</p>
+          <div class="stepper" role="group" aria-labelledby="sizeLabel">
+            <button type="button" class="step" data-scale="-1" aria-label={t.textSmaller}><svg class="i" aria-hidden="true"><use href="#i-minus" /></svg></button>
+            <output id="scaleValue" aria-live="polite">100%</output>
+            <button type="button" class="step" data-scale="1" aria-label={t.textBigger}><svg class="i" aria-hidden="true"><use href="#i-plus" /></svg></button>
+          </div>
+        </div>
+        <ul class="switches">
+          {textToggles.map((x) => (
+            <li><button type="button" class="switch" role="switch" aria-checked="false" data-pref={x.key} data-on={x.on} aria-describedby={`hint-${x.key}`}>
+              <span class="switch__text"><span class="switch__label">{x.label}</span><span class="switch__hint" id={`hint-${x.key}`}>{x.hint}</span></span>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            </button></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="grp-colors">
+        <h3 class="block__title" id="grp-colors">{t.grpColors}</h3>
+        <fieldset class="row row--col">
+          <legend class="row__label">{t.theme}</legend>
+          <div class="seg">
+            <label><input type="radio" name="theme" value="system" /><span>{t.themeSystem}</span></label>
+            <label><input type="radio" name="theme" value="light" /><span><svg class="i" aria-hidden="true"><use href="#i-sun" /></svg>{t.themeLight}</span></label>
+            <label><input type="radio" name="theme" value="dark" /><span><svg class="i" aria-hidden="true"><use href="#i-moon" /></svg>{t.themeDark}</span></label>
+          </div>
+        </fieldset>
+        <ul class="switches">
+          {colorToggles.map((x) => (
+            <li><button type="button" class="switch" role="switch" aria-checked="false" data-pref={x.key} data-on={x.on} aria-describedby={`hint-${x.key}`}>
+              <span class="switch__text"><span class="switch__label">{x.label}</span><span class="switch__hint" id={`hint-${x.key}`}>{x.hint}</span></span>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            </button></li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="block" aria-labelledby="grp-motion">
+        <h3 class="block__title" id="grp-motion">{t.grpMotion}</h3>
+        <ul class="switches">
+          {motionToggles.map((x) => (
+            <li><button type="button" class="switch" role="switch" aria-checked="false" data-pref={x.key} data-on={x.on} aria-describedby={`hint-${x.key}`}>
+              <span class="switch__text"><span class="switch__label">{x.label}</span><span class="switch__hint" id={`hint-${x.key}`}>{x.hint}</span></span>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            </button></li>
+          ))}
+        </ul>
+      </section>
+      <p class="note">{t.a11yNote}</p>
     </div>
 
-    <fieldset class="group">
-      <legend class="label">{t.theme}</legend>
-      <div class="seg">
-        <label><input type="radio" name="theme" value="system" /><span>{t.themeSystem}</span></label>
-        <label><input type="radio" name="theme" value="light" /><span>{t.themeLight}</span></label>
-        <label><input type="radio" name="theme" value="dark" /><span>{t.themeDark}</span></label>
-      </div>
-    </fieldset>
-
-    <ul class="switches">
-      {toggles.map((t) => (
-        <li>
-          <button type="button" class="switch" role="switch" aria-checked="false" data-pref={t.key} data-on={t.on} aria-describedby={`hint-${t.key}`}>
-            <span class="switch__text">
-              <span class="switch__label">{t.label}</span>
-              <span class="switch__hint" id={`hint-${t.key}`}>{t.hint}</span>
-            </span>
-            <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
-          </button>
-        </li>
-      ))}
-    </ul>
-
-    <button type="button" class="btn btn--ghost btn--block" data-reset>
-      <svg class="i" aria-hidden="true"><use href="#i-reset" /></svg>{t.reset}
-    </button>
-    <p class="note">{t.a11yNote}</p>
+    <footer class="panel__foot">
+      <button type="button" class="btn btn--ghost btn--block" data-reset>
+        <svg class="i" aria-hidden="true"><use href="#i-reset" /></svg>{t.reset}
+      </button>
+    </footer>
   </div>
 </dialog>
 
@@ -70,50 +92,57 @@ const toggles = [
 </script>
 
 <style>
+  /* Uma única área de rolagem (o corpo); cabeçalho e botão de restaurar ficam fixos. */
   .panel {
-    border: var(--border-w) solid var(--border-2); padding: 0; margin: auto 16px auto auto;
-    width: min(400px, calc(100% - 32px)); max-height: min(92dvh, 760px);
+    border: var(--border-w) solid var(--border-2); padding: 0; margin: auto 16px auto auto; overflow: hidden;
+    width: min(420px, calc(100% - 32px)); max-height: min(92dvh, 780px);
     border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg);
   }
+  .panel[open] { display: flex; }
   .panel::backdrop { background: var(--scrim); }
-  .panel__inner { padding: var(--s5); display: grid; gap: var(--s5); overflow-y: auto; max-height: inherit; }
-  .panel__head { display: flex; justify-content: space-between; align-items: center; }
-  .panel__head h2 { font-size: var(--t-lg); }
-  .group { border: 0; padding: 0; display: grid; gap: var(--s2); }
-  .label { font-weight: 650; font-size: var(--t-sm); color: var(--ink-2); padding: 0; }
-  .stepper { display: flex; align-items: center; gap: var(--s3); }
-  .step {
-    width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
-    border: var(--border-w) solid var(--border-2); background: var(--surface-2);
-  }
+  .panel__inner { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+  .panel__head { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s3); align-items: center; padding: var(--s5) var(--s5) var(--s4); border-bottom: var(--border-w) solid var(--border); }
+  .handle { display: none; }
+  .head-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--brand-soft); color: var(--brand); }
+  .head-text h2 { font-size: var(--t-lg); line-height: 1.15; }
+  .head-text p { font-size: var(--t-sm); color: var(--ink-3); margin-top: 2px; }
+  .panel__body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s4) var(--s5); display: grid; gap: var(--s5); align-content: start; }
+  .block { display: grid; gap: var(--s2); }
+  .block__title { font-family: var(--font-mono); font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); border: 0; margin: 0; padding: var(--s2) var(--s3); min-width: 0; }
+  .row--col { display: block; padding: var(--s2) var(--s3); }
+  .row--col .row__label { margin-bottom: var(--s2); float: none; }
+  .row__label { font-weight: 600; padding: 0; }
+  .stepper { display: flex; align-items: center; gap: var(--s2); }
+  .step { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: var(--border-w) solid var(--border-2); background: var(--surface); color: var(--ink); }
   .step:hover { border-color: var(--brand); color: var(--brand); }
   .step:disabled { opacity: .4; cursor: not-allowed; }
-  output { min-width: 4ch; text-align: center; font-family: var(--font-mono); font-size: var(--t-lg); }
-  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-2); border: var(--border-w) solid var(--border); }
+  output { min-width: 4.5ch; text-align: center; font-family: var(--font-mono); font-weight: 600; font-size: 1.05rem; }
+  .seg { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: var(--r-pill); background: var(--surface-2); border: var(--border-w) solid var(--border); }
   .seg label { position: relative; }
-  .seg input { position: absolute; opacity: 0; inset: 0; cursor: var(--cursor-hand); }
-  .seg span { display: grid; place-items: center; min-height: 40px; border-radius: var(--r-pill); font-weight: 600; font-size: var(--t-sm); }
+  .seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: var(--cursor-hand); }
+  .seg span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border-radius: var(--r-pill); font-weight: 600; font-size: var(--t-sm); color: var(--ink-2); }
+  .seg span .i { width: 16px; height: 16px; }
   .seg input:checked + span { background: var(--brand); color: var(--on-brand); }
   .seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
-  .switches { display: grid; gap: var(--s1); }
-  .switch {
-    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s4);
-    padding: var(--s3); border-radius: var(--r); text-align: left;
-  }
+  .switches { list-style: none; padding: 0; display: grid; }
+  .switches li + li { border-top: var(--border-w) solid var(--border); }
+  .switch { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s4); padding: var(--s3); border-radius: var(--r-sm); text-align: left; color: var(--ink); }
   .switch:hover { background: var(--surface-2); }
-  .switch__text { display: grid; }
+  .switch__text { display: grid; gap: 2px; }
   .switch__label { font-weight: 600; }
-  .switch__hint { font-size: var(--t-sm); color: var(--ink-3); }
-  .switch__track {
-    flex: none; width: 48px; height: 28px; border-radius: 14px; padding: 3px;
-    background: var(--surface-2); border: var(--border-w) solid var(--border-2); transition: background-color .2s;
-  }
+  .switch__hint { font-size: var(--t-sm); color: var(--ink-3); line-height: 1.4; }
+  .switch__track { flex: none; width: 48px; height: 28px; border-radius: 14px; padding: 3px; background: var(--surface-2); border: var(--border-w) solid var(--border-2); transition: background-color .2s; }
   .switch__thumb { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--ink-3); transition: transform .2s var(--ease), background-color .2s; }
   .switch[aria-checked="true"] .switch__track { background: var(--brand); border-color: var(--brand); }
   .switch[aria-checked="true"] .switch__thumb { transform: translateX(20px); background: var(--on-brand); }
-  .note { font-size: var(--t-sm); color: var(--ink-3); }
+  .note { font-size: var(--t-sm); color: var(--ink-3); padding: 0 var(--s3); }
+  .panel__foot { padding: var(--s3) var(--s5) var(--s4); border-top: var(--border-w) solid var(--border); background: var(--surface); }
   @media (max-width: 899.98px) {
-    .panel { margin: auto 0 0; width: 100%; max-width: none; border-radius: 26px 26px 0 0; }
-    .panel__inner { padding-bottom: calc(var(--s5) + env(safe-area-inset-bottom)); }
+    .panel { margin: auto 0 0; width: 100%; max-width: none; max-height: 88dvh; border-radius: 26px 26px 0 0; border-bottom: 0; }
+    .panel__head { padding-top: var(--s6); }
+    .handle { display: block; position: absolute; top: 10px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--border-2); }
+    .panel__body { padding-inline: var(--s4); }
+    .panel__foot { padding-bottom: calc(var(--s4) + env(safe-area-inset-bottom)); }
   }
 </style>

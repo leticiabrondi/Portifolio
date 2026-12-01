@@ -30,6 +30,10 @@ export const ui = {
 
   // acessibilidade
   a11y: { pt: 'Acessibilidade', en: 'Accessibility', es: 'Accesibilidad' },
+  a11ySub: { pt: 'Ajuste o site do seu jeito. Fica salvo neste navegador.', en: 'Adjust the site your way. Saved in this browser.', es: 'Ajusta el sitio a tu manera. Se guarda en este navegador.' },
+  grpText: { pt: 'Texto', en: 'Text', es: 'Texto' },
+  grpColors: { pt: 'Cores e tema', en: 'Colors and theme', es: 'Colores y tema' },
+  grpMotion: { pt: 'Movimento', en: 'Motion', es: 'Movimiento' },
   a11yClose: { pt: 'Fechar painel de acessibilidade', en: 'Close accessibility panel', es: 'Cerrar panel de accesibilidad' },
   textSize: { pt: 'Tamanho do texto', en: 'Text size', es: 'Tamaño del texto' },
   textSmaller: { pt: 'Diminuir texto', en: 'Decrease text', es: 'Reducir texto' },
